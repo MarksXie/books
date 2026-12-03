@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 2400" width="1600" height="2400">
+  <defs>
+    <linearGradient id="coverBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#142942"/>
+      <stop offset="55%" stop-color="#1E3A5F"/>
+      <stop offset="100%" stop-color="#0F2036"/>
+    </linearGradient>
+
+    <linearGradient id="amberBeam" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#F2A65A" stop-opacity="0.45"/>
+      <stop offset="65%" stop-color="#E07A5F" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#E07A5F" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="amberAccent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F2A65A"/>
+      <stop offset="100%" stop-color="#E07A5F"/>
+    </linearGradient>
+
+    <radialGradient id="eyeGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#F2A65A" stop-opacity="0.55"/>
+      <stop offset="60%" stop-color="#E07A5F" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#E07A5F" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- 深海蓝高级质感封面底色 -->
+  <rect width="1600" height="2400" fill="url(#coverBg)"/>
+
+  <!-- 极简建筑感细线边框 -->
+  <rect x="76" y="76" width="1448" height="2248" fill="none" stroke="#6B8E9B" stroke-opacity="0.3" stroke-width="2"/>
+
+  <!-- 顶部学科标签栏 -->
+  <text x="800" y="190" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="30" font-weight="600" fill="#94B3C4" letter-spacing="8">
+    脑科学 · 神经科学 · 认知 · 行动 · 社会心理学
+  </text>
+  <line x1="680" y1="226" x2="920" y2="226" stroke="#E07A5F" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- 主书名大字区 -->
+  <text x="800" y="470" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="192" font-weight="700" fill="#FFFFFF" letter-spacing="36">
+    元认知
+  </text>
+  <text x="800" y="555" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="36" font-weight="600" fill="#F2A65A" letter-spacing="16">
+    METACOGNITION
+  </text>
+
+  <!-- 副标题 -->
+  <text x="800" y="665" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="44" font-weight="500" fill="#E2E8F0" letter-spacing="4">
+    大脑的“高维观察者”如何重塑你的
+  </text>
+  <text x="800" y="732" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="48" font-weight="700" fill="#F2A65A" letter-spacing="8">
+    学习、专注与决策
+  </text>
+
+  <!-- 中央标志性极简几何隐喻视觉（高维观察者之眼 + 光束俯瞰大脑迷宫环） -->
+  <g transform="translate(800, 1280)">
+    <!-- 向下投射的暖琥珀光锥 -->
+    <polygon points="0,-240 -360,340 360,340" fill="url(#amberBeam)"/>
+
+    <!-- 高维观察者光晕与极简几何之眼 -->
+    <circle cx="0" cy="-240" r="150" fill="url(#eyeGlow)"/>
+    <path d="M -125 -240 Q 0 -335 125 -240 Q 0 -145 -125 -240 Z" fill="none" stroke="#F2A65A" stroke-width="7"/>
+    <circle cx="0" cy="-240" r="46" fill="url(#amberAccent)"/>
+    <circle cx="0" cy="-240" r="18" fill="#142942"/>
+    <circle cx="14" cy="-254" r="7" fill="#FFFFFF"/>
+
+    <!-- 下方象征大脑与思维迷宫的多层同心圆环与清晰突围路径 -->
+    <g transform="translate(0, 210)">
+      <ellipse cx="0" cy="0" rx="340" ry="125" fill="none" stroke="#6B8E9B" stroke-opacity="0.4" stroke-width="3"/>
+      <ellipse cx="0" cy="0" rx="260" ry="95" fill="none" stroke="#94B3C4" stroke-opacity="0.55" stroke-width="3.5" stroke-dasharray="24,14"/>
+      <ellipse cx="0" cy="0" rx="175" ry="64" fill="none" stroke="#CBD5E1" stroke-opacity="0.7" stroke-width="4"/>
+      <ellipse cx="0" cy="0" rx="88" ry="32" fill="#E07A5F" fill-opacity="0.22" stroke="#F2A65A" stroke-width="4"/>
+
+      <!-- 象征“跳出迷宫”的垂直上升高维轴线 -->
+      <line x1="0" y1="0" x2="0" y2="-360" stroke="#F2A65A" stroke-width="3" stroke-dasharray="8,10"/>
+      <circle cx="0" cy="0" r="12" fill="#F2A65A"/>
+    </g>
+  </g>
+
+  <!-- 底部核心卖点与作者署名 -->
+  <rect x="260" y="1820" width="1080" height="2" fill="#6B8E9B" fill-opacity="0.35"/>
+  <text x="800" y="1895" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="32" fill="#CBD5E1" letter-spacing="3">
+    从底层脑神经机制到 12 套即拿即用的日常实战工具箱
+  </text>
+
+  <!-- 作者署名区 -->
+  <text x="800" y="2110" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="48" font-weight="700" fill="#FFFFFF" letter-spacing="10">
+    风起先生 著
+  </text>
+  <text x="800" y="2185" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="24" font-weight="600" fill="#6B8E9B" letter-spacing="6">
+    EPUB 3.0 ILLUSTRATED EDITION
+  </text>
+</svg>

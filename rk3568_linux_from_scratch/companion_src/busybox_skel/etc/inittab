@@ -1,0 +1,17 @@
+# /etc/inittab - BusyBox init (PID 1) 核心配置文件
+# 语法格式：<id>:<runlevels>:<action>:<process>
+# 注意：BusyBox init 忽略 <runlevels> 字段，始终留空。
+
+# 1. 系统启动最早期初始化动作：执行 rcS 脚本挂载虚拟文件系统
+::sysinit:/etc/init.d/rcS
+
+# 2. 在调试串口 ttyS2 上启动免密或带登录交互 Shell（进程退出后自动重启 respawn）
+#    前导 '-' 号表示这是一个 Login Shell（会自动读取 /etc/profile）
+ttyS2::respawn:-/bin/sh
+
+# 3. 捕获 Ctrl+Alt+Del 组合键触发安全重启
+::ctrlaltdel:/sbin/reboot
+
+# 4. 关机或重启前执行的清理动作：卸载所有磁盘文件系统并同步缓存
+::shutdown:/bin/umount -a -r
+::shutdown:/bin/sync

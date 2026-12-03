@@ -1,0 +1,228 @@
+/* 《元认知》现代极简中文出版级 EPUB 3.0 样式表
+ * 主色调：深海蓝 #1E3A5F | 暖琥珀橙 #E07A5F / #F2A65A | 柔和青灰 #6B8E9B
+ */
+
+@charset "utf-8";
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Source Han Sans SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 1em;
+  line-height: 1.78;
+  color: #1F2937;
+  text-align: justify;
+  -webkit-hyphens: auto;
+  hyphens: auto;
+}
+
+/* 封面页居中满屏 */
+section#cover, div#cover-image {
+  text-align: center;
+  margin: 0;
+  padding: 0;
+}
+
+/* 标题层级 */
+h1 {
+  font-size: 1.65em;
+  font-weight: 700;
+  color: #1E3A5F;
+  line-height: 1.35;
+  margin-top: 1.6em;
+  margin-bottom: 0.9em;
+  padding-bottom: 0.45em;
+  border-bottom: 3px solid #E07A5F;
+  text-align: left;
+  page-break-after: avoid;
+  break-after: avoid;
+}
+
+h2 {
+  font-size: 1.28em;
+  font-weight: 700;
+  color: #1E3A5F;
+  line-height: 1.4;
+  margin-top: 1.8em;
+  margin-bottom: 0.7em;
+  padding-left: 0.6em;
+  border-left: 4px solid #E07A5F;
+  text-align: left;
+  page-break-after: avoid;
+  break-after: avoid;
+}
+
+h3 {
+  font-size: 1.08em;
+  font-weight: 700;
+  color: #2B4C7E;
+  line-height: 1.45;
+  margin-top: 1.4em;
+  margin-bottom: 0.5em;
+  text-align: left;
+  page-break-after: avoid;
+  break-after: avoid;
+}
+
+h4 {
+  font-size: 1em;
+  font-weight: 700;
+  color: #334155;
+  margin-top: 1.1em;
+  margin-bottom: 0.4em;
+  page-break-after: avoid;
+  break-after: avoid;
+}
+
+/* 段落与强调 */
+p {
+  margin-top: 0;
+  margin-bottom: 0.85em;
+  text-indent: 0;
+}
+
+strong {
+  color: #1E3A5F;
+  font-weight: 700;
+}
+
+em {
+  color: #475569;
+  font-style: italic;
+}
+
+hr {
+  border: 0;
+  height: 1px;
+  background-color: #CBD5E1;
+  margin: 1.6em 0;
+}
+
+/* 列表 */
+ul, ol {
+  margin-top: 0.4em;
+  margin-bottom: 1em;
+  padding-left: 1.5em;
+}
+
+li {
+  margin-bottom: 0.4em;
+}
+
+/* 引用块：工具箱与金句卡片风 */
+blockquote {
+  margin: 1.2em 0;
+  padding: 0.9em 1.1em;
+  background-color: #F8FAFC;
+  border-left: 4px solid #E07A5F;
+  border-radius: 0 6px 6px 0;
+  color: #334155;
+  font-size: 0.96em;
+  break-inside: avoid;
+}
+
+blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+/* 代码块与行内代码（复盘模板等） */
+code {
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 0.88em;
+  background-color: #F1F5F9;
+  color: #1E3A5F;
+  padding: 0.12em 0.35em;
+  border-radius: 3px;
+}
+
+pre {
+  background-color: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-left: 4px solid #1E3A5F;
+  border-radius: 6px;
+  padding: 0.9em 1em;
+  overflow-x: auto;
+  font-size: 0.86em;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  break-inside: avoid;
+}
+
+pre code {
+  background-color: transparent;
+  padding: 0;
+}
+
+/* 表格：出版级现代信息表 */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.2em 0;
+  font-size: 0.88em;
+  line-height: 1.55;
+  table-layout: auto;
+}
+
+thead {
+  background-color: #1E3A5F;
+  color: #FFFFFF;
+}
+
+th {
+  padding: 0.65em 0.7em;
+  text-align: left;
+  font-weight: 700;
+  border: 1px solid #1E3A5F;
+  color: #FFFFFF;
+}
+
+td {
+  padding: 0.6em 0.7em;
+  border: 1px solid #CBD5E1;
+  vertical-align: top;
+  text-align: left;
+}
+
+tbody tr:nth-child(even) {
+  background-color: #F8FAFC;
+}
+
+/* 插图与图注 */
+figure {
+  margin: 1.4em auto;
+  text-align: center;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 0.8em auto;
+  border-radius: 4px;
+}
+
+figcaption {
+  font-size: 0.85em;
+  color: #64748B;
+  margin-top: 0.5em;
+  text-align: center;
+  line-height: 1.5;
+}
+
+/* 导航目录页 */
+nav#toc ol {
+  list-style-type: none;
+  padding-left: 0;
+}
+
+nav#toc ol ol {
+  padding-left: 1.2em;
+}
+
+nav#toc a {
+  color: #1E3A5F;
+  text-decoration: none;
+}

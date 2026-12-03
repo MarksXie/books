@@ -1,0 +1,6 @@
+# /etc/fstab - 阶段一 BusyBox 极简根文件系统挂载表
+# <file system> <mount point>   <type>  <options>       <dump>  <pass>
+proc            /proc           proc    defaults        0       0
+sysfs           /sys            sysfs   defaults        0       0
+devtmpfs        /dev            devtmpfs defaults       0       0
+tmpfs           /tmp            tmpfs   defaults        0       0

@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F8F9FA"/>
+    </linearGradient>
+
+    <filter id="cardShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#1E3A5F" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <!-- 背景 -->
+  <rect width="1200" height="675" fill="url(#bgGrad)"/>
+
+  <!-- 顶部标题 -->
+  <line x1="80" y1="54" x2="128" y2="54" stroke="#E07A5F" stroke-width="4" stroke-linecap="round"/>
+  <text x="144" y="61" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="22" font-weight="700" fill="#1E3A5F" letter-spacing="1">
+    破除“结果论偏见”：决策质量 × 现实结果 2×2 矩阵
+  </text>
+  <text x="144" y="88" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="600" fill="#6B8E9B" letter-spacing="1.4">
+    DECOUPLING DECISION QUALITY FROM OUTCOME QUALITY (ANNIE DUKE, 2018)
+  </text>
+
+  <!-- 顶部 X 轴标签（结果质量） -->
+  <text x="415" y="138" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="16" font-weight="700" fill="#1E3A5F">好结果（赢了 / 成功）</text>
+  <text x="865" y="138" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="16" font-weight="700" fill="#6B8E9B">坏结果（输了 / 失败）</text>
+
+  <!-- 左侧 Y 轴标签（决策质量） -->
+  <text x="132" y="268" text-anchor="middle" transform="rotate(-90 132 268)" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="16" font-weight="700" fill="#1E3A5F">高质量决策过程</text>
+  <text x="132" y="492" text-anchor="middle" transform="rotate(-90 132 492)" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="16" font-weight="700" fill="#E07A5F">低质量决策过程</text>
+
+  <!-- 2x2 矩阵四个象限卡片 -->
+  <!-- 左上：高质量决策 + 好结果 = 当之无愧的胜利 -->
+  <g filter="url(#cardShadow)">
+    <rect x="200" y="160" width="430" height="205" rx="16" fill="#1E3A5F"/>
+    <rect x="224" y="182" width="116" height="26" rx="13" fill="#3B6285"/>
+    <text x="282" y="200" text-anchor="middle" font-family="'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">理想正循环</text>
+
+    <text x="224" y="242" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="22" font-weight="700" fill="#FFFFFF">当之无愧的胜利</text>
+    <text x="224" y="274" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13.5" fill="#CBD5E1">• 依据扎实证据、概率校准与排雷流程做出判断，</text>
+    <text x="224" y="296" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13.5" fill="#CBD5E1">  并收获了预期中的好结果。</text>
+    <text x="224" y="330" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" font-weight="700" fill="#F2A65A">元认知动作：沉淀这套流程，但别忘了排查运气占比</text>
+  </g>
+
+  <!-- 右上：高质量决策 + 坏结果 = 坏运气 -->
+  <g filter="url(#cardShadow)">
+    <rect x="650" y="160" width="430" height="205" rx="16" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="2.5"/>
+    <rect x="674" y="182" width="116" height="26" rx="13" fill="#E8EEF3"/>
+    <text x="732" y="200" text-anchor="middle" font-family="'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" fill="#1E3A5F">最易被误杀</text>
+
+    <text x="674" y="242" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="22" font-weight="700" fill="#1E3A5F">坏运气（好流程遇黑天鹅）</text>
+    <text x="674" y="274" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13.5" fill="#475569">• 绿灯正常通行却遭遇突发追尾；80% 胜率押注</text>
+    <text x="674" y="296" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13.5" fill="#475569">  偏偏撞上了那 20% 的小概率意外。</text>
+    <text x="674" y="330" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" font-weight="700" fill="#1E3A5F">元认知动作：绝不因单次坏结果而轻易废弃好流程！</text>
+  </g>
+
+  <!-- 左下：低质量决策 + 好结果 = 愚蠢的运气（最危险的毒药！） -->
+  <g filter="url(#cardShadow)">
+    <rect x="200" y="385" width="430" height="205" rx="16" fill="#FFF7ED" stroke="#E07A5F" stroke-width="3"/>
+    <rect x="224" y="407" width="146" height="26" rx="13" fill="#E07A5F"/>
+    <text x="297" y="425" text-anchor="middle" font-family="'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">★ 全场最危险的毒药</text>
+
+    <text x="224" y="467" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="22" font-weight="700" fill="#E07A5F">愚蠢的运气（盲目冒进侥幸赢）</text>
+    <text x="224" y="499" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13.5" fill="#475569">• 酒驾闯红灯却平安到家；盲目跟风全仓却恰逢</text>
+    <text x="224" y="521" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13.5" fill="#475569">  牛市暴涨——让你误把侥幸当实力，埋下惨败伏笔。</text>
+    <text x="224" y="555" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" font-weight="700" fill="#E07A5F">元认知动作：赢了更要复盘！剥离运气，立刻修补漏洞</text>
+  </g>
+
+  <!-- 右下：低质量决策 + 坏结果 = 必然的翻车 -->
+  <g filter="url(#cardShadow)">
+    <rect x="650" y="385" width="430" height="205" rx="16" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="2"/>
+    <rect x="674" y="407" width="116" height="26" rx="13" fill="#CBD5E1"/>
+    <text x="732" y="425" text-anchor="middle" font-family="'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" fill="#475569">诚实的学费</text>
+
+    <text x="674" y="467" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="22" font-weight="700" fill="#475569">必然的翻车</text>
+    <text x="674" y="499" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13.5" fill="#64748B">• 凭直觉草率拍板、无视风险预警，最终输掉</text>
+    <text x="674" y="521" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13.5" fill="#64748B">  时间与资金。虽痛，但至少给了清晰的误差信号。</text>
+    <text x="674" y="555" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" font-weight="700" fill="#1E3A5F">元认知动作：不甩锅给运气，提取误差彻底升级决策清单</text>
+  </g>
+
+  <!-- 底部核心提示 -->
+  <text x="640" y="636" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="14" font-weight="700" fill="#1E3A5F">
+    核心心法：我们无法控制单次结果的随机运气，但我们可以通过元认知，100% 掌控自己的决策过程质量。
+  </text>
+</svg>

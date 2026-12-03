@@ -1,0 +1,37 @@
+#!/bin/sh
+# /etc/init.d/rcS - 阶段一 BusyBox 最小系统初始化脚本
+# 务必赋予可执行权限：chmod +x /etc/init.d/rcS
+
+echo "--------------------------------------------------------"
+echo " [PID 1 -> rcS] Mounting Linux Virtual Filesystems ...  "
+echo "--------------------------------------------------------"
+
+# 1. 挂载 /proc（内核进程与状态信息伪文件系统，ps / top / free 依赖它）
+mount -t proc none /proc
+
+# 2. 挂载 /sys（Linux 设备驱动模型与硬件拓扑视图，udev / mdev / gpio 依赖它）
+mount -t sysfs none /sys
+
+# 3. 挂载 /dev（若内核开启了 CONFIG_DEVTMPFS_MOUNT=y 可能已自动挂载，此处做幂等兜底）
+mount -t devtmpfs none /dev 2>/dev/null || true
+
+# 4. 创建并挂载 /dev/pts（伪终端支持，后续 telnet / dropbear SSH 登录必备）与共享内存 /dev/shm
+mkdir -p /dev/pts /dev/shm /run /tmp
+mount -t devpts devpts /dev/pts
+mount -t tmpfs tmpfs /run
+mount -t tmpfs tmpfs /tmp
+
+# 5. 按照 /etc/fstab 挂载其余文件系统
+mount -a 2>/dev/null || true
+
+# 6. 设置主机名
+hostname kickpi-k1-mini-busybox
+
+# 7. 开启回环网卡 lo
+ip link set lo up 2>/dev/null || ifconfig lo 127.0.0.1 up
+
+echo "========================================================"
+echo " Welcome to KickPi K1 Mini (RK3568B2) Minimal Linux!    "
+echo " Kernel : $(uname -sr)                                  "
+echo " Arch   : $(uname -m)                                   "
+echo "========================================================"

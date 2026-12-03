@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F8F9FA"/>
+    </linearGradient>
+
+    <linearGradient id="amberWedge" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F2A65A"/>
+      <stop offset="100%" stop-color="#E07A5F"/>
+    </linearGradient>
+
+    <filter id="cardShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#1E3A5F" flood-opacity="0.08"/>
+    </filter>
+
+    <marker id="arrowNavy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E3A5F"/>
+    </marker>
+
+    <marker id="arrowSlate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#94A3B8"/>
+    </marker>
+
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#E07A5F"/>
+    </marker>
+  </defs>
+
+  <!-- 背景 -->
+  <rect width="1200" height="675" fill="url(#bgGrad)"/>
+
+  <!-- 顶部标题 -->
+  <line x1="80" y1="58" x2="128" y2="58" stroke="#E07A5F" stroke-width="4" stroke-linecap="round"/>
+  <text x="144" y="65" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="22" font-weight="700" fill="#1E3A5F" letter-spacing="1">
+    基底神经节习惯回路与“元认知楔子”介入点
+  </text>
+  <text x="144" y="92" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="600" fill="#6B8E9B" letter-spacing="1.4">
+    BASAL GANGLIA HABIT LOOP &amp; THE METACOGNITIVE WEDGE INTERVENTION
+  </text>
+
+  <!-- 左侧：旧习惯自动化闭合回路 (中心在 x=380, y=365) -->
+  <g>
+    <!-- 中心背景说明圆环 -->
+    <circle cx="380" cy="365" r="165" fill="none" stroke="#E2E8F0" stroke-width="2" stroke-dasharray="6,6"/>
+    <circle cx="380" cy="365" r="88" fill="#EEF3F7" stroke="#CBD5E1" stroke-width="2"/>
+    <text x="380" y="356" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="16" font-weight="700" fill="#1E3A5F">基底神经节</text>
+    <text x="380" y="378" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" fill="#6B8E9B">自动化打包回路</text>
+    <text x="380" y="398" text-anchor="middle" font-family="'Segoe UI', sans-serif" font-size="11.5" fill="#94A3B8">Autopilot Chunking</text>
+
+    <!-- 回路连接弧线 -->
+    <!-- 1. 提示 -> 渴求 (上右弧：被元认知楔子切开！) -->
+    <path d="M 448 212 A 165 165 0 0 1 536 302" fill="none" stroke="#94A3B8" stroke-width="3.5" stroke-dasharray="6,6" marker-end="url(#arrowSlate)"/>
+    <!-- 2. 渴求/旧反应 -> 奖赏 (右下弧) -->
+    <path d="M 538 424 A 165 165 0 0 1 446 518" fill="none" stroke="#1E3A5F" stroke-width="3.5" marker-end="url(#arrowNavy)"/>
+    <!-- 3. 奖赏 -> 强化提示 (左下弧) -->
+    <path d="M 312 516 A 165 165 0 0 1 224 422" fill="none" stroke="#1E3A5F" stroke-width="3.5" marker-end="url(#arrowNavy)"/>
+    <!-- 4. 强化 -> 提示 (左上弧) -->
+    <path d="M 224 308 A 165 165 0 0 1 312 214" fill="none" stroke="#1E3A5F" stroke-width="3.5" marker-end="url(#arrowNavy)"/>
+
+    <!-- 节点 1（顶）：情境提示 Cue -->
+    <g filter="url(#cardShadow)">
+      <rect x="295" y="160" width="170" height="72" rx="12" fill="#1E3A5F"/>
+      <text x="380" y="191" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">1. 情境提示 (Cue)</text>
+      <text x="380" y="214" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" fill="#CBD5E1">如：关灯躺平 / 弹窗响起</text>
+    </g>
+
+    <!-- 节点 2（右）：旧习惯自动反应 -->
+    <g filter="url(#cardShadow)">
+      <rect x="462" y="330" width="174" height="72" rx="12" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2" stroke-dasharray="5,4"/>
+      <text x="549" y="361" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="15" font-weight="700" fill="#64748B">2. 旧自动化反应</text>
+      <text x="549" y="384" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" fill="#94A3B8">无意识摸手机连刷 2 小时</text>
+    </g>
+
+    <!-- 节点 3（底）：短期奖赏 Reward -->
+    <g filter="url(#cardShadow)">
+      <rect x="295" y="498" width="170" height="72" rx="12" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="2.5"/>
+      <text x="380" y="529" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="16" font-weight="700" fill="#1E3A5F">3. 短期奖赏</text>
+      <text x="380" y="552" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" fill="#6B8E9B">多巴胺即时刺激与麻痹</text>
+    </g>
+
+    <!-- 节点 4（左）：神经强化 -->
+    <g filter="url(#cardShadow)">
+      <rect x="128" y="330" width="170" height="72" rx="12" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="2.5"/>
+      <text x="213" y="361" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="16" font-weight="700" fill="#1E3A5F">4. 回路加固</text>
+      <text x="213" y="384" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" fill="#6B8E9B">下次触发更快、更省力</text>
+    </g>
+  </g>
+
+  <!-- 核心高光：暖琥珀橙“元认知楔子”精准切入“提示 -> 反应”之间 -->
+  <g filter="url(#cardShadow)">
+    <!-- 楔子几何图形（向左下尖锐切入断口） -->
+    <polygon points="502,258 615,204 615,312" fill="url(#amberWedge)" stroke="#1E3A5F" stroke-width="2.5" stroke-linejoin="round"/>
+    <circle cx="502" cy="258" r="7" fill="#FFFFFF" stroke="#E07A5F" stroke-width="3.5"/>
+
+    <!-- 楔子说明卡片 -->
+    <rect x="615" y="182" width="230" height="152" rx="12" fill="url(#amberWedge)"/>
+    <text x="635" y="216" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="18" font-weight="700" fill="#FFFFFF">元认知楔子</text>
+    <text x="635" y="238" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="700" fill="#FFF7ED">THE METACOGNITIVE WEDGE</text>
+    <line x1="635" y1="250" x2="822" y2="250" stroke="#FFFFFF" stroke-opacity="0.4" stroke-width="1.5"/>
+    <text x="635" y="274" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" fill="#FFFFFF">• 撬开 1~3 秒“显意识缝隙”</text>
+    <text x="635" y="296" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" fill="#FFFFFF">• 指差确认：说出此刻动作</text>
+    <text x="635" y="318" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" fill="#FFFFFF">• 物理摩擦：手机放客厅充电</text>
+  </g>
+
+  <!-- 分流箭头：从元认知楔子导向右侧“全新高价值替代回路” -->
+  <path d="M 845 258 L 898 258" fill="none" stroke="#E07A5F" stroke-width="4" marker-end="url(#arrowAmber)"/>
+
+  <!-- 右侧：重写后的新行为与新奖赏 -->
+  <g filter="url(#cardShadow)">
+    <rect x="910" y="176" width="228" height="164" rx="14" fill="#FFFFFF" stroke="#E07A5F" stroke-width="2.5"/>
+    <rect x="910" y="176" width="228" height="36" rx="12" fill="#1E3A5F"/>
+    <text x="1024" y="200" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="14.5" font-weight="700" fill="#FFFFFF">重写新行为回路</text>
+
+    <text x="930" y="242" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="14" font-weight="700" fill="#1E3A5F">✓ 替换反应（低摩擦）</text>
+    <text x="930" y="264" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12.5" fill="#475569">顺手翻开枕边纸质书读 5 页</text>
+
+    <text x="930" y="298" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="14" font-weight="700" fill="#E07A5F">★ 长期复利奖赏</text>
+    <text x="930" y="320" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12.5" fill="#475569">深度睡眠 + 次日高效掌控感</text>
+  </g>
+
+  <!-- 右下角核心金句提示框 -->
+  <g filter="url(#cardShadow)">
+    <rect x="688" y="424" width="450" height="114" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+    <rect x="688" y="424" width="6" height="114" rx="3" fill="#1E3A5F"/>
+    <text x="712" y="456" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="15" font-weight="700" fill="#1E3A5F">为什么单靠“意志力硬扛”几乎注定失败？</text>
+    <text x="712" y="482" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" fill="#475569">因为旧习惯的“提示”与“反应”在基底神经节中无缝焊接。</text>
+    <text x="712" y="504" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" fill="#475569">只有先用元认知楔子打断自动连接，再用环境设计增加旧习</text>
+    <text x="712" y="526" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" fill="#475569">惯阻力，才能把好行为重新打包进新的省力自动化回路。</text>
+  </g>
+
+  <!-- 底部图例 -->
+  <g transform="translate(80, 628)">
+    <line x1="0" y1="-5" x2="34" y2="-5" stroke="#1E3A5F" stroke-width="3.5"/>
+    <text x="44" y="0" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" fill="#475569">既有自动强化路径</text>
+
+    <line x1="210" y1="-5" x2="244" y2="-5" stroke="#94A3B8" stroke-width="3.5" stroke-dasharray="6,5"/>
+    <text x="254" y="0" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" fill="#475569">被元认知打断的旧反应连接</text>
+
+    <line x1="470" y1="-5" x2="504" y2="-5" stroke="#E07A5F" stroke-width="4"/>
+    <text x="514" y="0" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" font-weight="700" fill="#E07A5F">元认知楔子介入与新回路分流</text>
+  </g>
+</svg>

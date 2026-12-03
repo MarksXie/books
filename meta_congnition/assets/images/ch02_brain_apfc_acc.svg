@@ -1,0 +1,180 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <!-- 背景与柔和渐变 -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F8F9FA"/>
+    </linearGradient>
+
+    <linearGradient id="brainFill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E8EEF3"/>
+      <stop offset="100%" stop-color="#D5E0E8"/>
+    </linearGradient>
+
+    <linearGradient id="amberHot" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F2A65A"/>
+      <stop offset="100%" stop-color="#E07A5F"/>
+    </linearGradient>
+
+    <radialGradient id="amberGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#F2A65A" stop-opacity="0.42"/>
+      <stop offset="70%" stop-color="#E07A5F" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#E07A5F" stop-opacity="0"/>
+    </radialGradient>
+
+    <filter id="softShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#1E3A5F" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <!-- 极简画布背景 -->
+  <rect width="1200" height="675" fill="url(#bgGrad)"/>
+
+  <!-- 顶部细微装饰线与标题 -->
+  <line x1="80" y1="62" x2="128" y2="62" stroke="#E07A5F" stroke-width="4" stroke-linecap="round"/>
+  <text x="144" y="69" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="22" font-weight="700" fill="#1E3A5F" letter-spacing="1">
+    元认知核心脑区示意图（大脑矢状面）
+  </text>
+  <text x="144" y="96" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="600" fill="#6B8E9B" letter-spacing="1.5">
+    KEY METACOGNITIVE HUBS · SAGITTAL CROSS-SECTION
+  </text>
+
+  <!-- 中央大脑矢状面主体组 (面朝左侧) -->
+  <g transform="translate(340, 145)" filter="url(#softShadow)">
+
+    <!-- 脑干 (Brainstem) -->
+    <path d="M 278 310
+             C 288 355, 294 405, 306 445
+             L 358 445
+             C 348 402, 344 362, 346 318
+             C 326 322, 298 320, 278 310 Z"
+          fill="#CBD5E1" stroke="#1E3A5F" stroke-width="3.5" stroke-linejoin="round"/>
+
+    <!-- 小脑 (Cerebellum) -->
+    <path d="M 346 320
+             C 386 305, 452 314, 472 355
+             C 488 388, 464 428, 414 430
+             C 374 432, 348 404, 344 370 Z"
+          fill="#CBD5E1" stroke="#1E3A5F" stroke-width="3.5" stroke-linejoin="round"/>
+    <!-- 小脑叶纹理 -->
+    <path d="M 362 352 Q 412 340 456 360" fill="none" stroke="#6B8E9B" stroke-width="2" stroke-linecap="round"/>
+    <path d="M 358 378 Q 408 368 456 385" fill="none" stroke="#6B8E9B" stroke-width="2" stroke-linecap="round"/>
+    <path d="M 368 402 Q 410 398 442 408" fill="none" stroke="#6B8E9B" stroke-width="2" stroke-linecap="round"/>
+
+    <!-- 大脑皮层主轮廓 (额叶在左，顶叶在上，枕叶在右) -->
+    <path d="M 55 245
+             C 24 218, 22 152, 54 102
+             C 88 48, 165 16, 258 14
+             C 356 12, 448 44, 492 108
+             C 526 158, 532 232, 494 282
+             C 464 322, 405 332, 348 318
+             C 314 310, 286 314, 258 308
+             C 212 298, 178 302, 134 290
+             C 96 280, 74 262, 55 245 Z"
+          fill="url(#brainFill)" stroke="#1E3A5F" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- 柔和的皮层沟回线条 -->
+    <path d="M 155 28 C 165 58, 186 76, 215 78" fill="none" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M 272 18 C 266 56, 282 88, 312 104" fill="none" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M 388 38 C 374 78, 390 112, 422 128" fill="none" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M 484 148 C 446 156, 422 182, 412 212" fill="none" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M 466 248 C 426 242, 396 258, 378 282" fill="none" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M 118 232 C 148 242, 178 258, 204 282" fill="none" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round"/>
+
+    <!-- 内侧丘脑/边缘区域轮廓 -->
+    <ellipse cx="290" cy="245" rx="56" ry="38" fill="#DCE5EC" stroke="#6B8E9B" stroke-width="2"/>
+
+    <!-- 胼胝体 (Corpus Callosum) 拱形结构 -->
+    <path d="M 176 218
+             C 162 186, 198 148, 276 144
+             C 344 140, 392 168, 398 202
+             C 402 222, 382 232, 366 220
+             C 350 206, 326 184, 276 184
+             C 224 184, 206 206, 200 222
+             C 194 236, 182 232, 176 218 Z"
+          fill="#FFFFFF" stroke="#1E3A5F" stroke-width="3" stroke-linejoin="round"/>
+
+    <!-- 高亮光晕：aPFC 与 ACC -->
+    <circle cx="72" cy="172" r="68" fill="url(#amberGlow)"/>
+    <circle cx="222" cy="136" r="62" fill="url(#amberGlow)"/>
+
+    <!-- 高亮脑区 1：前部前额叶皮层 (aPFC / BA10) -->
+    <path d="M 55 242
+             C 26 215, 24 152, 55 104
+             C 70 80, 94 64, 118 54
+             C 114 98, 108 144, 112 192
+             C 114 222, 108 248, 96 266
+             C 78 258, 66 252, 55 242 Z"
+          fill="url(#amberHot)" fill-opacity="0.9" stroke="#1E3A5F" stroke-width="3.2" stroke-linejoin="round"/>
+
+    <!-- 高亮脑区 2：前扣带回皮层 (ACC) -->
+    <path d="M 148 214
+             C 138 172, 166 116, 244 106
+             C 278 102, 306 106, 322 114
+             L 314 144
+             C 296 138, 272 135, 246 138
+             C 190 146, 166 178, 174 216
+             C 166 226, 152 226, 148 214 Z"
+          fill="url(#amberHot)" fill-opacity="0.92" stroke="#1E3A5F" stroke-width="3" stroke-linejoin="round"/>
+
+    <!-- aPFC 与 ACC 之间的实时双向神经通讯通路 -->
+    <path d="M 102 152 Q 140 120 178 140"
+          fill="none" stroke="#1E3A5F" stroke-width="3" stroke-dasharray="6,6" stroke-linecap="round"/>
+    <path d="M 104 176 Q 134 188 154 178"
+          fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-dasharray="4,5" stroke-linecap="round"/>
+    <!-- 关键节点脉冲点 -->
+    <circle cx="76" cy="166" r="7" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="3"/>
+    <circle cx="222" cy="126" r="7" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="3"/>
+
+    <!-- 方向参考小标 (前/后) -->
+    <text x="16" y="420" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" font-weight="600" fill="#6B8E9B">← 前（额头方向）</text>
+    <text x="430" y="420" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" font-weight="600" fill="#6B8E9B">后（后脑勺）→</text>
+  </g>
+
+  <!-- 左侧标注卡片：前部前额叶皮层 (aPFC) -->
+  <g>
+    <polyline points="416,311 335,311 312,311" fill="none" stroke="#E07A5F" stroke-width="2.5"/>
+    <circle cx="312" cy="311" r="4.5" fill="#E07A5F"/>
+
+    <rect x="64" y="246" width="244" height="132" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2" filter="url(#softShadow)"/>
+    <rect x="64" y="246" width="6" height="132" rx="3" fill="#E07A5F"/>
+
+    <text x="86" y="278" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="17" font-weight="700" fill="#1E3A5F">前部前额叶皮层</text>
+    <text x="86" y="299" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="700" fill="#E07A5F">aPFC / BA10 · 总司令部</text>
+    <text x="86" y="326" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" fill="#475569">• 评估自身判断的准确度</text>
+    <text x="86" y="348" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" fill="#475569">• 整合全局信息，指挥策略切换</text>
+    <text x="86" y="368" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" fill="#6B8E9B">（弗莱明 2010, Science 核心脑区）</text>
+  </g>
+
+  <!-- 右侧标注卡片：前扣带回皮层 (ACC) -->
+  <g>
+    <polyline points="562,271 620,210 888,210" fill="none" stroke="#E07A5F" stroke-width="2.5"/>
+    <circle cx="888" cy="210" r="4.5" fill="#E07A5F"/>
+
+    <rect x="892" y="148" width="248" height="132" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2" filter="url(#softShadow)"/>
+    <rect x="892" y="148" width="6" height="132" rx="3" fill="#F2A65A"/>
+
+    <text x="914" y="180" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="17" font-weight="700" fill="#1E3A5F">前扣带回皮层</text>
+    <text x="914" y="201" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="700" fill="#E07A5F">ACC · 实时冲突报警器</text>
+    <text x="914" y="228" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" fill="#475569">• 监测冲动与目标的迎头冲突</text>
+    <text x="914" y="250" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" fill="#475569">• 拉响“心里咯噔一下”的警报</text>
+    <text x="914" y="270" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" fill="#6B8E9B">（通知前额叶上线增加控制力）</text>
+  </g>
+
+  <!-- 右下辅助说明：胼胝体 -->
+  <g>
+    <polyline points="695,332 820,398 888,398" fill="none" stroke="#6B8E9B" stroke-width="2" stroke-dasharray="4,4"/>
+    <circle cx="888" cy="398" r="3.5" fill="#6B8E9B"/>
+    <text x="900" y="394" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="14" font-weight="700" fill="#1E3A5F">胼胝体（参考地标）</text>
+    <text x="900" y="414" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" fill="#6B8E9B">连接左右脑半球的神经纤维桥</text>
+  </g>
+
+  <!-- 底部极简图例栏 -->
+  <g transform="translate(80, 628)">
+    <rect x="0" y="-12" width="14" height="14" rx="3" fill="url(#amberHot)"/>
+    <text x="22" y="0" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" fill="#475569">元认知核心激活枢纽</text>
+
+    <line x1="185" y1="-5" x2="225" y2="-5" stroke="#1E3A5F" stroke-width="3" stroke-dasharray="6,5"/>
+    <text x="235" y="0" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" fill="#475569">冲突监测与高阶控制双向通路</text>
+  </g>
+</svg>

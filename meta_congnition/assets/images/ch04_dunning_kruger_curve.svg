@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F8F9FA"/>
+    </linearGradient>
+
+    <linearGradient id="gapFill" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E07A5F" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#E07A5F" stop-opacity="0.06"/>
+    </linearGradient>
+
+    <filter id="cardShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#1E3A5F" flood-opacity="0.07"/>
+    </filter>
+  </defs>
+
+  <!-- 背景 -->
+  <rect width="1200" height="675" fill="url(#bgGrad)"/>
+
+  <!-- 顶部标题 -->
+  <line x1="80" y1="58" x2="128" y2="58" stroke="#E07A5F" stroke-width="4" stroke-linecap="round"/>
+  <text x="144" y="65" font-family="'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif" font-size="22" font-weight="700" fill="#1E3A5F" letter-spacing="1">
+    达克效应经典实验数据：实际能力 vs. 自我评估（百分位）
+  </text>
+  <text x="144" y="92" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="600" fill="#6B8E9B" letter-spacing="1.4">
+    DUNNING-KRUGER EFFECT (1999) · PERCEIVED ABILITY VS. ACTUAL TEST PERFORMANCE
+  </text>
+
+  <!-- 图表主坐标系 -->
+  <g transform="translate(130, 145)">
+    <!-- 网格横线 (0, 25, 50, 75, 100 百分位，高度 360px：100% -> y=20, 0% -> y=380, 每1% = 3.6px) -->
+    <line x1="0" y1="20" x2="880" y2="20" stroke="#E2E8F0" stroke-width="1.5" stroke-dasharray="4,4"/>
+    <line x1="0" y1="110" x2="880" y2="110" stroke="#E2E8F0" stroke-width="1.5" stroke-dasharray="4,4"/>
+    <line x1="0" y1="200" x2="880" y2="200" stroke="#CBD5E1" stroke-width="1.8" stroke-dasharray="6,5"/>
+    <line x1="0" y1="290" x2="880" y2="290" stroke="#E2E8F0" stroke-width="1.5" stroke-dasharray="4,4"/>
+    <line x1="0" y1="380" x2="880" y2="380" stroke="#1E3A5F" stroke-width="2.5"/>
+    <line x1="0" y1="20" x2="0" y2="380" stroke="#1E3A5F" stroke-width="2.5"/>
+
+    <!-- Y轴刻度标签 -->
+    <text x="-16" y="25" text-anchor="end" font-family="'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#6B8E9B">100%</text>
+    <text x="-16" y="115" text-anchor="end" font-family="'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#6B8E9B">75%</text>
+    <text x="-16" y="205" text-anchor="end" font-family="'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#1E3A5F">50%</text>
+    <text x="-16" y="295" text-anchor="end" font-family="'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#6B8E9B">25%</text>
+    <text x="-16" y="385" text-anchor="end" font-family="'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#6B8E9B">0%</text>
+
+    <text x="-62" y="200" text-anchor="middle" transform="rotate(-90 -62 200)" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="14" font-weight="700" fill="#1E3A5F">
+      排名百分位（越高越优秀）
+    </text>
+
+    <!-- X轴四分位刻度：Q1=130, Q2=350, Q3=570, Q4=790 -->
+    <text x="130" y="410" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="14" font-weight="700" fill="#1E3A5F">后 25% 群体</text>
+    <text x="130" y="430" text-anchor="middle" font-family="'Segoe UI', sans-serif" font-size="12" fill="#6B8E9B">Bottom Quartile</text>
+
+    <text x="350" y="410" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="14" font-weight="700" fill="#1E3A5F">25%~50% 群体</text>
+    <text x="350" y="430" text-anchor="middle" font-family="'Segoe UI', sans-serif" font-size="12" fill="#6B8E9B">2nd Quartile</text>
+
+    <text x="570" y="410" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="14" font-weight="700" fill="#1E3A5F">50%~75% 群体</text>
+    <text x="570" y="430" text-anchor="middle" font-family="'Segoe UI', sans-serif" font-size="12" fill="#6B8E9B">3rd Quartile</text>
+
+    <text x="790" y="410" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="14" font-weight="700" fill="#1E3A5F">前 25% 群体</text>
+    <text x="790" y="430" text-anchor="middle" font-family="'Segoe UI', sans-serif" font-size="12" fill="#6B8E9B">Top Quartile</text>
+
+    <!-- 数据坐标（Kruger & Dunning 1999 逻辑推理实验典型模式）：
+         实际表现 (Actual): Q1=12% (y=337), Q2=37% (y=247), Q3=62% (y=157), Q4=86% (y=70)
+         自我评估 (Perceived): Q1=62% (y=157), Q2=60% (y=164), Q3=67% (y=139), Q4=74% (y=114)
+    -->
+
+    <!-- 能力错觉鸿沟高亮阴影区域（Q1 到交点处） -->
+    <polygon points="130,157 350,164 570,139 635,132 570,157 350,247 130,337" fill="url(#gapFill)"/>
+
+    <!-- 实际表现折线（深海蓝） -->
+    <polyline points="130,337 350,247 570,157 790,70"
+              fill="none" stroke="#1E3A5F" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- 自我评估折线（暖琥珀橙） -->
+    <polyline points="130,157 350,164 570,139 790,114"
+              fill="none" stroke="#E07A5F" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- 底部25%巨大高估垂直双箭头标注 -->
+    <line x1="130" y1="170" x2="130" y2="324" stroke="#E07A5F" stroke-width="2.5" stroke-dasharray="5,4"/>
+    <rect x="148" y="218" width="176" height="62" rx="10" fill="#FFFFFF" stroke="#E07A5F" stroke-width="1.8" filter="url(#cardShadow)"/>
+    <text x="162" y="242" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13.5" font-weight="700" fill="#E07A5F">巨大高估鸿沟 (+50%)</text>
+    <text x="162" y="264" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" fill="#475569">实际排第 12%，自评第 62%</text>
+
+    <!-- 顶部25%轻微低估标注卡片 -->
+    <line x1="790" y1="80" x2="790" y2="104" stroke="#1E3A5F" stroke-width="2.5" stroke-dasharray="4,3"/>
+    <rect x="642" y="182" width="224" height="72" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.8" filter="url(#cardShadow)"/>
+    <rect x="642" y="182" width="6" height="72" rx="3" fill="#1E3A5F"/>
+    <text x="660" y="206" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13.5" font-weight="700" fill="#1E3A5F">高手反而略微低估自己</text>
+    <text x="660" y="227" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" fill="#475569">误以为“对我简单的题，</text>
+    <text x="660" y="244" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" fill="#475569">别人肯定也觉得很简单”</text>
+    <line x1="790" y1="126" x2="790" y2="182" stroke="#6B8E9B" stroke-width="1.8" stroke-dasharray="4,4"/>
+
+    <!-- 数据圆点：实际表现 -->
+    <circle cx="130" cy="337" r="7.5" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="4"/>
+    <circle cx="350" cy="247" r="7.5" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="4"/>
+    <circle cx="570" cy="157" r="7.5" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="4"/>
+    <circle cx="790" cy="70" r="7.5" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="4"/>
+
+    <!-- 数据圆点：自我评估 -->
+    <circle cx="130" cy="157" r="7.5" fill="#FFFFFF" stroke="#E07A5F" stroke-width="4"/>
+    <circle cx="350" cy="164" r="7.5" fill="#FFFFFF" stroke="#E07A5F" stroke-width="4"/>
+    <circle cx="570" cy="139" r="7.5" fill="#FFFFFF" stroke="#E07A5F" stroke-width="4"/>
+    <circle cx="790" cy="114" r="7.5" fill="#FFFFFF" stroke="#E07A5F" stroke-width="4"/>
+
+    <!-- 关键点数值标注 -->
+    <text x="130" y="140" text-anchor="middle" font-family="'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#E07A5F">62%</text>
+    <text x="130" y="362" text-anchor="middle" font-family="'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#1E3A5F">12%</text>
+    <text x="790" y="53" text-anchor="middle" font-family="'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#1E3A5F">86%</text>
+    <text x="824" y="119" text-anchor="start" font-family="'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#E07A5F">74%</text>
+  </g>
+
+  <!-- 底部图例 -->
+  <g transform="translate(130, 625)">
+    <line x1="0" y1="-5" x2="36" y2="-5" stroke="#E07A5F" stroke-width="4.5" stroke-linecap="round"/>
+    <text x="46" y="0" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13.5" font-weight="700" fill="#1E3A5F">受试者自我评估排名（元认知判断）</text>
+
+    <line x1="340" y1="-5" x2="376" y2="-5" stroke="#1E3A5F" stroke-width="4.5" stroke-linecap="round"/>
+    <text x="386" y="0" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13.5" font-weight="700" fill="#1E3A5F">客观测试真实排名（实际能力）</text>
+  </g>
+</svg>
