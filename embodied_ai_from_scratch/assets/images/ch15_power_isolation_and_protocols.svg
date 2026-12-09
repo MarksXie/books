@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <defs>
+    <marker id="nBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="nGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10B981"/>
+    </marker>
+    <marker id="nRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+    </marker>
+  </defs>
+
+  <!-- 底板 -->
+  <rect x="4" y="4" width="952" height="532" rx="14" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="2"/>
+
+  <!-- 标题栏 -->
+  <rect x="28" y="22" width="6" height="40" rx="3" fill="#1E3A5F"/>
+  <text x="46" y="41" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="19" font-weight="700" fill="#0F172A">真机强弱电严格物理隔离安全接线图与 STS3215 / CAN MIT 协议帧解剖</text>
+  <text x="46" y="60" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="500" fill="#64748B">POWER &amp; USB GALVANIC ISOLATION + NC E-STOP · STS3215 0xFF 0xFF PACKET · MIT CAN 64-BIT COMPACT FRAME</text>
+
+  <!-- 上半部：真机强弱电严格隔离接线图 -->
+  <rect x="28" y="80" width="904" height="222" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="28" y="80" width="904" height="32" rx="12" fill="#FEF2F2"/>
+  <rect x="28" y="100" width="904" height="12" fill="#FEF2F2"/>
+  <text x="44" y="101" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="700" fill="#991B1B">A. 保命铁律：强电动力母线与弱电上位机 USB 严格电气隔离（防反电动势倒灌烧毁主板！）</text>
+
+  <!-- 左路（下方强电动力域）：独立开关电源 -> 常闭蘑菇头急停 -> 转接驱动板 -> 舵机/电机 -->
+  <rect x="44" y="206" width="168" height="78" rx="8" fill="#FFF7ED" stroke="#E07A5F" stroke-width="1.8"/>
+  <text x="128" y="229" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" fill="#9A3412">独立大功率动力电源</text>
+  <text x="128" y="248" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#C2410C">7.4V / 12V / 24V · ≥15A</text>
+  <text x="128" y="268" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#7C2D12">带过流保护 (OCP) 稳压源</text>
+
+  <!-- 常闭蘑菇头物理急停开关 NC E-Stop -->
+  <line x1="212" y1="232" x2="272" y2="232" stroke="#DC2626" stroke-width="3"/>
+  <rect x="272" y="198" width="146" height="62" rx="8" fill="#FEE2E2" stroke="#DC2626" stroke-width="2.2"/>
+  <circle cx="298" cy="229" r="14" fill="#DC2626"/>
+  <text x="298" y="233" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" font-weight="700" fill="#FFFFFF">STOP</text>
+  <text x="364" y="223" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="700" fill="#991B1B">蘑菇头急停 (NC)</text>
+  <text x="364" y="241" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" font-weight="600" fill="#B91C1C">拍下硬切断 V+ 正极!</text>
+  <line x1="418" y1="232" x2="508" y2="232" stroke="#DC2626" stroke-width="3" marker-end="url(#nRed)"/>
+  <text x="463" y="224" text-anchor="middle" font-family="Consolas, monospace" font-size="10" font-weight="700" fill="#DC2626">V_BUS (+)</text>
+
+  <!-- Power GND 线 -->
+  <line x1="212" y1="270" x2="508" y2="270" stroke="#334155" stroke-width="2.4"/>
+  <text x="345" y="285" text-anchor="middle" font-family="Consolas, monospace" font-size="10" font-weight="600" fill="#334155">PGND (动力地线)</text>
+
+  <!-- 上路（弱电逻辑控制域）：RK3568 / Y7000 USB -> USB 数字隔离器 -> 断开 VCC 跳线 -> 驱动板 -->
+  <rect x="44" y="122" width="168" height="68" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.8"/>
+  <text x="128" y="146" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" fill="#1E3A5F">RK3568 / 笔记本主机</text>
+  <text x="128" y="164" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" fill="#2563EB">脆弱的 USB 3.0 端口 (5V)</text>
+  <text x="128" y="180" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#64748B">耐压极低，严禁电机浪涌倒灌</text>
+
+  <line x1="212" y1="156" x2="270" y2="156" stroke="#2563EB" stroke-width="2.2" marker-end="url(#nBlue)"/>
+
+  <!-- USB 隔离器 (ADuM3160 / 光耦磁耦隔离墙) -->
+  <rect x="274" y="122" width="144" height="66" rx="8" fill="#ECFDF5" stroke="#10B981" stroke-width="2"/>
+  <line x1="346" y1="126" x2="346" y2="184" stroke="#10B981" stroke-width="2" stroke-dasharray="3,2"/>
+  <text x="346" y="144" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="700" fill="#065F46">USB 数字磁耦隔离器</text>
+  <text x="346" y="161" text-anchor="middle" font-family="Consolas, monospace" font-size="9.5" font-weight="700" fill="#047857">2500Vrms 电气隔离屏障</text>
+  <text x="346" y="177" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#065F46">阻断地环路与高压尖峰</text>
+
+  <!-- 断开 USB 5V VCC 跳线，仅接 TX/RX (或 CAN_H/L) 与单点信号 GND -->
+  <line x1="418" y1="140" x2="454" y2="140" stroke="#DC2626" stroke-width="2" stroke-dasharray="3,2"/>
+  <text x="466" y="144" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#DC2626">✕ 断开 5V VCC!</text>
+  <line x1="418" y1="164" x2="508" y2="164" stroke="#10B981" stroke-width="2.2" marker-end="url(#nGreen)"/>
+  <text x="463" y="178" text-anchor="middle" font-family="Consolas, monospace" font-size="9.5" font-weight="700" fill="#047857">仅信号 + GND</text>
+
+  <!-- 右侧：总线舵机/CAN 转接驱动板 -> 6 轴机械臂电机链 -->
+  <rect x="514" y="132" width="182" height="154" rx="10" fill="#F8FAFC" stroke="#475569" stroke-width="1.8"/>
+  <text x="605" y="156" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" fill="#0F172A">串口舵机 / CAN 转接板</text>
+  <rect x="528" y="168" width="154" height="36" rx="5" fill="#EFF6FF" stroke="#93C5FD"/>
+  <text x="605" y="184" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#1E3A5F">逻辑侧：拔掉 USB 供电跳线帽</text>
+  <text x="605" y="198" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#2563EB">仅共信号 (DATA / CAN) 与 GND</text>
+  <rect x="528" y="214" width="154" height="58" rx="5" fill="#FFF7ED" stroke="#FDBA74"/>
+  <text x="605" y="234" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#9A3412">动力侧：并联 TVS 瞬态抑制管</text>
+  <text x="605" y="250" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#C2410C">+ 大容量电解电容吸收急停</text>
+  <text x="605" y="264" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#C2410C">再生制动反电动势 (Back-EMF)</text>
+
+  <!-- 菊花链串接机械臂关节 -->
+  <line x1="696" y1="210" x2="730" y2="210" stroke="#1E3A5F" stroke-width="2.6" marker-end="url(#nBlue)"/>
+  <rect x="736" y="132" width="178" height="154" rx="10" fill="#EFF6FF" stroke="#1E3A5F" stroke-width="1.8"/>
+  <text x="825" y="156" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" fill="#1E3A5F">6 轴机械臂菊花链总线</text>
+  <rect x="752" y="168" width="146" height="28" rx="5" fill="#FFFFFF" stroke="#2563EB"/>
+  <text x="825" y="186" text-anchor="middle" font-family="Consolas, monospace" font-size="10.5" font-weight="700" fill="#1E3A5F">ID=1 Base ↔ ID=2..5</text>
+  <rect x="752" y="204" width="146" height="28" rx="5" fill="#FFFFFF" stroke="#2563EB"/>
+  <text x="825" y="222" text-anchor="middle" font-family="Consolas, monospace" font-size="10.5" font-weight="700" fill="#1E3A5F">ID=6 Gripper (夹爪)</text>
+  <text x="825" y="254" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#047857">CAN 末端必接 120Ω 终端电阻</text>
+  <text x="825" y="272" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#475569">波特率：1 Mbps 高速通信</text>
+
+  <!-- 下半部左：Feetech STS3215 字节帧解剖 -->
+  <rect x="28" y="314" width="440" height="198" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="28" y="314" width="440" height="32" rx="12" fill="#EFF6FF"/>
+  <rect x="28" y="334" width="440" height="12" fill="#EFF6FF"/>
+  <text x="44" y="335" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#1E3A5F">B1. STS3215 串口总线舵机指令帧 (1Mbps 半双工 TTL)</text>
+
+  <!-- 字节格排列 (x=44, y=362, 总宽 408px) -->
+  <g transform="translate(44, 364)">
+    <rect x="0" y="0" width="76" height="44" rx="4" fill="#1E3A5F"/>
+    <text x="38" y="19" text-anchor="middle" font-family="Consolas, monospace" font-size="10.5" font-weight="700" fill="#FFFFFF">0xFF 0xFF</text>
+    <text x="38" y="35" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#93C5FD">帧头 (2B)</text>
+
+    <rect x="80" y="0" width="50" height="44" rx="4" fill="#2563EB"/>
+    <text x="105" y="19" text-anchor="middle" font-family="Consolas, monospace" font-size="10.5" font-weight="700" fill="#FFFFFF">ID</text>
+    <text x="105" y="35" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#DBEAFE">0xFE广播</text>
+
+    <rect x="134" y="0" width="50" height="44" rx="4" fill="#3B82F6"/>
+    <text x="159" y="19" text-anchor="middle" font-family="Consolas, monospace" font-size="10.5" font-weight="700" fill="#FFFFFF">Len</text>
+    <text x="159" y="35" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#DBEAFE">N+2 (1B)</text>
+
+    <rect x="188" y="0" width="60" height="44" rx="4" fill="#E07A5F"/>
+    <text x="218" y="19" text-anchor="middle" font-family="Consolas, monospace" font-size="10.5" font-weight="700" fill="#FFFFFF">Instr</text>
+    <text x="218" y="35" text-anchor="middle" font-family="Consolas, monospace" font-size="9" fill="#FFEDD5">0x83同步写</text>
+
+    <rect x="252" y="0" width="92" height="44" rx="4" fill="#10B981"/>
+    <text x="298" y="19" text-anchor="middle" font-family="Consolas, monospace" font-size="10.5" font-weight="700" fill="#FFFFFF">Params 1..N</text>
+    <text x="298" y="35" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#ECFDF5">小端低位在前</text>
+
+    <rect x="348" y="0" width="60" height="44" rx="4" fill="#F59E0B"/>
+    <text x="378" y="19" text-anchor="middle" font-family="Consolas, monospace" font-size="10" font-weight="700" fill="#FFFFFF">ChkSum</text>
+    <text x="378" y="35" text-anchor="middle" font-family="Consolas, monospace" font-size="9" fill="#FEF3C7">~(∑)&amp;0xFF</text>
+  </g>
+
+  <text x="46" y="432" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#334155">• <tspan font-weight="700" fill="#1E3A5F">12-bit 磁编码器分辨率</tspan>：0 ~ 4095 对应 0° ~ 360°（中位零点 = <tspan font-weight="700">2048</tspan>）</text>
+  <text x="46" y="452" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#334155">• <tspan font-weight="700" fill="#C2410C">高频铁律</tspan>：必须用 <tspan font-family="Consolas, monospace" font-weight="700">0x83 SYNC_WRITE</tspan> 一帧打包全部 6 轴目标位置，</text>
+  <text x="46" y="470" text-anchor="middle" dx="196" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#475569">严禁逐轴轮询单发（省去 6 倍串口半双工转向等待延迟！）</text>
+  <text x="46" y="492" font-family="Consolas, monospace" font-size="10" font-weight="600" fill="#047857">ticks = clamp(2048 + round(q_rad * sign * 2048 / π), 0, 4095)</text>
+
+  <!-- 下半部右：CAN MIT 8 字节 (64-bit) 紧凑阻抗控制位域 -->
+  <rect x="484" y="314" width="448" height="198" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="484" y="314" width="448" height="32" rx="12" fill="#1E3A5F"/>
+  <rect x="484" y="334" width="448" height="12" fill="#1E3A5F"/>
+  <text x="708" y="335" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">B2. 准直驱关节电机 CAN MIT 模式 8-Byte (64 bits) 紧凑位域</text>
+
+  <!-- 精确按 64 bits 比例尺绘制！总宽 416px -> 每 bit = 6.5px: 16*6.5=104px, 12*6.5=78px (104 + 78*4 = 416px!) -->
+  <g transform="translate(500, 364)">
+    <rect x="0" y="0" width="104" height="44" rx="4" fill="#2563EB"/>
+    <text x="52" y="19" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#FFFFFF">p_des (16b)</text>
+    <text x="52" y="35" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#DBEAFE">期望位置 rad</text>
+
+    <rect x="106" y="0" width="76" height="44" rx="4" fill="#0284C7"/>
+    <text x="144" y="19" text-anchor="middle" font-family="Consolas, monospace" font-size="10.5" font-weight="700" fill="#FFFFFF">v_des (12b)</text>
+    <text x="144" y="35" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#E0F2FE">期望速度</text>
+
+    <rect x="184" y="0" width="76" height="44" rx="4" fill="#10B981"/>
+    <text x="222" y="19" text-anchor="middle" font-family="Consolas, monospace" font-size="10.5" font-weight="700" fill="#FFFFFF">Kp (12b)</text>
+    <text x="222" y="35" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#ECFDF5">位置刚度</text>
+
+    <rect x="262" y="0" width="76" height="44" rx="4" fill="#059669"/>
+    <text x="300" y="19" text-anchor="middle" font-family="Consolas, monospace" font-size="10.5" font-weight="700" fill="#FFFFFF">Kd (12b)</text>
+    <text x="300" y="35" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#ECFDF5">速度阻尼</text>
+
+    <rect x="340" y="0" width="76" height="44" rx="4" fill="#E07A5F"/>
+    <text x="378" y="19" text-anchor="middle" font-family="Consolas, monospace" font-size="10.5" font-weight="700" fill="#FFFFFF">t_ff (12b)</text>
+    <text x="378" y="35" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#FFEDD5">前馈力矩</text>
+  </g>
+
+  <text x="708" y="427" text-anchor="middle" font-family="Consolas, monospace" font-size="10" font-weight="700" fill="#64748B">16 + 12 + 12 + 12 + 12 = 64 bits (单帧标准 CAN 2.0 载荷恰好装满 8 Bytes!)</text>
+
+  <!-- 驱动器内部 20kHz 混合阻抗控制律卡片 -->
+  <rect x="500" y="436" width="416" height="60" rx="6" fill="#ECFDF5" stroke="#6EE7B7"/>
+  <text x="708" y="456" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" font-weight="700" fill="#065F46">τ_cmd = Kp·(p_des − p) + Kd·(v_des − v) + t_ff</text>
+  <text x="708" y="476" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="10" fill="#047857">柔顺秘诀：接触操作时调低 Kp 避免刚性碰撞弹飞；看门狗超时置 Kp=0, Kd&gt;0 纯阻尼刹停！</text>
+</svg>

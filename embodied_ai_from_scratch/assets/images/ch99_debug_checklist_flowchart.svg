@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <defs>
+    <marker id="nBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="nGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10B981"/>
+    </marker>
+    <marker id="nOrange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#E07A5F"/>
+    </marker>
+  </defs>
+
+  <!-- 底板 -->
+  <rect x="4" y="4" width="952" height="532" rx="14" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="2"/>
+
+  <!-- 标题栏 -->
+  <rect x="28" y="22" width="6" height="40" rx="3" fill="#1E3A5F"/>
+  <text x="46" y="41" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="19" font-weight="700" fill="#0F172A">附录排障决策树：“训练 Loss 已经很低，为什么真机/仿真还是抓不到物体？”</text>
+  <text x="46" y="60" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="500" fill="#64748B">SYSTEMATIC 5-GATE EMBODIED AI DEBUGGING CHECKLIST: STATS · RGB/CAM ID · ZERO/SIGN · TIMING · LIGHTING</text>
+
+  <!-- 顶部故障症状入口横幅 -->
+  <rect x="28" y="76" width="904" height="42" rx="8" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.8"/>
+  <text x="480" y="102" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#991B1B">🚨 典型症状：Train / Val Loss 收敛极佳，但上机部署后机械臂原地抽搐、反向乱甩、悬停不落爪或抓偏</text>
+
+  <!-- 五关系统排障流水线（上排 ① → ② → ③，下排 ④ → ⑤ → 成功闭环） -->
+
+  <!-- 第 ① 关：反归一化统计量匹配 (x=28, y=134, w=282, h=176) -->
+  <rect x="28" y="134" width="282" height="176" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8"/>
+  <rect x="28" y="134" width="282" height="32" rx="10" fill="#1E3A5F"/>
+  <rect x="28" y="154" width="282" height="12" fill="#1E3A5F"/>
+  <text x="42" y="155" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF">第 ① 关：归一化与反归一化统计量</text>
+
+  <text x="42" y="186" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="700" fill="#B91C1C">常见死因（占部署翻车 40%！）：</text>
+  <text x="42" y="205" font-family="system-ui, sans-serif" font-size="10.5" fill="#334155">• 推理漏加载 <tspan font-family="Consolas, monospace" font-weight="700">dataset_stats.json</tspan></text>
+  <text x="42" y="223" text-anchor="start" font-family="system-ui, sans-serif" font-size="10.5" fill="#334155">• 输出动作忘乘 <tspan font-family="Consolas, monospace">std</tspan> 加 <tspan font-family="Consolas, monospace">mean</tspan> → 微颤不动</text>
+  <text x="42" y="241" font-family="system-ui, sans-serif" font-size="10.5" fill="#334155">• 换新数据集重训后仍用旧版 stats 文件</text>
+  <rect x="40" y="254" width="258" height="44" rx="6" fill="#ECFDF5" stroke="#6EE7B7"/>
+  <text x="169" y="272" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#065F46">✓ 验证标准：喂入训练集第 0 帧观测，</text>
+  <text x="169" y="288" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#047857">C++/ONNX 输出必须与专家真值误差 &lt; 1e-4！</text>
+
+  <line x1="310" y1="222" x2="334" y2="222" stroke="#2563EB" stroke-width="2.4" marker-end="url(#nBlue)"/>
+
+  <!-- 第 ② 关：双相机 ID 与 RGB/BGR 通道 (x=338, y=134, w=282, h=176) -->
+  <rect x="338" y="134" width="282" height="176" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8"/>
+  <rect x="338" y="134" width="282" height="32" rx="10" fill="#1E3A5F"/>
+  <rect x="338" y="154" width="282" height="12" fill="#1E3A5F"/>
+  <text x="352" y="155" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF">第 ② 关：相机 ID 顺序与 RGB/BGR</text>
+
+  <text x="352" y="186" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="700" fill="#B91C1C">常见死因（视觉特征彻底错乱）：</text>
+  <text x="352" y="205" font-family="system-ui, sans-serif" font-size="10.5" fill="#334155">• OpenCV 默认 <tspan font-weight="700" fill="#DC2626">BGR</tspan>，模型训练期望 <tspan font-weight="700" fill="#2563EB">RGB</tspan>！</text>
+  <text x="352" y="223" font-family="system-ui, sans-serif" font-size="10.5" fill="#334155">• 重启后 <tspan font-family="Consolas, monospace">/dev/video0</tspan> 与 <tspan font-family="Consolas, monospace">video2</tspan> 腕部/全局颠倒</text>
+  <text x="352" y="241" font-family="system-ui, sans-serif" font-size="10.5" fill="#334155">• 图像 Resize 拉伸变形 vs CenterCrop 不一致</text>
+  <rect x="350" y="254" width="258" height="44" rx="6" fill="#ECFDF5" stroke="#6EE7B7"/>
+  <text x="479" y="272" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#065F46">✓ 修复方案：用 udev 绑定物理 USB 端口路径，</text>
+  <text x="479" y="288" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#047857">推理前把送入模型的 Tensor 存盘肉眼核验颜色！</text>
+
+  <line x1="620" y1="222" x2="644" y2="222" stroke="#2563EB" stroke-width="2.4" marker-end="url(#nBlue)"/>
+
+  <!-- 第 ③ 关：装配零位偏移与旋转极性 (x=648, y=134, w=284, h=176) -->
+  <rect x="648" y="134" width="284" height="176" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8"/>
+  <rect x="648" y="134" width="284" height="32" rx="10" fill="#1E3A5F"/>
+  <rect x="648" y="154" width="284" height="12" fill="#1E3A5F"/>
+  <text x="662" y="155" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF">第 ③ 关：零位偏移与关节旋转极性</text>
+
+  <text x="662" y="186" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="700" fill="#B91C1C">常见死因（一上电就往反方向猛拐）：</text>
+  <text x="662" y="205" font-family="system-ui, sans-serif" font-size="10.5" fill="#334155">• 舵机装错一个齿 → 整臂末端偏移 3~5 cm</text>
+  <text x="662" y="223" font-family="system-ui, sans-serif" font-size="10.5" fill="#334155">• URDF 右手定则正方向与舵机刻度方向相反</text>
+  <text x="662" y="241" font-family="system-ui, sans-serif" font-size="10.5" fill="#334155">• 弧度 (rad) 与角度 (deg) 单位混用</text>
+  <rect x="660" y="254" width="260" height="44" rx="6" fill="#ECFDF5" stroke="#6EE7B7"/>
+  <text x="790" y="272" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#065F46">✓ 修复方案：脱离策略，逐轴发 +0.1 rad 微动，</text>
+  <text x="790" y="288" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#047857">核对真机与 MuJoCo 转向及零位 YAML 校准表！</text>
+
+  <!-- 跨行折返箭头 ③ -> ④ -->
+  <path d="M 790 310 L 790 326 L 169 326 L 169 340" fill="none" stroke="#E07A5F" stroke-width="2.2" marker-end="url(#nOrange)"/>
+
+  <!-- 第 ④ 关：控制节拍与插值时间戳对齐 (x=28, y=344, w=282, h=170) -->
+  <rect x="28" y="344" width="282" height="170" rx="10" fill="#FFFFFF" stroke="#E07A5F" stroke-width="1.8"/>
+  <rect x="28" y="344" width="282" height="32" rx="10" fill="#C2410C"/>
+  <rect x="28" y="364" width="282" height="12" fill="#C2410C"/>
+  <text x="42" y="365" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF">第 ④ 关：控制节拍与动作块时间戳</text>
+
+  <text x="42" y="394" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="700" fill="#9A3412">常见死因（慢半拍抓空或震荡打摆）：</text>
+  <text x="42" y="413" font-family="system-ui, sans-serif" font-size="10.5" fill="#334155">• 示教采集 30Hz，推理只跑 10Hz 却逐帧步进</text>
+  <text x="42" y="431" font-family="system-ui, sans-serif" font-size="10.5" fill="#334155">• 回合 Reset 时未清空历史观测队列与旧集成池</text>
+  <text x="42" y="449" font-family="system-ui, sans-serif" font-size="10.5" fill="#334155">• 相对动作 Δq 误当绝对位置 q_des 下发</text>
+  <rect x="40" y="460" width="258" height="42" rx="6" fill="#FFFBEB" stroke="#FDE68A"/>
+  <text x="169" y="477" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#92400E">✓ 修复方案：以 CLOCK_MONOTONIC 物理时间</text>
+  <text x="169" y="493" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#78350F">索引插值 ActionChunk，严禁按循环次数盲走！</text>
+
+  <line x1="310" y1="429" x2="334" y2="429" stroke="#E07A5F" stroke-width="2.4" marker-end="url(#nOrange)"/>
+
+  <!-- 第 ⑤ 关：自动曝光闪烁与环境 OOD 干扰 (x=338, y=344, w=282, h=170) -->
+  <rect x="338" y="344" width="282" height="170" rx="10" fill="#FFFFFF" stroke="#E07A5F" stroke-width="1.8"/>
+  <rect x="338" y="344" width="282" height="32" rx="10" fill="#C2410C"/>
+  <rect x="338" y="364" width="282" height="12" fill="#C2410C"/>
+  <text x="352" y="365" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF">第 ⑤ 关：自动曝光闪烁与环境干扰</text>
+
+  <text x="352" y="394" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="700" fill="#9A3412">常见死因（上午抓得准、下午全抓偏）：</text>
+  <text x="352" y="413" font-family="system-ui, sans-serif" font-size="10.5" fill="#334155">• 相机开启自动曝光/自动白平衡，手臂进画面</text>
+  <text x="352" y="431" font-family="system-ui, sans-serif" font-size="10.5" fill="#334155">  瞬间背景亮度突变，触发视觉编码器特征漂移</text>
+  <text x="352" y="449" font-family="system-ui, sans-serif" font-size="10.5" fill="#334155">• 桌面闯入花哨水杯/反光杂物分散注意力权重</text>
+  <rect x="350" y="460" width="258" height="42" rx="6" fill="#FFFBEB" stroke="#FDE68A"/>
+  <text x="479" y="477" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#92400E">✓ 修复方案：v4l2-ctl 锁定手动曝光与白平衡</text>
+  <text x="479" y="493" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#78350F">+ 训练加 ColorJitter + 采集 20 条纠偏演示！</text>
+
+  <line x1="620" y1="429" x2="644" y2="429" stroke="#10B981" stroke-width="2.8" marker-end="url(#nGreen)"/>
+
+  <!-- 终点：开环回放黄金试金石 & 稳定抓取闭环 (x=648, y=344, w=284, h=170) -->
+  <rect x="648" y="344" width="284" height="170" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="2.2"/>
+  <rect x="648" y="344" width="284" height="32" rx="10" fill="#047857"/>
+  <rect x="648" y="364" width="284" height="12" fill="#047857"/>
+  <text x="790" y="365" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF">🏆 黄金试金石与真机闭环成功</text>
+
+  <text x="662" y="395" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="700" fill="#065F46">上策略前必做【开环轨迹回放测试】：</text>
+  <text x="662" y="415" font-family="system-ui, sans-serif" font-size="10.5" fill="#064E3B">1. 不跑神经网络，直接把数据集里一条成功示教</text>
+  <text x="662" y="433" font-family="system-ui, sans-serif" font-size="10.5" fill="#064E3B">   轨迹送进 C++ 500Hz 控制环在真机回放；</text>
+  <text x="662" y="451" font-family="system-ui, sans-serif" font-size="10.5" fill="#064E3B">2. 开环能复现抓取 → 硬件/零位/通信 100% 没问题</text>
+  <rect x="662" y="463" width="256" height="38" rx="6" fill="#10B981"/>
+  <text x="790" y="486" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">✓ 五关全通：丝滑稳健具身抓取闭环！</text>
+</svg>

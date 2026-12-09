@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <defs>
+    <marker id="nBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="nGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10B981"/>
+    </marker>
+    <marker id="nOrange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#E07A5F"/>
+    </marker>
+  </defs>
+
+  <!-- 底板 -->
+  <rect x="4" y="4" width="952" height="532" rx="14" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="2"/>
+
+  <!-- 标题栏 -->
+  <rect x="28" y="22" width="6" height="40" rx="3" fill="#1E3A5F"/>
+  <text x="46" y="41" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="19" font-weight="700" fill="#0F172A">具身终极双部署模式架构：端侧独立/HIL 硬件在环 vs 大小脑异构协同</text>
+  <text x="46" y="60" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="500" fill="#64748B">MODE 1: STANDALONE RK3568 &amp; MUJOCO HIL · MODE 2: GPU BRAIN (UDP 19095) + RT CEREBELLUM + ROS 2 JAZZY</text>
+
+  <!-- 左半图：模式一（端侧独立闭环 & HIL 硬件在环） -->
+  <rect x="28" y="80" width="438" height="432" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="28" y="80" width="438" height="34" rx="12" fill="#EFF6FF"/>
+  <rect x="28" y="102" width="438" height="12" fill="#EFF6FF"/>
+  <text x="44" y="102" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="700" fill="#1E3A5F">模式一：RK3568 端侧独立闭环 &amp; HIL 硬件在环仿真</text>
+
+  <!-- RK3568 端侧计算盒 -->
+  <rect x="48" y="128" width="398" height="156" rx="10" fill="#F8FAFC" stroke="#2563EB" stroke-width="2"/>
+  <rect x="60" y="138" width="214" height="22" rx="4" fill="#1E3A5F"/>
+  <text x="167" y="153" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#FFFFFF">RK3568 开发板 (Ubuntu 24.04 + RT)</text>
+  <text x="358" y="153" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#047857">适用轻量 MLP / ACT / CNN</text>
+
+  <!-- 板内双模块 -->
+  <rect x="62" y="172" width="166" height="96" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+  <text x="145" y="194" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#1E3A5F">端侧 ONNX 推理线程</text>
+  <text x="145" y="213" text-anchor="middle" font-family="Consolas, monospace" font-size="10" fill="#2563EB">ARM64 CPU / RKNN</text>
+  <text x="145" y="231" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#475569">20~30Hz 本地推理</text>
+  <text x="145" y="249" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" font-weight="600" fill="#1E3A5F">零外部网络依赖！</text>
+
+  <line x1="228" y1="220" x2="260" y2="220" stroke="#E07A5F" stroke-width="2.2" marker-end="url(#nOrange)"/>
+
+  <rect x="264" y="172" width="168" height="96" rx="8" fill="#ECFDF5" stroke="#10B981" stroke-width="1.6"/>
+  <text x="348" y="194" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#065F46">500Hz 硬实时控制线程</text>
+  <text x="348" y="213" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#047857">样条插值 + SafetyGuard</text>
+  <text x="348" y="231" text-anchor="middle" font-family="Consolas, monospace" font-size="9.5" font-weight="700" fill="#065F46">IHardwareBackend</text>
+  <text x="348" y="249" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#047857">一键切换仿真 / 真机后端</text>
+
+  <!-- 分支箭头 1: HIL 硬件在环 (左下方) -->
+  <path d="M 298 284 L 298 314 L 146 314 L 146 344" fill="none" stroke="#2563EB" stroke-width="2.2" marker-end="url(#nBlue)"/>
+  <rect x="64" y="303" width="164" height="20" rx="4" fill="#DBEAFE"/>
+  <text x="146" y="317" text-anchor="middle" font-family="Consolas, monospace" font-size="9.5" font-weight="700" fill="#1E3A5F">分支 A: 千兆网口 UDP HIL</text>
+
+  <rect x="48" y="348" width="192" height="114" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/>
+  <text x="144" y="370" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="700" fill="#1E3A5F">Y7000 MuJoCo (HIL 孪生)</text>
+  <text x="144" y="390" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#334155">无真机时同样完整压测</text>
+  <text x="144" y="407" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#334155">RK3568 ARM64 C++ 二进制、</text>
+  <text x="144" y="424" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#334155">插值器与看门狗逻辑！</text>
+  <text x="144" y="446" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#2563EB">✓ 上电接真机前必过关卡</text>
+
+  <!-- 分支箭头 2: 端侧独立真机直驱 (右下方) -->
+  <path d="M 382 284 L 382 344" fill="none" stroke="#10B981" stroke-width="2.4" marker-end="url(#nGreen)"/>
+  <rect x="296" y="303" width="144" height="20" rx="4" fill="#D1FAE5"/>
+  <text x="368" y="317" text-anchor="middle" font-family="Consolas, monospace" font-size="9.5" font-weight="700" fill="#065F46">分支 B: 隔离串口 / CAN</text>
+
+  <rect x="254" y="348" width="192" height="114" rx="8" fill="#ECFDF5" stroke="#10B981" stroke-width="1.8"/>
+  <text x="350" y="370" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="700" fill="#065F46">物理 6 轴机械臂真机</text>
+  <text x="350" y="390" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#065F46">STS3215 / CAN MIT 直驱</text>
+  <text x="350" y="407" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#065F46">整机拔掉网线独立运行，</text>
+  <text x="350" y="424" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#065F46">功耗仅 5W，适合嵌入式交付</text>
+  <text x="350" y="446" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#047857">✓ 极简高可靠端侧闭环</text>
+
+  <text x="247" y="490" text-anchor="middle" font-family="Consolas, monospace" font-size="10.5" font-weight="600" fill="#475569">--backend=mujoco_udp  ⇄  --backend=sts3215</text>
+
+  <!-- 右半图：模式二（大小脑异构协同 + ROS 2 Jazzy 旁路可视化） -->
+  <rect x="482" y="80" width="450" height="432" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="482" y="80" width="450" height="34" rx="12" fill="#1E3A5F"/>
+  <rect x="482" y="102" width="450" height="12" fill="#1E3A5F"/>
+  <text x="707" y="102" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">模式二：GPU 大脑 + RK3568 硬实时小脑异构协同</text>
+
+  <!-- 上层：上位机 GPU 大脑 -->
+  <rect x="502" y="128" width="410" height="106" rx="10" fill="#FFF7ED" stroke="#E07A5F" stroke-width="2"/>
+  <rect x="514" y="138" width="184" height="22" rx="4" fill="#C2410C"/>
+  <text x="606" y="153" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#FFFFFF">上位机 GPU 大脑 (20~30 Hz)</text>
+  <text x="712" y="153" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#9A3412">RTX 4060 (BF16) / Y7000 (FP32)</text>
+
+  <text x="518" y="180" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#7C2D12">• 运行重型 <tspan font-weight="700">SmolVLA (450M) / Diffusion Policy</tspan> 多步去噪与语言规划</text>
+  <text x="518" y="200" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#7C2D12">• 突破嵌入式板算力瓶颈，输出未来 H 步 <tspan font-family="Consolas, monospace" font-weight="700">ActionChunk</tspan> 轨迹包</text>
+  <text x="518" y="219" font-family="Consolas, monospace" font-size="9.5" font-weight="600" fill="#9A3412">Packet: [Magic 0x4541 | seq_id | t0_ns | H×6 float32 | CRC32]</text>
+
+  <!-- 中间千兆以太网 UDP 19095 双向链路 -->
+  <line x1="636" y1="234" x2="636" y2="274" stroke="#E07A5F" stroke-width="2.6" marker-end="url(#nOrange)"/>
+  <line x1="784" y1="278" x2="784" y2="238" stroke="#2563EB" stroke-width="2.2" marker-end="url(#nBlue)"/>
+  <rect x="526" y="244" width="218" height="22" rx="4" fill="#FFEDD5" stroke="#E07A5F"/>
+  <text x="635" y="259" text-anchor="middle" font-family="Consolas, monospace" font-size="10" font-weight="700" fill="#C2410C">UDP :19095 下发 ActionChunk</text>
+  <rect x="752" y="244" width="152" height="22" rx="4" fill="#DBEAFE" stroke="#2563EB"/>
+  <text x="828" y="259" text-anchor="middle" font-family="Consolas, monospace" font-size="10" font-weight="700" fill="#1E3A5F">状态 q_t &amp; 视频流回传</text>
+
+  <!-- 中下层：RK3568 硬实时小脑 -->
+  <rect x="502" y="278" width="410" height="106" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="2"/>
+  <rect x="514" y="288" width="194" height="22" rx="4" fill="#047857"/>
+  <text x="611" y="303" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#FFFFFF">RK3568 硬实时小脑 (500 Hz, 2ms)</text>
+  <text x="720" y="303" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#065F46">PREEMPT_RT + 无锁队列</text>
+
+  <text x="518" y="329" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#065F46">• 吸收网络微抖动：靠 H 步动作块缓冲 + 500Hz 三次样条插值保持丝滑</text>
+  <text x="518" y="349" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#B91C1C">• <tspan font-weight="700">断网保命兜底</tspan>：网线松脱超时 &gt; 50ms，小脑本地立即触发阻尼缓停！</text>
+  <text x="518" y="369" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="10" fill="#047857">• 异步低频镜像状态拷贝至旁路遥测线程（绝不卡住 500Hz 主控制环）</text>
+
+  <!-- 底层左：直驱物理真机；底层右：旁路 ROS 2 Jazzy + Foxglove 可视化 -->
+  <line x1="600" y1="384" x2="600" y2="414" stroke="#10B981" stroke-width="2.4" marker-end="url(#nGreen)"/>
+  <rect x="502" y="418" width="192" height="78" rx="8" fill="#ECFDF5" stroke="#10B981" stroke-width="1.8"/>
+  <text x="598" y="443" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#065F46">6 轴物理机械臂真机</text>
+  <text x="598" y="463" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#047857">隔离 USB-TTL / SocketCAN</text>
+  <text x="598" y="481" text-anchor="middle" font-family="Consolas, monospace" font-size="9.5" font-weight="700" fill="#065F46">Jitter &lt; 100 μs 硬实时驱动</text>
+
+  <!-- 旁路虚线箭头至 ROS 2 Jazzy -->
+  <line x1="810" y1="384" x2="810" y2="414" stroke="#2563EB" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#nBlue)"/>
+  <rect x="708" y="418" width="204" height="78" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <text x="810" y="440" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#1E3A5F">旁路 ROS 2 Jazzy 遥测桥</text>
+  <text x="810" y="458" text-anchor="middle" font-family="Consolas, monospace" font-size="9.5" fill="#2563EB">/joint_states · /tf2</text>
+  <text x="810" y="475" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" font-weight="600" fill="#334155">Foxglove / RViz2 波形诊断</text>
+  <text x="810" y="489" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.5" fill="#64748B">(仅作旁路观测，严禁串入控制环!)</text>
+</svg>

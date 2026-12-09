@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <defs>
+    <marker id="nBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="nGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10B981"/>
+    </marker>
+    <marker id="nOrange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#E07A5F"/>
+    </marker>
+  </defs>
+
+  <!-- 底板 -->
+  <rect x="4" y="4" width="952" height="532" rx="14" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="2"/>
+
+  <!-- 标题栏 -->
+  <rect x="28" y="22" width="6" height="40" rx="3" fill="#1E3A5F"/>
+  <text x="46" y="41" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="19" font-weight="700" fill="#0F172A">C++17 异步无锁双环实时控制引擎解剖（30Hz 推理 ↔ 500Hz 硬实时控制）</text>
+  <text x="46" y="60" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="500" fill="#64748B">30Hz ONNX PRODUCER · ALIGNAS(64) STD::ATOMIC SPSC RING BUFFER · PREEMPT_RT SCHED_FIFO 500Hz CONSUMER</text>
+
+  <!-- 左栏：30Hz 视觉与 ONNX 推理生产者线程 (x=28, w=256) -->
+  <rect x="28" y="80" width="256" height="432" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="28" y="80" width="256" height="36" rx="12" fill="#EFF6FF"/>
+  <rect x="28" y="104" width="256" height="12" fill="#EFF6FF"/>
+  <text x="156" y="103" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#1E3A5F">1. 推理生产者线程 (30 Hz)</text>
+
+  <rect x="44" y="126" width="224" height="24" rx="4" fill="#F1F5F9"/>
+  <text x="156" y="142" text-anchor="middle" font-family="Consolas, monospace" font-size="10" font-weight="700" fill="#475569">SCHED_OTHER · Core 0~2 · dt≈33.3ms</text>
+
+  <!-- Step 1: 相机与最新关节状态读取 -->
+  <rect x="44" y="162" width="224" height="68" rx="8" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.4"/>
+  <text x="156" y="183" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="700" fill="#0F172A">① 多模态观测采集 &amp; 归一化</text>
+  <text x="156" y="201" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#475569">V4L2 双相机零拷贝 BGR→RGB</text>
+  <text x="156" y="218" text-anchor="middle" font-family="Consolas, monospace" font-size="9.5" fill="#2563EB">(obs − mean) / std 严格对齐</text>
+
+  <line x1="156" y1="230" x2="156" y2="252" stroke="#2563EB" stroke-width="2" marker-end="url(#nBlue)"/>
+
+  <!-- Step 2: ONNX Runtime C++ 推理 -->
+  <rect x="44" y="256" width="224" height="84" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.8"/>
+  <text x="156" y="279" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" fill="#1E3A5F">② ONNX Runtime C++ 引擎</text>
+  <text x="156" y="298" text-anchor="middle" font-family="Consolas, monospace" font-size="10" font-weight="600" fill="#2563EB">Ort::Session::Run()</text>
+  <text x="156" y="315" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#475569">启动期预分配输入/输出 Buffer</text>
+  <text x="156" y="330" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#475569">允许 15~30ms 推理抖动，不阻塞右环</text>
+
+  <line x1="156" y1="340" x2="156" y2="362" stroke="#2563EB" stroke-width="2" marker-end="url(#nBlue)"/>
+
+  <!-- Step 3: 封装带单调时间戳的 ActionChunk -->
+  <rect x="44" y="366" width="224" height="82" rx="8" fill="#ECFDF5" stroke="#10B981" stroke-width="1.6"/>
+  <text x="156" y="388" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#065F46">struct ActionChunk (POD)</text>
+  <text x="156" y="406" text-anchor="middle" font-family="Consolas, monospace" font-size="9.5" fill="#047857">uint64_t t0_ns; // MONOTONIC</text>
+  <text x="156" y="422" text-anchor="middle" font-family="Consolas, monospace" font-size="9.5" fill="#047857">float q_seq[H][6]; // 反归一化</text>
+  <text x="156" y="438" text-anchor="middle" font-family="Consolas, monospace" font-size="9.5" fill="#065F46">uint32_t seq_id, horizon;</text>
+
+  <text x="156" y="480" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#64748B">严禁混用容易被 NTP 跳变的系统墙钟！</text>
+
+  <!-- 中栏：alignas(64) std::atomic 无锁 SpscRingBuffer (x=302, w=256) -->
+  <rect x="302" y="80" width="256" height="432" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="302" y="80" width="256" height="36" rx="12" fill="#FFF7ED"/>
+  <rect x="302" y="104" width="256" height="12" fill="#FFF7ED"/>
+  <text x="430" y="103" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#9A3412">2. 无锁环形队列 SpscRingBuffer</text>
+
+  <!-- 推入箭头 try_push -->
+  <path d="M 268 406 L 292 406 L 292 246 L 318 246" fill="none" stroke="#E07A5F" stroke-width="2.4" marker-end="url(#nOrange)"/>
+
+  <!-- 环形 Buffer 视觉示意 -->
+  <rect x="318" y="130" width="224" height="196" rx="10" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.6"/>
+  <text x="430" y="151" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#B45309">SpscRingBuffer&lt;ActionChunk, 16&gt;</text>
+
+  <!-- 环形圆盘 8 槽位示意 (cx=430, cy=224, R=52) -->
+  <circle cx="430" cy="224" r="54" fill="#FFFFFF" stroke="#E07A5F" stroke-width="2"/>
+  <circle cx="430" cy="224" r="26" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.5"/>
+  <line x1="430" y1="170" x2="430" y2="198" stroke="#F59E0B"/><line x1="430" y1="250" x2="430" y2="278" stroke="#F59E0B"/>
+  <line x1="376" y1="224" x2="404" y2="224" stroke="#F59E0B"/><line x1="456" y1="224" x2="484" y2="224" stroke="#F59E0B"/>
+  <line x1="392" y1="186" x2="412" y2="206" stroke="#F59E0B"/><line x1="448" y1="242" x2="468" y2="262" stroke="#F59E0B"/>
+  <line x1="468" y1="186" x2="448" y2="206" stroke="#F59E0B"/><line x1="412" y1="242" x2="392" y2="262" stroke="#F59E0B"/>
+  <text x="430" y="222" text-anchor="middle" font-family="Consolas, monospace" font-size="9.5" font-weight="700" fill="#B45309">Lock</text>
+  <text x="430" y="234" text-anchor="middle" font-family="Consolas, monospace" font-size="9.5" font-weight="700" fill="#B45309">Free!</text>
+
+  <!-- head / tail 标签 -->
+  <rect x="326" y="182" width="46" height="22" rx="4" fill="#DBEAFE" stroke="#2563EB"/>
+  <text x="349" y="197" text-anchor="middle" font-family="Consolas, monospace" font-size="9.5" font-weight="700" fill="#1E3A5F">head_</text>
+  <rect x="488" y="242" width="46" height="22" rx="4" fill="#D1FAE5" stroke="#10B981"/>
+  <text x="511" y="257" text-anchor="middle" font-family="Consolas, monospace" font-size="9.5" font-weight="700" fill="#065F46">tail_</text>
+
+  <text x="430" y="302" text-anchor="middle" font-family="Consolas, monospace" font-size="9.5" font-weight="700" fill="#9A3412">store(release) ↔ load(acquire)</text>
+  <text x="430" y="317" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#78350F">非阻塞 O(1) 读写，耗时 &lt; 20 纳秒！</text>
+
+  <!-- 缓存行隔离与零锁铁律说明卡片 -->
+  <rect x="318" y="338" width="224" height="158" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="330" y="359" font-family="Consolas, monospace" font-size="10.5" font-weight="700" fill="#1E3A5F">alignas(64) std::atomic&lt;size_t&gt;</text>
+  <text x="330" y="379" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#334155">• <tspan font-weight="700" fill="#C2410C">消灭伪共享 (False Sharing)</tspan>：</text>
+  <text x="338" y="396" font-family="system-ui, sans-serif" font-size="10" fill="#475569">head_ 与 tail_ 独占 64B 缓存行，</text>
+  <text x="338" y="412" font-family="system-ui, sans-serif" font-size="10" fill="#475569">防止双核 L1 Cache 乒乓失效！</text>
+  <text x="330" y="434" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#334155">• <tspan font-weight="700" fill="#DC2626">零 std::mutex 铁律</tspan>：</text>
+  <text x="338" y="451" font-family="system-ui, sans-serif" font-size="10" fill="#475569">彻底杜绝</text>
+  <text x="382" y="451" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#B91C1C">优先级反转 (Priority</text>
+  <text x="338" y="467" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#B91C1C">Inversion)</text>
+  <text x="394" y="467" font-family="system-ui, sans-serif" font-size="10" fill="#475569">与内核态上下文切换！</text>
+  <text x="330" y="486" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#047857">✓ 热路径零 malloc / new / cout</text>
+
+  <!-- 右栏：PREEMPT_RT SCHED_FIFO 500Hz 硬实时消费者线程 (x=576, w=356) -->
+  <rect x="576" y="80" width="356" height="432" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="576" y="80" width="356" height="36" rx="12" fill="#1E3A5F"/>
+  <rect x="576" y="104" width="356" height="12" fill="#1E3A5F"/>
+  <text x="754" y="103" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">3. PREEMPT_RT 硬实时控制线程 (500 Hz, dt=2ms)</text>
+
+  <rect x="592" y="126" width="324" height="24" rx="4" fill="#ECFDF5" stroke="#6EE7B7"/>
+  <text x="754" y="142" text-anchor="middle" font-family="Consolas, monospace" font-size="10" font-weight="700" fill="#065F46">SCHED_FIFO(prio=80) · isolcpus Core 3 · mlockall()</text>
+
+  <!-- 弹出箭头 try_pop_latest -->
+  <path d="M 542 246 L 566 246 L 566 196 L 590 196" fill="none" stroke="#10B981" stroke-width="2.4" marker-end="url(#nGreen)"/>
+
+  <!-- 模块 1: Interpolator 样条插值升频 -->
+  <rect x="592" y="162" width="324" height="72" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/>
+  <text x="754" y="183" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="700" fill="#1E3A5F">① TrajectoryInterpolator 时间戳重采样插值</text>
+  <text x="754" y="201" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#2563EB">三次样条 / C¹ 连续插值：将稀疏 30Hz 动作块升频为</text>
+  <text x="754" y="218" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="600" fill="#1E3A5F">每 2.000ms 一帧平滑指令 (clock_nanosleep 绝对定时)</text>
+
+  <line x1="754" y1="234" x2="754" y2="254" stroke="#2563EB" stroke-width="2" marker-end="url(#nBlue)"/>
+
+  <!-- 模块 2: SafetyGuard 四重工业级安全守卫 -->
+  <rect x="592" y="258" width="324" height="122" rx="8" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.8"/>
+  <text x="754" y="279" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="700" fill="#991B1B">② SafetyGuard 硬实时四重安全防线 (最后守门人)</text>
+
+  <rect x="604" y="289" width="144" height="36" rx="5" fill="#FFFFFF" stroke="#FCA5A5"/>
+  <text x="676" y="304" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#B91C1C">防鞭击斜率限速 Slew</text>
+  <text x="676" y="319" text-anchor="middle" font-family="Consolas, monospace" font-size="9" fill="#7F1D1D">|Δq| ≤ q̇_max · 0.002s</text>
+
+  <rect x="760" y="289" width="144" height="36" rx="5" fill="#FFFFFF" stroke="#FCA5A5"/>
+  <text x="832" y="304" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#B91C1C">关节软限位 &amp; NaN 拦截</text>
+  <text x="832" y="319" text-anchor="middle" font-family="Consolas, monospace" font-size="9" fill="#7F1D1D">clamp(q, q_min, q_max)</text>
+
+  <rect x="604" y="333" width="144" height="36" rx="5" fill="#FFFFFF" stroke="#FCA5A5"/>
+  <text x="676" y="348" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#B91C1C">50ms 断流看门狗</text>
+  <text x="676" y="363" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" fill="#7F1D1D">推理超时→平滑阻尼刹停</text>
+
+  <rect x="760" y="333" width="144" height="36" rx="5" fill="#FFFFFF" stroke="#FCA5A5"/>
+  <text x="832" y="348" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#B91C1C">GPIO 急停信号监测</text>
+  <text x="832" y="363" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" fill="#7F1D1D">触发立即卸力进入 SAFE</text>
+
+  <line x1="754" y1="380" x2="754" y2="400" stroke="#10B981" stroke-width="2.2" marker-end="url(#nGreen)"/>
+
+  <!-- 模块 3: IHardwareBackend 多态抽象层 -->
+  <rect x="592" y="404" width="324" height="92" rx="8" fill="#ECFDF5" stroke="#10B981" stroke-width="1.8"/>
+  <text x="754" y="425" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" font-weight="700" fill="#065F46">③ class IHardwareBackend (硬件抽象接口)</text>
+  <rect x="604" y="437" width="94" height="46" rx="5" fill="#FFFFFF" stroke="#10B981"/>
+  <text x="651" y="457" text-anchor="middle" font-family="Consolas, monospace" font-size="9.5" font-weight="700" fill="#047857">Sts3215</text>
+  <text x="651" y="473" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" fill="#065F46">1Mbps 同步写</text>
+
+  <rect x="707" y="437" width="94" height="46" rx="5" fill="#FFFFFF" stroke="#10B981"/>
+  <text x="754" y="457" text-anchor="middle" font-family="Consolas, monospace" font-size="9.5" font-weight="700" fill="#047857">SocketCAN</text>
+  <text x="754" y="473" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" fill="#065F46">MIT 混合阻抗</text>
+
+  <rect x="810" y="437" width="94" height="46" rx="5" fill="#FFFFFF" stroke="#2563EB"/>
+  <text x="857" y="457" text-anchor="middle" font-family="Consolas, monospace" font-size="9.5" font-weight="700" fill="#1E3A5F">MuJoCoHIL</text>
+  <text x="857" y="473" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" fill="#2563EB">千兆 UDP 仿真</text>
+</svg>

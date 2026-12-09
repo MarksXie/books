@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <defs>
+    <filter id="shadow2" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10B981"/>
+    </marker>
+    <marker id="arrOrange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#E07A5F"/>
+    </marker>
+  </defs>
+
+  <!-- 底板 -->
+  <rect x="4" y="4" width="952" height="532" rx="14" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="2"/>
+
+  <!-- 标题栏 -->
+  <rect x="28" y="22" width="6" height="40" rx="3" fill="#1E3A5F"/>
+  <text x="46" y="41" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="19" font-weight="700" fill="#0F172A">全书黄金三机异构协同拓扑架构（训练沙盒 + 仿真宿主机 + 硬实时边缘小脑）</text>
+  <text x="46" y="60" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="500" fill="#64748B">THREE-MACHINE TOPOLOGY · ZERO-POLLUTION GPU SANDBOX · UBUNTU MUJOCO HOST · RK3568 PREEMPT_RT EDGE</text>
+
+  <!-- 机器 1：左侧 Win11 + RTX 4060 绿色沙盒 -->
+  <g filter="url(#shadow2)">
+    <rect x="24" y="82" width="262" height="332" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8"/>
+  </g>
+  <rect x="24" y="82" width="262" height="46" rx="12" fill="#2563EB"/>
+  <rect x="24" y="114" width="262" height="14" fill="#2563EB"/>
+  <text x="155" y="102" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">① Win11 纯绿色算力加速沙盒</text>
+  <text x="155" y="120" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" fill="#DBEAFE">[Win11-GPU-Sandbox]&gt; 台式机</text>
+
+  <rect x="38" y="140" width="234" height="52" rx="8" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <text x="155" y="160" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" fill="#1E3A5F">i5-13600KF + RTX 4060 (8GB)</text>
+  <text x="155" y="180" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="600" fill="#2563EB">Ada Lovelace (sm_89) · 原生 BF16</text>
+
+  <rect x="38" y="202" width="234" height="98" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="50" y="222" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="700" fill="#0F172A">单文件夹 100% 零污染隔离：</text>
+  <text x="50" y="241" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" fill="#334155">• 路径: D:\embodied_gpu_sandbox\</text>
+  <text x="50" y="259" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" fill="#334155">• 免安装 uv.exe + 局部 Python 3.12</text>
+  <text x="50" y="277" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" fill="#DC2626" font-weight="600">• 禁开 WSL2/Hyper-V · 禁全局 CUDA</text>
+  <text x="50" y="293" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#64748B">（删文件夹即彻底卸载，零注册表残留）</text>
+
+  <rect x="38" y="310" width="234" height="90" rx="8" fill="#F0FDF4" stroke="#BBF7D0"/>
+  <text x="50" y="330" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="700" fill="#166534">核心承担任务：</text>
+  <text x="50" y="349" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" fill="#14532D">• ACT / Diffusion Policy 大批量训练</text>
+  <text x="50" y="367" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" fill="#14532D">• SmolVLA (450M) BF16 + LoRA 微调</text>
+  <text x="50" y="385" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" fill="#14532D">• 导出 FP32 .onnx + normalizer_stats</text>
+
+  <!-- 机器 1 与 机器 2 之间的传输连线 (LAN/Wi-Fi) -->
+  <path d="M 286 225 L 344 225" stroke="#2563EB" stroke-width="2" stroke-dasharray="5,3" marker-start="url(#arrBlue)" marker-end="url(#arrBlue)"/>
+  <text x="315" y="205" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="10.5" font-weight="700" fill="#2563EB">局域网 Wi-Fi</text>
+  <text x="315" y="218" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="10" fill="#64748B">数据集/.onnx</text>
+  <text x="315" y="242" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="10" fill="#64748B">权重双向同步</text>
+
+  <!-- 机器 2：中间 拯救者 Y7000 Ubuntu 26.04 主力宿主机 -->
+  <g filter="url(#shadow2)">
+    <rect x="350" y="82" width="268" height="332" rx="12" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="2"/>
+  </g>
+  <rect x="350" y="82" width="268" height="46" rx="12" fill="#1E3A5F"/>
+  <rect x="350" y="114" width="268" height="14" fill="#1E3A5F"/>
+  <text x="484" y="102" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">② 拯救者 Y7000 主力开发仿真机</text>
+  <text x="484" y="120" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" fill="#CBD5E1">[Host-Ubuntu]$ Ubuntu 26.04 LTS</text>
+
+  <rect x="364" y="140" width="240" height="52" rx="8" fill="#FFF7ED" stroke="#FED7AA"/>
+  <text x="484" y="160" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" fill="#9A3412">GTX 1060 (6GB, Pascal sm_61)</text>
+  <text x="484" y="180" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="700" fill="#C2410C">闭源 580 驱动(禁-open) · cu126 FP32</text>
+
+  <rect x="364" y="202" width="240" height="98" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="376" y="222" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="700" fill="#0F172A">开发、仿真与交叉编译中枢：</text>
+  <text x="376" y="241" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" fill="#334155">• 工作区: ~/embodied-ws/ (uv Python)</text>
+  <text x="376" y="259" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" fill="#334155">• MuJoCo 3.2+ 物理仿真 &amp; 专家采数</text>
+  <text x="376" y="277" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" fill="#334155">• aarch64-linux-gnu-g++ C++17 编译</text>
+  <text x="376" y="293" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#64748B">• Foxglove Studio 三维可视化监控</text>
+
+  <rect x="364" y="310" width="240" height="90" rx="8" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <text x="376" y="330" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="700" fill="#1E3A5F">双网卡并发隔离架构：</text>
+  <text x="376" y="349" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" fill="#1E40AF">• 无线网卡: 连路由器上网 / 传文件</text>
+  <text x="376" y="367" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="700" fill="#047857">• 千兆有线口: 192.168.10.1 /24</text>
+  <text x="376" y="385" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#475569">  扮演 HIL 物理世界 或 大小脑上位机</text>
+
+  <!-- 机器 2 与 机器 3 之间的千兆网直连通道 -->
+  <rect x="622" y="138" width="66" height="26" rx="5" fill="#ECFDF5" stroke="#10B981" stroke-width="1.2"/>
+  <text x="655" y="150" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="9.5" font-weight="700" fill="#047857">千兆网直连</text>
+  <text x="655" y="161" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="9" fill="#065F46">.10.1 ↔ .100</text>
+
+  <!-- UDP 19090 -->
+  <line x1="618" y1="202" x2="686" y2="202" stroke="#2563EB" stroke-width="2.2" marker-end="url(#arrBlue)"/>
+  <text x="653" y="195" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="9.5" font-weight="700" fill="#2563EB">UDP 19090</text>
+  <text x="653" y="214" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="9" fill="#475569">HIL 观测帧</text>
+
+  <!-- UDP 19091 -->
+  <line x1="692" y1="256" x2="624" y2="256" stroke="#10B981" stroke-width="2.2" marker-end="url(#arrGreen)"/>
+  <text x="655" y="249" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="9.5" font-weight="700" fill="#047857">UDP 19091</text>
+  <text x="655" y="268" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="9" fill="#475569">500Hz 控制</text>
+
+  <!-- UDP 19095 -->
+  <line x1="618" y1="312" x2="686" y2="312" stroke="#E07A5F" stroke-width="2.2" marker-end="url(#arrOrange)"/>
+  <text x="653" y="305" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="9.5" font-weight="700" fill="#C2410C">UDP 19095</text>
+  <text x="653" y="324" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="9" fill="#475569">远程动作块</text>
+
+  <!-- 机器 3：右侧 KickPi K1 Mini RK3568 边缘硬实时小脑 -->
+  <g filter="url(#shadow2)">
+    <rect x="692" y="82" width="244" height="332" rx="12" fill="#FFFFFF" stroke="#10B981" stroke-width="2"/>
+  </g>
+  <rect x="692" y="82" width="244" height="46" rx="12" fill="#047857"/>
+  <rect x="692" y="114" width="244" height="14" fill="#047857"/>
+  <text x="814" y="102" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">③ KickPi K1 Mini 边缘控制板</text>
+  <text x="814" y="120" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" fill="#D1FAE5">[Board-RK3568]$ 192.168.10.100</text>
+
+  <rect x="706" y="140" width="216" height="52" rx="8" fill="#ECFDF5" stroke="#A7F3D0"/>
+  <text x="814" y="160" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" fill="#065F46">RK3568B2 (4×Cortex-A55)</text>
+  <text x="814" y="180" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="700" fill="#047857">Linux 6.12 PREEMPT_RT · Ubuntu 24.04.5</text>
+
+  <rect x="706" y="202" width="216" height="98" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="718" y="222" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="700" fill="#0F172A">C++17 异步无锁双环引擎：</text>
+  <text x="718" y="241" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" fill="#334155">• 30Hz ONNX Runtime (ARM NEON)</text>
+  <text x="718" y="259" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" fill="#047857" font-weight="600">• 500Hz SCHED_FIFO 插值守护环</text>
+  <text x="718" y="277" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" fill="#334155">• SafetyGuard 限速 / 看门狗 / 急停</text>
+  <text x="718" y="293" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#64748B">• 原生 ROS 2 Jazzy 状态旁路广播</text>
+
+  <rect x="706" y="310" width="216" height="90" rx="8" fill="#FFFBEB" stroke="#FDE68A"/>
+  <text x="718" y="330" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="700" fill="#92400E">硬件抽象多态后端 (HAL)：</text>
+  <text x="718" y="349" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" fill="#78350F">• 通路 A: HIL UDP 驱动 Y7000 仿真</text>
+  <text x="718" y="367" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" fill="#78350F">• 通路 B: 1Mbps 串口驱 SO-100 真机</text>
+  <text x="718" y="385" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" fill="#78350F">• 扩展 C: SocketCAN MIT 力控电机</text>
+
+  <!-- 底部双通路汇总带 -->
+  <rect x="24" y="428" width="912" height="86" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="38" y="442" width="430" height="58" rx="8" fill="#EFF6FF" stroke="#93C5FD"/>
+  <text x="52" y="463" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" fill="#1E3A5F">通路 1：无物理臂 HIL 硬件在环（零成本跑通全部 16 章）</text>
+  <text x="52" y="484" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" fill="#334155">RK3568 跑真实 ARM64 C++17 双环 ⇄ 千兆网 19090/19091 ⇄ Y7000 MuJoCo 替身</text>
+
+  <rect x="488" y="442" width="434" height="58" rx="8" fill="#ECFDF5" stroke="#6EE7B7"/>
+  <text x="502" y="463" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" fill="#065F46">通路 2：物理真机直驱 &amp; 大小脑异构部署（无缝切换）</text>
+  <text x="502" y="484" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" fill="#064E3B">加装 USB 数字隔离器 + 12V/7.4V 独立电源 + 急停开关 → 一行参数直驱 SO-100 真机</text>
+</svg>

@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <defs>
+    <marker id="rAxis" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="rOrange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#E07A5F"/>
+    </marker>
+    <pattern id="obsHatch" width="10" height="10" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="10" stroke="#94A3B8" stroke-width="2" opacity="0.45"/>
+    </pattern>
+  </defs>
+
+  <!-- 底板 -->
+  <rect x="4" y="4" width="952" height="532" rx="14" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="2"/>
+
+  <!-- 标题栏 -->
+  <rect x="28" y="22" width="6" height="40" rx="3" fill="#10B981"/>
+  <text x="46" y="41" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="19" font-weight="700" fill="#0F172A">关节构型空间（C-Space）RRT-Connect 双向快速随机搜索树与捷径剪枝平滑</text>
+  <text x="46" y="60" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="500" fill="#64748B">BIDIRECTIONAL RRT-CONNECT IN JOINT CONFIGURATION SPACE C_free &amp; SHORTCUT PATH SMOOTHING</text>
+
+  <!-- 左侧 C-Space 主图 -->
+  <rect x="28" y="80" width="612" height="432" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+
+  <!-- C-Space 坐标轴 (q1 横轴 x: 76 -> 606, q2 纵轴 y: 472 -> 108) -->
+  <rect x="76" y="106" width="532" height="366" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <!-- 背景网格 -->
+  <line x1="182" y1="106" x2="182" y2="472" stroke="#E2E8F0"/>
+  <line x1="288" y1="106" x2="288" y2="472" stroke="#E2E8F0"/>
+  <line x1="394" y1="106" x2="394" y2="472" stroke="#E2E8F0"/>
+  <line x1="500" y1="106" x2="500" y2="472" stroke="#E2E8F0"/>
+  <line x1="76" y1="198" x2="608" y2="198" stroke="#E2E8F0"/>
+  <line x1="76" y1="290" x2="608" y2="290" stroke="#E2E8F0"/>
+  <line x1="76" y1="382" x2="608" y2="382" stroke="#E2E8F0"/>
+
+  <line x1="76" y1="472" x2="616" y2="472" stroke="#475569" stroke-width="2" marker-end="url(#rAxis)"/>
+  <line x1="76" y1="472" x2="76" y2="98" stroke="#475569" stroke-width="2" marker-end="url(#rAxis)"/>
+  <text x="345" y="498" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" fill="#1E3A5F">关节角 q₁ (rad) ∈ [-π, +π]</text>
+  <text x="52" y="290" text-anchor="middle" transform="rotate(-90 52 290)" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" fill="#1E3A5F">关节角 q₂ (rad) ∈ [-π, +π]</text>
+  <text x="536" y="128" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" fill="#64748B">自由空间 C_free</text>
+
+  <!-- 碰撞禁区岛屿 C_obs 1 (中央偏左下大不规则障碍岛) -->
+  <path d="M 196 392 C 175 340, 204 268, 265 256 C 322 245, 355 288, 342 346 C 328 404, 276 436, 226 426 C 204 420, 202 406, 196 392 Z"
+        fill="#CBD5E1" stroke="#475569" stroke-width="2"/>
+  <path d="M 196 392 C 175 340, 204 268, 265 256 C 322 245, 355 288, 342 346 C 328 404, 276 436, 226 426 C 204 420, 202 406, 196 392 Z"
+        fill="url(#obsHatch)"/>
+  <text x="268" y="344" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="700" fill="#1E293B">碰撞禁区 C_obs</text>
+  <text x="268" y="362" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#334155">(环境障碍映射)</text>
+
+  <!-- 碰撞禁区岛屿 C_obs 2 (中上方障碍岛，形成狭窄通道) -->
+  <path d="M 338 148 C 365 122, 434 128, 456 166 C 476 202, 444 242, 396 236 C 354 230, 318 182, 338 148 Z"
+        fill="#CBD5E1" stroke="#475569" stroke-width="2"/>
+  <path d="M 338 148 C 365 122, 434 128, 456 166 C 476 202, 444 242, 396 236 C 354 230, 318 182, 338 148 Z"
+        fill="url(#obsHatch)"/>
+  <text x="398" y="186" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">自碰撞禁区 C_obs</text>
+
+  <!-- 1. 起点搜索树 T_start (蓝色): 根 q_start = (126, 424) -->
+  <!-- 主干枝: (126,424) -> (142,356) -> (156,284) -> (188,224) -> (254,208) -> (318,226) -> 会师点 q_meet = (368, 266) -->
+  <g stroke="#2563EB" stroke-width="1.8" fill="none">
+    <!-- 旁支探索分支 -->
+    <polyline points="126,424 176,438 205,452"/>
+    <polyline points="142,356 108,332 98,290"/>
+    <polyline points="156,284 124,242 136,188"/>
+    <polyline points="188,224 196,164 242,142"/>
+    <polyline points="254,208 278,162"/>
+    <polyline points="318,226 306,188"/>
+    <!-- 主干锯齿路径 (蓝色虚实高亮) -->
+    <polyline points="126,424 142,356 156,284 188,224 254,208 318,226 368,266" stroke-width="2.6" stroke-dasharray="5,3"/>
+  </g>
+  <!-- T_start 节点圆点 -->
+  <g fill="#2563EB">
+    <circle cx="176" cy="438" r="3"/><circle cx="205" cy="452" r="3"/>
+    <circle cx="108" cy="332" r="3"/><circle cx="98" cy="290" r="3"/>
+    <circle cx="124" cy="242" r="3"/><circle cx="136" cy="188" r="3"/>
+    <circle cx="196" cy="164" r="3"/><circle cx="242" cy="142" r="3"/><circle cx="278" cy="162" r="3"/><circle cx="306" cy="188" r="3"/>
+    <circle cx="142" cy="356" r="4"/><circle cx="156" cy="284" r="4"/><circle cx="188" cy="224" r="4"/>
+    <circle cx="254" cy="208" r="4"/><circle cx="318" cy="226" r="4"/>
+  </g>
+
+  <!-- 2. 目标搜索树 T_goal (翡翠绿): 根 q_goal = (556, 152) -->
+  <!-- 主干枝: (556,152) -> (542,216) -> (502,262) -> (458,298) -> (412,286) -> 会师点 q_meet = (368, 266) -->
+  <g stroke="#10B981" stroke-width="1.8" fill="none">
+    <!-- 旁支探索分支 -->
+    <polyline points="556,152 504,132 478,128"/>
+    <polyline points="542,216 578,248 584,302"/>
+    <polyline points="502,262 536,324 514,378"/>
+    <polyline points="458,298 468,362 426,404"/>
+    <polyline points="412,286 392,342"/>
+    <!-- 主干锯齿路径 -->
+    <polyline points="556,152 542,216 502,262 458,298 412,286 368,266" stroke-width="2.6" stroke-dasharray="5,3"/>
+  </g>
+  <g fill="#10B981">
+    <circle cx="504" cy="132" r="3"/><circle cx="478" cy="128" r="3"/>
+    <circle cx="578" cy="248" r="3"/><circle cx="584" cy="302" r="3"/>
+    <circle cx="536" cy="324" r="3"/><circle cx="514" cy="378" r="3"/>
+    <circle cx="468" cy="362" r="3"/><circle cx="426" cy="404" r="3"/><circle cx="392" cy="342" r="3"/>
+    <circle cx="542" cy="216" r="4"/><circle cx="502" cy="262" r="4"/><circle cx="458" cy="298" r="4"/><circle cx="412" cy="286" r="4"/>
+  </g>
+
+  <!-- 3. 剪枝平滑 (Shortcut Smoothing) 最终无碰撞捷径 (琥珀橙色粗实线！) -->
+  <!-- 验证直线段完全不穿过两个障碍岛：(126,424) -> (182,226) -> (426,274) -> (556,152) 全部在 C_free 空白走廊内！ -->
+  <polyline points="126,424 182,226 426,274 556,152" fill="none" stroke="#E07A5F" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="182" cy="226" r="5" fill="#FFFFFF" stroke="#E07A5F" stroke-width="2.5"/>
+  <circle cx="426" cy="274" r="5" fill="#FFFFFF" stroke="#E07A5F" stroke-width="2.5"/>
+
+  <!-- 会师节点 q_connect 高亮标注 -->
+  <circle cx="368" cy="266" r="6.5" fill="#F59E0B" stroke="#0F172A" stroke-width="2"/>
+  <text x="368" y="294" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="700" fill="#B45309">双向会师点 Connect!</text>
+
+  <!-- 起点 q_start 与 终点 q_goal 大徽章 -->
+  <circle cx="126" cy="424" r="8" fill="#1E3A5F" stroke="#FFFFFF" stroke-width="2"/>
+  <text x="138" y="420" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="700" fill="#1E3A5F">q_start</text>
+
+  <circle cx="556" cy="152" r="8" fill="#047857" stroke="#FFFFFF" stroke-width="2"/>
+  <text x="546" y="176" text-anchor="end" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="700" fill="#047857">q_goal</text>
+
+  <!-- 右侧：RRT-Connect 算法流程与工程要点 -->
+  <rect x="656" y="80" width="276" height="432" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="656" y="80" width="276" height="36" rx="12" fill="#1E3A5F"/>
+  <rect x="656" y="104" width="276" height="12" fill="#1E3A5F"/>
+  <text x="794" y="103" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">RRT-Connect 核心三步流水线</text>
+
+  <!-- 图例卡片 -->
+  <rect x="672" y="128" width="244" height="92" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <line x1="686" y1="148" x2="718" y2="148" stroke="#2563EB" stroke-width="2.5"/>
+  <circle cx="702" cy="148" r="3.5" fill="#2563EB"/>
+  <text x="728" y="152" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="600" fill="#1E3A5F">起点树 T_start 随机扩展</text>
+
+  <line x1="686" y1="174" x2="718" y2="174" stroke="#10B981" stroke-width="2.5"/>
+  <circle cx="702" cy="174" r="3.5" fill="#10B981"/>
+  <text x="728" y="178" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="600" fill="#065F46">目标树 T_goal 贪心对向连接</text>
+
+  <line x1="686" y1="200" x2="718" y2="200" stroke="#E07A5F" stroke-width="4"/>
+  <text x="728" y="204" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="700" fill="#C2410C">Shortcut 剪枝平滑最终路径</text>
+
+  <!-- 步骤详解 -->
+  <rect x="672" y="232" width="244" height="132" rx="8" fill="#EFF6FF" stroke="#93C5FD"/>
+  <text x="684" y="254" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" fill="#1E3A5F">为什么不在 3D 网格做 A*？</text>
+  <text x="684" y="274" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" fill="#334155">• 6 轴构型空间网格数 k⁶ 维数灾难</text>
+  <text x="684" y="294" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" fill="#334155">• 末端不撞 ≠ 大臂/肘部不撞障碍物</text>
+  <text x="684" y="314" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" fill="#1E40AF" font-weight="600">• 采样检测：调用 MuJoCo mj_kinematics</text>
+  <text x="684" y="332" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" fill="#1E40AF" font-weight="600">  + mj_collision 毫秒级精确判碰！</text>
+  <text x="684" y="351" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#64748B">双向交替 Connect 收敛快 10 倍以上</text>
+
+  <!-- 剪枝平滑必要性 -->
+  <rect x="672" y="376" width="244" height="120" rx="8" fill="#FFF7ED" stroke="#FDBA74"/>
+  <text x="684" y="398" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" fill="#9A3412">Shortcut 剪枝 + 五次样条时间参数化：</text>
+  <text x="684" y="418" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" fill="#7C2D12">• 原始 RRT 树呈锯齿折线，直接执行</text>
+  <text x="684" y="436" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" fill="#7C2D12">  会导致机械臂剧烈抖动与无效绕路</text>
+  <text x="684" y="456" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" fill="#7C2D12">• 随机抽两点连线细分判碰，剔除冗余</text>
+  <text x="684" y="476" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="700" fill="#047857">• 产出高质量专家避障轨迹喂给第12章！</text>
+</svg>

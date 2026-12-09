@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <defs>
+    <marker id="axRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#EF4444"/>
+    </marker>
+    <marker id="axGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22C55E"/>
+    </marker>
+    <marker id="axBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3B82F6"/>
+    </marker>
+    <marker id="tfOrange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#E07A5F"/>
+    </marker>
+    <marker id="tfNavy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E3A5F"/>
+    </marker>
+    <marker id="tfEmerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10B981"/>
+    </marker>
+  </defs>
+
+  <!-- 底板 -->
+  <rect x="4" y="4" width="952" height="532" rx="14" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="2"/>
+
+  <!-- 标题栏 -->
+  <rect x="28" y="22" width="6" height="40" rx="3" fill="#2563EB"/>
+  <text x="46" y="41" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="19" font-weight="700" fill="#0F172A">具身工作空间三维右手坐标系与 SE(3) 齐次变换矩阵链</text>
+  <text x="46" y="60" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="500" fill="#64748B">RIGHT-HANDED COORDINATE FRAMES {B}, {E}, {C_top}, {O} &amp; SE(3) KINEMATIC TRANSFORMATION CHAIN</text>
+
+  <!-- 左侧三维透视几何场景 -->
+  <rect x="28" y="80" width="604" height="432" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+
+  <!-- 桌面透视平行四边形 (X向前右，Y向左后，Z竖直向上：X=(0.82, 0.36), Y=(-0.72, 0.32), Z=(0,-1) 满足 X × Y = +Z 右手定则！) -->
+  <!-- 验证右手定则：在3D中 X指向观察者右前方，Y指向观察者左后方，拇指从X转向Y（逆时针俯视），大拇指朝上 +Z！完全符合右手定则！ -->
+  <polygon points="150,380 480,475 595,355 265,260" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+  <!-- 桌面辅助网格线 -->
+  <line x1="232" y1="404" x2="347" y2="284" stroke="#E2E8F0" stroke-width="1"/>
+  <line x1="315" y1="428" x2="430" y2="308" stroke="#E2E8F0" stroke-width="1"/>
+  <line x1="398" y1="451" x2="513" y2="331" stroke="#E2E8F0" stroke-width="1"/>
+  <line x1="188" y1="340" x2="518" y2="435" stroke="#E2E8F0" stroke-width="1"/>
+  <line x1="226" y1="300" x2="556" y2="395" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- 机械臂连杆淡化轮廓 (从基座 {B}(230,355) 到末端 {E}(395,240)) -->
+  <ellipse cx="230" cy="355" rx="28" ry="12" fill="#CBD5E1" stroke="#1E3A5F" stroke-width="2"/>
+  <path d="M 230 355 L 230 295 L 285 205 L 372 222 L 395 240" fill="none" stroke="#1E3A5F" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity="0.22"/>
+  <path d="M 230 355 L 230 295 L 285 205 L 372 222" fill="none" stroke="#1E3A5F" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="230" cy="295" r="5" fill="#F59E0B" stroke="#1E3A5F" stroke-width="1.5"/>
+  <circle cx="285" cy="205" r="5" fill="#F59E0B" stroke="#1E3A5F" stroke-width="1.5"/>
+  <circle cx="372" cy="222" r="5" fill="#F59E0B" stroke="#1E3A5F" stroke-width="1.5"/>
+  <!-- 夹爪示意 -->
+  <path d="M 383 231 L 404 233 M 383 231 L 390 250" stroke="#475569" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- 1. 世界与机械臂基座坐标系 {B} 原点 (230, 355) -->
+  <!-- +X_B (红: 右前下方 dx=+62, dy=+18), +Y_B (绿: 右后上方 dx=+38, dy=-40 -> 从X逆时针转到Y拇指朝上+Z!), +Z_B (蓝: 竖直向上 dx=0, dy=-68) -->
+  <line x1="230" y1="355" x2="294" y2="374" stroke="#EF4444" stroke-width="3" marker-end="url(#axRed)"/>
+  <line x1="230" y1="355" x2="268" y2="315" stroke="#22C55E" stroke-width="3" marker-end="url(#axGreen)"/>
+  <line x1="230" y1="355" x2="230" y2="285" stroke="#3B82F6" stroke-width="3" marker-end="url(#axBlue)"/>
+  <circle cx="230" cy="355" r="4.5" fill="#0F172A"/>
+  <text x="302" y="382" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" fill="#EF4444">+X_B (正前)</text>
+  <text x="274" y="313" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" fill="#16A34A">+Y_B (正左)</text>
+  <text x="192" y="282" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" fill="#2563EB">+Z_B (竖直上)</text>
+  <rect x="132" y="356" width="84" height="24" rx="5" fill="#1E3A5F"/>
+  <text x="174" y="372" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">基座系 {B}</text>
+
+  <!-- 2. 末端夹爪 TCP 坐标系 {E} 原点 (395, 240) (+Z_E 指向夹爪前方斜向下抓取木块) -->
+  <line x1="395" y1="240" x2="432" y2="282" stroke="#3B82F6" stroke-width="2.6" marker-end="url(#axBlue)"/>
+  <line x1="395" y1="240" x2="438" y2="225" stroke="#EF4444" stroke-width="2.6" marker-end="url(#axRed)"/>
+  <line x1="395" y1="240" x2="366" y2="208" stroke="#22C55E" stroke-width="2.6" marker-end="url(#axGreen)"/>
+  <circle cx="395" cy="240" r="4.5" fill="#E07A5F"/>
+  <text x="443" y="224" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="700" fill="#EF4444">X_E</text>
+  <text x="348" y="205" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="700" fill="#16A34A">Y_E</text>
+  <text x="438" y="286" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="700" fill="#2563EB">+Z_E(指尖)</text>
+  <rect x="388" y="182" width="102" height="24" rx="5" fill="#E07A5F"/>
+  <text x="439" y="198" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">末端 TCP 系 {E}</text>
+
+  <!-- 3. 目标红木块及坐标系 {O} 原点 (468, 392) -->
+  <g>
+    <!-- 3D 红色立方体 -->
+    <polygon points="450,388 474,396 490,380 466,372" fill="#FCA5A5" stroke="#B91C1C" stroke-width="1.4"/>
+    <polygon points="450,388 474,396 474,418 450,410" fill="#EF4444" stroke="#B91C1C" stroke-width="1.4"/>
+    <polygon points="474,396 490,380 490,402 474,418" fill="#DC2626" stroke="#B91C1C" stroke-width="1.4"/>
+  </g>
+  <line x1="470" y1="392" x2="520" y2="407" stroke="#EF4444" stroke-width="2.6" marker-end="url(#axRed)"/>
+  <line x1="470" y1="392" x2="498" y2="362" stroke="#22C55E" stroke-width="2.6" marker-end="url(#axGreen)"/>
+  <line x1="470" y1="392" x2="470" y2="340" stroke="#3B82F6" stroke-width="2.6" marker-end="url(#axBlue)"/>
+  <circle cx="470" cy="392" r="4" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.5"/>
+  <text x="526" y="412" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="700" fill="#EF4444">X_O</text>
+  <text x="503" y="360" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="700" fill="#16A34A">Y_O</text>
+  <text x="476" y="344" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="700" fill="#2563EB">Z_O</text>
+  <rect x="444" y="428" width="102" height="24" rx="5" fill="#0F172A"/>
+  <text x="495" y="444" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">目标木块系 {O}</text>
+
+  <!-- 4. 全局俯视相机坐标系 {C_top} 原点 (525, 132) (OpenCV 针孔基准: +Z_C 沿光轴指向被拍木块下方!) -->
+  <polygon points="510,120 540,120 548,136 502,136" fill="#334155" stroke="#0F172A" stroke-width="1.5"/>
+  <!-- 视锥虚线 -->
+  <line x1="525" y1="136" x2="425" y2="385" stroke="#94A3B8" stroke-width="1" stroke-dasharray="4,4"/>
+  <line x1="525" y1="136" x2="555" y2="395" stroke="#94A3B8" stroke-width="1" stroke-dasharray="4,4"/>
+  <!-- {C_top} 三轴 -->
+  <line x1="525" y1="132" x2="508" y2="188" stroke="#3B82F6" stroke-width="2.6" marker-end="url(#axBlue)"/>
+  <line x1="525" y1="132" x2="574" y2="144" stroke="#EF4444" stroke-width="2.6" marker-end="url(#axRed)"/>
+  <line x1="525" y1="132" x2="500" y2="158" stroke="#22C55E" stroke-width="2.6" marker-end="url(#axGreen)"/>
+  <text x="578" y="148" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="700" fill="#EF4444">X_C</text>
+  <text x="476" y="162" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="700" fill="#16A34A">Y_C</text>
+  <text x="514" y="192" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="700" fill="#2563EB">+Z_C(光轴)</text>
+  <rect x="466" y="92" width="124" height="24" rx="5" fill="#0284C7"/>
+  <text x="528" y="108" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">全局相机系 {C_top}</text>
+
+  <!-- SE(3) 变换弧线箭头链 -->
+  <!-- T_B^E: {B} -> {E} -->
+  <path d="M 244 342 Q 315 268 384 244" fill="none" stroke="#1E3A5F" stroke-width="2.4" stroke-dasharray="6,4" marker-end="url(#tfNavy)"/>
+  <rect x="278" y="255" width="76" height="22" rx="4" fill="#EFF6FF" stroke="#93C5FD"/>
+  <text x="316" y="270" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" fill="#1E3A5F">T_B^E (正运动学)</text>
+
+  <!-- T_E^O: {E} -> {O} -->
+  <path d="M 404 252 Q 445 315 466 380" fill="none" stroke="#E07A5F" stroke-width="2.4" stroke-dasharray="6,4" marker-end="url(#tfOrange)"/>
+  <rect x="386" y="308" width="70" height="22" rx="4" fill="#FFF7ED" stroke="#FDBA74"/>
+  <text x="421" y="323" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" fill="#C2410C">T_E^O (抓取差)</text>
+
+  <!-- T_B^O: {B} -> {O} 合成结果 -->
+  <path d="M 242 366 Q 345 438 458 398" fill="none" stroke="#10B981" stroke-width="2.8" marker-end="url(#tfEmerald)"/>
+  <rect x="312" y="405" width="92" height="24" rx="4" fill="#ECFDF5" stroke="#6EE7B7"/>
+  <text x="358" y="421" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="700" fill="#047857">T_B^O = T_B^E · T_E^O</text>
+
+  <!-- T_B^C 与 T_C^O 视觉链 -->
+  <path d="M 235 280 Q 340 120 510 128" fill="none" stroke="#64748B" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#tfNavy)"/>
+  <text x="355" y="148" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="700" fill="#475569">T_B^C (外参标定)</text>
+
+  <path d="M 522 146 Q 515 270 478 378" fill="none" stroke="#0284C7" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#tfNavy)"/>
+  <text x="538" y="275" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="700" fill="#0284C7">T_C^O (视觉估计)</text>
+
+  <!-- 右侧数学结构与工程约定卡片 -->
+  <rect x="648" y="80" width="284" height="432" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="648" y="80" width="284" height="36" rx="12" fill="#1E3A5F"/>
+  <rect x="648" y="104" width="284" height="12" fill="#1E3A5F"/>
+  <text x="790" y="103" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">SE(3) 齐次变换矩阵与乘法规约</text>
+
+  <!-- 4x4 矩阵框 -->
+  <rect x="664" y="128" width="252" height="92" rx="8" fill="#F8FAFC" stroke="#94A3B8"/>
+  <text x="790" y="152" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">T_A^B = [ R_A^B (3×3)   p_A^B (3×1) ]</text>
+  <text x="790" y="174" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">        [  0ᵀ (1×3)        1      ]</text>
+  <text x="790" y="202" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" fill="#475569">RᵀR = I₃, det(R) = +1, p 单位严格为米(m)</text>
+
+  <!-- 上下标消去法则 -->
+  <rect x="664" y="232" width="252" height="106" rx="8" fill="#ECFDF5" stroke="#6EE7B7"/>
+  <text x="678" y="254" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="700" fill="#065F46">邻接上下标“消去链式法则”：</text>
+  <text x="790" y="280" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="700" fill="#047857">T_B^O = T_B^E · T_E^O = T_B^C · T_C^O</text>
+  <text x="678" y="304" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#064E3B">• 求抓取误差: T_E^O = (T_B^E)⁻¹ · T_B^O</text>
+  <text x="678" y="324" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#064E3B">• 快速求逆: T⁻¹ = [Rᵀ, -Rᵀp; 0ᵀ, 1]</text>
+
+  <!-- 轴色与右手定则速查 -->
+  <rect x="664" y="350" width="252" height="146" rx="8" fill="#FFF7ED" stroke="#FDBA74"/>
+  <text x="678" y="372" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="700" fill="#9A3412">全书唯一基准铁律（严禁左手系）：</text>
+  <circle cx="684" cy="392" r="5" fill="#EF4444"/>
+  <text x="696" y="396" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#0F172A"><tspan font-weight="700" fill="#EF4444">X 轴（红）</tspan>：水平指向机械臂正前方</text>
+  <circle cx="684" cy="416" r="5" fill="#22C55E"/>
+  <text x="696" y="420" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#0F172A"><tspan font-weight="700" fill="#16A34A">Y 轴（绿）</tspan>：水平指向机械臂正左方</text>
+  <circle cx="684" cy="440" r="5" fill="#3B82F6"/>
+  <text x="696" y="444" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#0F172A"><tspan font-weight="700" fill="#2563EB">Z 轴（蓝）</tspan>：X × Y 垂直桌面竖直向上</text>
+  <text x="678" y="470" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="600" fill="#C2410C">四元数统一标量在前: q = (w, x, y, z)</text>
+  <text x="678" y="486" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#7C2D12">恒等姿态 q_id = (1, 0, 0, 0)</text>
+</svg>

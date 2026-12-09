@@ -1,0 +1,187 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <defs>
+    <marker id="axR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#EF4444"/>
+    </marker>
+    <marker id="axG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22C55E"/>
+    </marker>
+    <marker id="axB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3B82F6"/>
+    </marker>
+    <marker id="dimArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/>
+    </marker>
+  </defs>
+
+  <!-- 底板 -->
+  <rect x="4" y="4" width="952" height="532" rx="14" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="2"/>
+
+  <!-- 标题栏 -->
+  <rect x="28" y="22" width="6" height="40" rx="3" fill="#1E3A5F"/>
+  <text x="46" y="41" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="19" font-weight="700" fill="#0F172A">SO-100 六自由度机械臂零位竖直构型（q = 0）几何尺寸与旋量轴定义</text>
+  <text x="46" y="60" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="500" fill="#64748B">SO-100 ZERO-CONFIGURATION (q = 0) EXACT METRIC DIMENSIONS &amp; PRODUCT-OF-EXPONENTIALS SCREW AXES</text>
+
+  <!-- 左侧几何比例总装图 (1mm = 0.78px, z=0 at y=468, 中心轴 x=260) -->
+  <rect x="28" y="80" width="496" height="432" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+
+  <!-- 桌面基准线 z = 0.000 m (y = 468) -->
+  <line x1="48" y1="468" x2="504" y2="468" stroke="#334155" stroke-width="3"/>
+  <path d="M 60 468 L 50 480 M 85 468 L 75 480 M 110 468 L 100 480 M 135 468 L 125 480 M 385 468 L 375 480 M 410 468 L 400 480 M 435 468 L 425 480" stroke="#94A3B8" stroke-width="1.5"/>
+  <text x="54" y="496" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="700" fill="#334155">桌面世界基准面 z = 0.000 m</text>
+
+  <!-- 左侧累计高度标尺线 (x = 135) -->
+  <line x1="128" y1="468" x2="260" y2="468" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="4,3"/>
+  <line x1="128" y1="421" x2="230" y2="421" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="4,3"/>
+  <line x1="128" y1="386" x2="235" y2="386" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="4,3"/>
+  <line x1="128" y1="292" x2="235" y2="292" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="4,3"/>
+  <line x1="128" y1="199" x2="235" y2="199" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="4,3"/>
+  <line x1="128" y1="164" x2="235" y2="164" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="4,3"/>
+  <line x1="128" y1="117" x2="260" y2="117" stroke="#E07A5F" stroke-width="1.2" stroke-dasharray="4,3"/>
+
+  <!-- 左侧累计 Z 坐标刻度文字 -->
+  <text x="122" y="425" text-anchor="end" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="700" fill="#1E3A5F">z = 0.060 m</text>
+  <text x="122" y="390" text-anchor="end" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="700" fill="#1E3A5F">z = 0.105 m</text>
+  <text x="122" y="296" text-anchor="end" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="700" fill="#1E3A5F">z = 0.225 m</text>
+  <text x="122" y="203" text-anchor="end" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="700" fill="#1E3A5F">z = 0.345 m</text>
+  <text x="122" y="168" text-anchor="end" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="700" fill="#1E3A5F">z = 0.390 m</text>
+  <text x="122" y="121" text-anchor="end" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="700" fill="#C2410C">z = 0.450 m</text>
+
+  <!-- 右侧分段连杆长度标注 -->
+  <!-- 大臂 0.120m (y: 386 -> 292) -->
+  <line x1="296" y1="382" x2="296" y2="296" stroke="#64748B" stroke-width="1.5" marker-start="url(#dimArr)" marker-end="url(#dimArr)"/>
+  <text x="304" y="343" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="700" fill="#475569">大臂 L₁ = 0.120 m</text>
+
+  <!-- 小臂 0.120m (y: 292 -> 199) -->
+  <line x1="296" y1="288" x2="296" y2="203" stroke="#64748B" stroke-width="1.5" marker-start="url(#dimArr)" marker-end="url(#dimArr)"/>
+  <text x="304" y="249" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="700" fill="#475569">小臂 L₂ = 0.120 m</text>
+
+  <!-- 机械臂本体结构绘制 (中心线 x = 256) -->
+  <!-- 底座 (y: 468 -> 421) -->
+  <rect x="218" y="454" width="76" height="14" rx="3" fill="#1E3A5F"/>
+  <rect x="232" y="421" width="48" height="33" rx="4" fill="#334155" stroke="#1E3A5F" stroke-width="1.5"/>
+
+  <!-- 连杆1 J1->J2 (y: 421 -> 386) -->
+  <rect x="240" y="386" width="32" height="35" rx="4" fill="#DBEAFE" stroke="#1E3A5F" stroke-width="2"/>
+
+  <!-- 大臂 J2->J3 (y: 386 -> 292) -->
+  <rect x="243" y="292" width="26" height="94" rx="6" fill="#EFF6FF" stroke="#1E3A5F" stroke-width="2.2"/>
+  <line x1="256" y1="306" x2="256" y2="372" stroke="#93C5FD" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- 小臂 J3->J4 (y: 292 -> 199) -->
+  <rect x="244" y="199" width="24" height="93" rx="6" fill="#EFF6FF" stroke="#1E3A5F" stroke-width="2.2"/>
+  <line x1="256" y1="213" x2="256" y2="278" stroke="#93C5FD" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- 腕段 J4->J5 (y: 199 -> 164) -->
+  <rect x="242" y="164" width="28" height="35" rx="4" fill="#DBEAFE" stroke="#1E3A5F" stroke-width="2"/>
+
+  <!-- 平行夹爪 J5->TCP (y: 164 -> 117) & J6 夹爪指片 -->
+  <rect x="236" y="146" width="40" height="18" rx="3" fill="#334155"/>
+  <!-- 左右平行手指 (闭合中心恰在 y=117) -->
+  <path d="M 242 146 L 242 108 L 249 108 L 249 146 Z" fill="#CBD5E1" stroke="#1E3A5F" stroke-width="1.5"/>
+  <path d="M 263 146 L 263 108 L 270 108 L 270 146 Z" fill="#CBD5E1" stroke="#1E3A5F" stroke-width="1.5"/>
+  <!-- J6 开合双向箭头 -->
+  <line x1="226" y1="126" x2="239" y2="126" stroke="#E07A5F" stroke-width="2"/>
+  <line x1="273" y1="126" x2="286" y2="126" stroke="#E07A5F" stroke-width="2"/>
+  <text x="304" y="131" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="700" fill="#C2410C">J6 平行夹爪开合</text>
+
+  <!-- 关节节点与旋量旋转轴矢量绘制 -->
+  <!-- J1 (256, 421): 绕 +Z (蓝色竖直轴) -->
+  <rect x="238" y="415" width="36" height="12" rx="3" fill="#3B82F6" stroke="#1E3A5F" stroke-width="1.5"/>
+  <line x1="256" y1="432" x2="256" y2="400" stroke="#3B82F6" stroke-width="2.5" marker-end="url(#axB)"/>
+  <text x="304" y="425" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="700" fill="#2563EB">J1 腰部旋转 (绕 +Z)</text>
+
+  <!-- J2 (256, 386): 绕 +Y (绿色指向左方) -->
+  <circle cx="256" cy="386" r="8" fill="#22C55E" stroke="#1E3A5F" stroke-width="1.8"/>
+  <circle cx="256" cy="386" r="2.5" fill="#FFFFFF"/>
+  <text x="304" y="390" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="700" fill="#16A34A">J2 肩部俯仰 (绕 +Y ⊙)</text>
+
+  <!-- J3 (256, 292): 绕 +Y -->
+  <circle cx="256" cy="292" r="8" fill="#22C55E" stroke="#1E3A5F" stroke-width="1.8"/>
+  <circle cx="256" cy="292" r="2.5" fill="#FFFFFF"/>
+  <text x="304" y="296" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="700" fill="#16A34A">J3 肘部俯仰 (绕 +Y ⊙)</text>
+
+  <!-- J4 (256, 199): 绕 +Y -->
+  <circle cx="256" cy="199" r="8" fill="#22C55E" stroke="#1E3A5F" stroke-width="1.8"/>
+  <circle cx="256" cy="199" r="2.5" fill="#FFFFFF"/>
+  <text x="304" y="203" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="700" fill="#16A34A">J4 腕部俯仰 (绕 +Y ⊙)</text>
+
+  <!-- J5 (256, 164): 绕 +Z -->
+  <rect x="240" y="158" width="32" height="12" rx="3" fill="#3B82F6" stroke="#1E3A5F" stroke-width="1.5"/>
+  <line x1="256" y1="174" x2="256" y2="144" stroke="#3B82F6" stroke-width="2.5" marker-end="url(#axB)"/>
+  <text x="304" y="168" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="700" fill="#2563EB">J5 腕部滚转 (绕 +Z)</text>
+
+  <!-- TCP {E} (256, 117) -->
+  <circle cx="256" cy="117" r="5" fill="#E07A5F" stroke="#FFFFFF" stroke-width="1.5"/>
+  <line x1="256" y1="117" x2="286" y2="117" stroke="#EF4444" stroke-width="2.2" marker-end="url(#axR)"/>
+  <line x1="256" y1="117" x2="256" y2="89" stroke="#3B82F6" stroke-width="2.2" marker-end="url(#axB)"/>
+  <text x="304" y="108" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" fill="#E07A5F">TCP 末端中心 {E}</text>
+
+  <!-- 基座系 {B} (256, 468) 侧视图: +X向右(正前), +Z向上, +Y朝纸外(正左 ⊙) -->
+  <line x1="256" y1="468" x2="314" y2="468" stroke="#EF4444" stroke-width="2.8" marker-end="url(#axR)"/>
+  <line x1="256" y1="468" x2="256" y2="432" stroke="#3B82F6" stroke-width="2.8" marker-end="url(#axB)"/>
+  <circle cx="256" cy="468" r="6" fill="#FFFFFF" stroke="#22C55E" stroke-width="2.2"/>
+  <circle cx="256" cy="468" r="2.2" fill="#22C55E"/>
+  <text x="320" y="463" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="700" fill="#EF4444">+X_B (正前方)</text>
+  <text x="175" y="462" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="700" fill="#16A34A">+Y_B ⊙(正左)</text>
+
+  <!-- 右侧：PoE 指数积公式与旋量表 -->
+  <rect x="540" y="80" width="392" height="432" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="540" y="80" width="392" height="36" rx="12" fill="#1E3A5F"/>
+  <rect x="540" y="104" width="392" height="12" fill="#1E3A5F"/>
+  <text x="736" y="103" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">指数积（PoE）正运动学精确旋量参数表</text>
+
+  <!-- PoE 主方程 -->
+  <rect x="556" y="128" width="360" height="64" rx="8" fill="#EFF6FF" stroke="#93C5FD"/>
+  <text x="736" y="152" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="700" fill="#1E3A5F">T<tspan baseline-shift="sub" font-size="9">B</tspan><tspan baseline-shift="super" font-size="9">E</tspan>(q) = e<tspan baseline-shift="super" font-size="9">[S₁]q₁</tspan> · e<tspan baseline-shift="super" font-size="9">[S₂]q₂</tspan> · e<tspan baseline-shift="super" font-size="9">[S₃]q₃</tspan> · e<tspan baseline-shift="super" font-size="9">[S₄]q₄</tspan> · e<tspan baseline-shift="super" font-size="9">[S₅]q₅</tspan> · M</text>
+  <text x="736" y="176" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" fill="#1E40AF">零位位姿矩阵 M = [ I₃,  [0, 0, 0.450]ᵀ ;  0ᵀ,  1 ]</text>
+
+  <!-- 旋量参数表格 (S_i = (omega_i, v_i = -omega_i x p_i)) -->
+  <!-- 验证 v_i = -omega_i x p_i: 当 omega=(0,1,0), p=(0,0,z_i) 时, omega x p = (z_i, 0, 0), 所以 v_i = (-z_i, 0, 0)! -->
+  <rect x="556" y="204" width="360" height="202" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <rect x="556" y="204" width="360" height="28" rx="8" fill="#E2E8F0"/>
+  <text x="590" y="222" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="700" fill="#0F172A">关节</text>
+  <text x="676" y="222" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="700" fill="#0F172A">轴向 ωᵢ</text>
+  <text x="765" y="222" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="700" fill="#0F172A">轴上点 pᵢ (m)</text>
+  <text x="860" y="222" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="700" fill="#0F172A">线速度项 vᵢ</text>
+
+  <!-- J1 -->
+  <text x="590" y="252" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="700" fill="#2563EB">J1</text>
+  <text x="676" y="252" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" fill="#0F172A">(0, 0, 1)</text>
+  <text x="765" y="252" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" fill="#0F172A">(0, 0, 0.060)</text>
+  <text x="860" y="252" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" fill="#0F172A">(0, 0, 0)</text>
+  <line x1="564" y1="262" x2="908" y2="262" stroke="#E2E8F0"/>
+
+  <!-- J2 -->
+  <text x="590" y="284" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="700" fill="#16A34A">J2</text>
+  <text x="676" y="284" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" fill="#0F172A">(0, 1, 0)</text>
+  <text x="765" y="284" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" fill="#0F172A">(0, 0, 0.105)</text>
+  <text x="860" y="284" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" fill="#0F172A">(-0.105, 0, 0)</text>
+  <line x1="564" y1="294" x2="908" y2="294" stroke="#E2E8F0"/>
+
+  <!-- J3 -->
+  <text x="590" y="316" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="700" fill="#16A34A">J3</text>
+  <text x="676" y="316" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" fill="#0F172A">(0, 1, 0)</text>
+  <text x="765" y="316" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" fill="#0F172A">(0, 0, 0.225)</text>
+  <text x="860" y="316" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" fill="#0F172A">(-0.225, 0, 0)</text>
+  <line x1="564" y1="326" x2="908" y2="326" stroke="#E2E8F0"/>
+
+  <!-- J4 -->
+  <text x="590" y="348" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="700" fill="#16A34A">J4</text>
+  <text x="676" y="348" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" fill="#0F172A">(0, 1, 0)</text>
+  <text x="765" y="348" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" fill="#0F172A">(0, 0, 0.345)</text>
+  <text x="860" y="348" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" fill="#0F172A">(-0.345, 0, 0)</text>
+  <line x1="564" y1="358" x2="908" y2="358" stroke="#E2E8F0"/>
+
+  <!-- J5 -->
+  <text x="590" y="384" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="700" fill="#2563EB">J5</text>
+  <text x="676" y="384" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" fill="#0F172A">(0, 0, 1)</text>
+  <text x="765" y="384" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" fill="#0F172A">(0, 0, 0.390)</text>
+  <text x="860" y="384" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" fill="#0F172A">(0, 0, 0)</text>
+
+  <!-- 底部对比 D-H 优势卡片 -->
+  <rect x="556" y="418" width="360" height="78" rx="8" fill="#ECFDF5" stroke="#6EE7B7"/>
+  <text x="570" y="440" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" fill="#065F46">为什么现代机器人学用 PoE 旋量替代传统 D-H？</text>
+  <text x="570" y="460" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" fill="#064E3B">• 无需为每个连杆强行建立局部坐标系，彻底告别 D-H 歧义</text>
+  <text x="570" y="479" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" fill="#064E3B">• 与 MuJoCo XML &lt;body pos="..."&gt; &amp; &lt;joint axis="..."&gt; 1:1 映射</text>
+</svg>

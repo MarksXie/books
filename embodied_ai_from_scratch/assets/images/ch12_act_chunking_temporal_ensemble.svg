@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <defs>
+    <marker id="nBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="nGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10B981"/>
+    </marker>
+    <marker id="nOrange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#E07A5F"/>
+    </marker>
+  </defs>
+
+  <!-- 底板 -->
+  <rect x="4" y="4" width="952" height="532" rx="14" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="2"/>
+
+  <!-- 标题栏 -->
+  <rect x="28" y="22" width="6" height="40" rx="3" fill="#1E3A5F"/>
+  <text x="46" y="41" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="19" font-weight="700" fill="#0F172A">ACT 动作分块预测（Action Chunking）与指数加权时间集成平滑原理</text>
+  <text x="46" y="60" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="500" fill="#64748B">CVAE STYLE LATENT z + TRANSFORMER H=50 ACTION CHUNK · TEMPORAL ENSEMBLING w_i = exp(−m·i) SMOOTHING</text>
+
+  <!-- 上半部：ACT CVAE + Transformer 一次并行输出 H=50 步动作块 -->
+  <rect x="28" y="80" width="904" height="178" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="28" y="80" width="904" height="32" rx="12" fill="#EFF6FF"/>
+  <rect x="28" y="100" width="904" height="12" fill="#EFF6FF"/>
+  <text x="44" y="101" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="700" fill="#1E3A5F">A. ACT 架构：CVAE 风格潜变量 z 消除多模态模糊 + Transformer 一次预测未来 H=50 步动作块</text>
+
+  <!-- CVAE Encoder (虚线框，标注仅训练期启用) -->
+  <rect x="44" y="124" width="176" height="118" rx="8" fill="#FFF7ED" stroke="#E07A5F" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <text x="132" y="143" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="700" fill="#C2410C">CVAE 编码器 (仅训练期)</text>
+  <text x="132" y="161" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="10" fill="#9A3412">输入专家动作序列 a_{t:t+H}</text>
+  <rect x="64" y="171" width="136" height="32" rx="5" fill="#FFFFFF" stroke="#E07A5F"/>
+  <text x="132" y="191" text-anchor="middle" font-family="Consolas, monospace" font-size="10.5" font-weight="700" fill="#C2410C">z ~ 𝒩(μ_z, σ_z) | KL</text>
+  <text x="132" y="226" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="10" font-weight="700" fill="#047857">推理期直接置 z = 0！</text>
+
+  <line x1="220" y1="184" x2="254" y2="184" stroke="#E07A5F" stroke-width="2" marker-end="url(#nOrange)"/>
+
+  <!-- 多模态观测输入 -->
+  <rect x="260" y="124" width="166" height="118" rx="8" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.4"/>
+  <text x="343" y="144" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="700" fill="#1E3A5F">当前时刻观测 O_t</text>
+  <rect x="274" y="153" width="138" height="24" rx="4" fill="#DBEAFE"/>
+  <text x="343" y="169" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="600" fill="#1E3A5F">双相机 ResNet18 特征</text>
+  <rect x="274" y="182" width="138" height="24" rx="4" fill="#D1FAE5"/>
+  <text x="343" y="198" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="600" fill="#065F46">当前关节角 q_t ∈ ℝ⁶</text>
+  <rect x="274" y="211" width="138" height="22" rx="4" fill="#FFEDD5"/>
+  <text x="343" y="226" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="600" fill="#C2410C">潜变量 Token z</text>
+
+  <line x1="426" y1="184" x2="458" y2="184" stroke="#2563EB" stroke-width="2" marker-end="url(#nBlue)"/>
+
+  <!-- Transformer Encoder-Decoder -->
+  <rect x="464" y="124" width="184" height="118" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.8"/>
+  <text x="556" y="148" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" fill="#1E3A5F">ACT Transformer</text>
+  <text x="556" y="168" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#2563EB">Encoder + Decoder</text>
+  <rect x="480" y="180" width="152" height="46" rx="5" fill="#FFFFFF" stroke="#93C5FD"/>
+  <text x="556" y="199" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="10" font-weight="700" fill="#1E3A5F">H=50 个固定位置 Query</text>
+  <text x="556" y="216" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="9.5" fill="#475569">非自回归一次性并行解码</text>
+
+  <line x1="648" y1="184" x2="680" y2="184" stroke="#10B981" stroke-width="2.2" marker-end="url(#nGreen)"/>
+
+  <!-- 输出 H=50 Action Chunk -->
+  <rect x="686" y="124" width="230" height="118" rx="8" fill="#ECFDF5" stroke="#10B981" stroke-width="1.8"/>
+  <text x="801" y="146" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="700" fill="#065F46">输出动作块 Action Chunk (H×6)</text>
+  <!-- 动作块小格子序列 -->
+  <g transform="translate(700, 158)">
+    <rect x="0" y="0" width="32" height="32" rx="4" fill="#10B981"/><text x="16" y="20" text-anchor="middle" font-family="Consolas, monospace" font-size="10" font-weight="700" fill="#FFFFFF">â_t</text>
+    <rect x="36" y="0" width="36" height="32" rx="4" fill="#34D399"/><text x="54" y="20" text-anchor="middle" font-family="Consolas, monospace" font-size="9.5" font-weight="700" fill="#064E3B">â_{t+1}</text>
+    <rect x="76" y="0" width="36" height="32" rx="4" fill="#6EE7B7"/><text x="94" y="20" text-anchor="middle" font-family="Consolas, monospace" font-size="9.5" font-weight="700" fill="#064E3B">â_{t+2}</text>
+    <rect x="116" y="0" width="34" height="32" rx="4" fill="#A7F3D0"/><text x="133" y="20" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#064E3B">…</text>
+    <rect x="154" y="0" width="48" height="32" rx="4" fill="#D1FAE5" stroke="#10B981"/><text x="178" y="20" text-anchor="middle" font-family="Consolas, monospace" font-size="9.5" font-weight="700" fill="#065F46">â_{t+49}</text>
+  </g>
+  <text x="801" y="212" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="10" font-weight="600" fill="#047857">50Hz 控制下覆盖未来整整 1.0 秒轨迹！</text>
+  <text x="801" y="229" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="9.5" fill="#065F46">将有效视界压缩 H 倍，根治复合误差漂移</text>
+
+  <!-- 下半部：时间阶梯对齐网格展示 Temporal Ensembling -->
+  <rect x="28" y="272" width="904" height="240" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="28" y="272" width="904" height="32" rx="12" fill="#1E3A5F"/>
+  <rect x="28" y="292" width="904" height="12" fill="#1E3A5F"/>
+  <text x="480" y="293" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">B. 时间集成（Temporal Ensembling）：每步推理重叠交错，纵向指数加权平均 w_i = exp(−m·i) 消除块跳变</text>
+
+  <!-- 左侧时间阶梯对齐网格 (x: 46 -> 596) -->
+  <!-- 时间轴列标题：t-2, t-1, 当前时刻 t (高亮列!), t+1, t+2, t+3 -->
+  <!-- 列宽 66px，起始 x=176: col0(t-2)=176, col1(t-1)=242, col2(t)=308, col3(t+1)=374, col4(t+2)=440, col5(t+3)=506 -->
+  <text x="209" y="324" text-anchor="middle" font-family="Consolas, monospace" font-size="11" fill="#64748B">t−2</text>
+  <text x="275" y="324" text-anchor="middle" font-family="Consolas, monospace" font-size="11" fill="#64748B">t−1</text>
+  <text x="341" y="324" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" font-weight="700" fill="#C2410C">当前步 t ▼</text>
+  <text x="407" y="324" text-anchor="middle" font-family="Consolas, monospace" font-size="11" fill="#64748B">t+1</text>
+  <text x="473" y="324" text-anchor="middle" font-family="Consolas, monospace" font-size="11" fill="#64748B">t+2</text>
+  <text x="539" y="324" text-anchor="middle" font-family="Consolas, monospace" font-size="11" fill="#64748B">t+3 …</text>
+
+  <!-- 高亮当前步 t 的垂直聚合切片框 (x=306, w=70, y=330, h=138) -->
+  <rect x="306" y="330" width="70" height="138" rx="6" fill="#FFF7ED" stroke="#E07A5F" stroke-width="2.2"/>
+
+  <!-- Row 0: t-2 时刻推理的动作块 (最老 i=0 in ACT buffer: oldest gets w_0 = exp(0) = 1.0) -->
+  <text x="164" y="352" text-anchor="end" font-family="system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#334155">Chunk (t−2 预测)</text>
+  <rect x="178" y="336" width="62" height="24" rx="4" fill="#E2E8F0"/>
+  <rect x="244" y="336" width="62" height="24" rx="4" fill="#E2E8F0"/>
+  <rect x="310" y="336" width="62" height="24" rx="4" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.6"/>
+  <text x="341" y="352" text-anchor="middle" font-family="Consolas, monospace" font-size="10" font-weight="700" fill="#1E3A5F">w₀=e⁰</text>
+  <rect x="376" y="336" width="62" height="24" rx="4" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <rect x="442" y="336" width="62" height="24" rx="4" fill="#EFF6FF" stroke="#BFDBFE"/>
+
+  <!-- Row 1: t-1 时刻推理的动作块 -->
+  <text x="164" y="384" text-anchor="end" font-family="system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#334155">Chunk (t−1 预测)</text>
+  <rect x="244" y="368" width="62" height="24" rx="4" fill="#E2E8F0"/>
+  <rect x="310" y="368" width="62" height="24" rx="4" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.6"/>
+  <text x="341" y="384" text-anchor="middle" font-family="Consolas, monospace" font-size="10" font-weight="700" fill="#1E3A5F">w₁=e⁻ᵐ</text>
+  <rect x="376" y="368" width="62" height="24" rx="4" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <rect x="442" y="368" width="62" height="24" rx="4" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <rect x="508" y="368" width="62" height="24" rx="4" fill="#EFF6FF" stroke="#BFDBFE"/>
+
+  <!-- Row 2: t 时刻最新推理的动作块 -->
+  <text x="164" y="416" text-anchor="end" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#047857">Chunk (当前 t 预测)</text>
+  <rect x="310" y="400" width="62" height="24" rx="4" fill="#D1FAE5" stroke="#10B981" stroke-width="1.8"/>
+  <text x="341" y="416" text-anchor="middle" font-family="Consolas, monospace" font-size="10" font-weight="700" fill="#065F46">w₂=e⁻²ᵐ</text>
+  <rect x="376" y="400" width="62" height="24" rx="4" fill="#ECFDF5" stroke="#6EE7B7"/>
+  <rect x="442" y="400" width="62" height="24" rx="4" fill="#ECFDF5" stroke="#6EE7B7"/>
+  <rect x="508" y="400" width="62" height="24" rx="4" fill="#ECFDF5" stroke="#6EE7B7"/>
+
+  <!-- Row 3: t+1 时刻未来阶梯预告 -->
+  <text x="164" y="448" text-anchor="end" font-family="system-ui, sans-serif" font-size="10.5" fill="#94A3B8">Chunk (下一步 t+1)</text>
+  <rect x="376" y="432" width="62" height="24" rx="4" fill="#F8FAFC" stroke="#CBD5E1" stroke-dasharray="3,2"/>
+  <rect x="442" y="432" width="62" height="24" rx="4" fill="#F8FAFC" stroke="#CBD5E1" stroke-dasharray="3,2"/>
+  <rect x="508" y="432" width="62" height="24" rx="4" fill="#F8FAFC" stroke="#CBD5E1" stroke-dasharray="3,2"/>
+
+  <!-- 底部加权求和输出公式 -->
+  <path d="M 341 468 L 341 486 L 380 486" fill="none" stroke="#E07A5F" stroke-width="2.2" marker-end="url(#nOrange)"/>
+  <text x="390" y="491" font-family="Consolas, monospace" font-size="11.5" font-weight="700" fill="#C2410C">a_exec(t) = ∑ w_i · â_t^(i) / ∑ w_i</text>
+  <text x="172" y="491" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#64748B">(ACT 默认 m = 0.01，先验稳健融合)</text>
+
+  <!-- 右侧轨迹平滑效果直观对比图 (x: 604 -> 914) -->
+  <rect x="604" y="320" width="310" height="178" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="759" y="340" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="700" fill="#0F172A">关节轨迹平滑度对比（消除块边界跳变顿挫）</text>
+
+  <!-- 小坐标轴 -->
+  <line x1="624" y1="458" x2="896" y2="458" stroke="#64748B" stroke-width="1.3"/>
+  <line x1="624" y1="458" x2="624" y2="354" stroke="#64748B" stroke-width="1.3"/>
+  <!-- 块切换边界竖线 -->
+  <line x1="714" y1="356" x2="714" y2="458" stroke="#CBD5E1" stroke-dasharray="3,3"/>
+  <line x1="804" y1="356" x2="804" y2="458" stroke="#CBD5E1" stroke-dasharray="3,3"/>
+  <text x="714" y="472" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#64748B">块边界 H</text>
+  <text x="804" y="472" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#64748B">块边界 2H</text>
+
+  <!-- 开环分段执行：在边界处阶跃跳变（红色锯齿断层） -->
+  <path d="M 630 438 Q 672 410, 714 406 L 714 382 Q 758 372, 804 384 L 804 412 Q 848 422, 888 394" fill="none" stroke="#EF4444" stroke-width="1.8" stroke-dasharray="4,2"/>
+  <circle cx="714" cy="394" r="7" fill="none" stroke="#DC2626" stroke-width="1.6"/>
+  <text x="714" y="374" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#DC2626">跳变打齿!</text>
+
+  <!-- 时间集成平滑曲线（翡翠绿连续光滑曲线） -->
+  <path d="M 630 438 C 680 398, 740 378, 804 396 C 842 406, 864 402, 888 392" fill="none" stroke="#10B981" stroke-width="3"/>
+
+  <!-- 图例 -->
+  <line x1="628" y1="486" x2="652" y2="486" stroke="#EF4444" stroke-width="1.8" stroke-dasharray="4,2"/>
+  <text x="657" y="490" font-family="system-ui, sans-serif" font-size="9.5" fill="#B91C1C">无集成开环切换</text>
+  <line x1="752" y1="486" x2="776" y2="486" stroke="#10B981" stroke-width="3"/>
+  <text x="781" y="490" font-family="system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#047857">Temporal Ensembling 丝滑输出</text>
+</svg>

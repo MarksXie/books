@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <defs>
+    <marker id="nBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="nGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10B981"/>
+    </marker>
+    <marker id="nOrange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#E07A5F"/>
+    </marker>
+  </defs>
+
+  <!-- 底板 -->
+  <rect x="4" y="4" width="952" height="532" rx="14" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="2"/>
+
+  <!-- 标题栏 -->
+  <rect x="28" y="22" width="6" height="40" rx="3" fill="#1E3A5F"/>
+  <text x="46" y="41" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="19" font-weight="700" fill="#0F172A">CNN 空间特征提取、ResNet 残差梯度高速公路与 GPU 浮点精度位宽解剖</text>
+  <text x="46" y="60" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="500" fill="#64748B">2D CONVOLUTION · RESNET IDENTITY SHORTCUT F(x) + x · IEEE-754 FP32 / FP16 / BFLOAT16 BIT LAYOUTS</text>
+
+  <!-- 左半图：卷积核滑动与 ResNet 残差块 -->
+  <rect x="28" y="80" width="432" height="432" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="28" y="80" width="432" height="34" rx="12" fill="#EFF6FF"/>
+  <rect x="28" y="102" width="432" height="12" fill="#EFF6FF"/>
+  <text x="44" y="102" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="700" fill="#1E3A5F">A. 2D 滑动卷积核特征提取与 ResNet 残差跳跃连接</text>
+
+  <!-- 左上：2D 卷积核滑动示意 -->
+  <rect x="44" y="126" width="400" height="148" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="58" y="146" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" fill="#0F172A">① 3×3 共享权重卷积核局部感受野提取空间边缘</text>
+
+  <!-- 5x5 输入网格 (x=66, y=158, 格宽 20px -> 100x100) -->
+  <g transform="translate(66, 160)">
+    <rect x="0" y="0" width="100" height="100" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.2"/>
+    <line x1="20" y1="0" x2="20" y2="100" stroke="#CBD5E1"/><line x1="40" y1="0" x2="40" y2="100" stroke="#CBD5E1"/>
+    <line x1="60" y1="0" x2="60" y2="100" stroke="#CBD5E1"/><line x1="80" y1="0" x2="80" y2="100" stroke="#CBD5E1"/>
+    <line x1="0" y1="20" x2="100" y2="20" stroke="#CBD5E1"/><line x1="0" y1="40" x2="100" y2="40" stroke="#CBD5E1"/>
+    <line x1="0" y1="60" x2="100" y2="60" stroke="#CBD5E1"/><line x1="0" y1="80" x2="100" y2="80" stroke="#CBD5E1"/>
+    <!-- 高亮 3x3 感受野窗口 -->
+    <rect x="20" y="20" width="60" height="60" fill="#DBEAFE" fill-opacity="0.7" stroke="#2563EB" stroke-width="2.4"/>
+  </g>
+
+  <!-- 投影连线至输出特征图 3x3 -->
+  <line x1="146" y1="180" x2="238" y2="204" stroke="#2563EB" stroke-width="1.4" stroke-dasharray="3,2"/>
+  <line x1="146" y1="240" x2="238" y2="224" stroke="#2563EB" stroke-width="1.4" stroke-dasharray="3,2"/>
+  <text x="194" y="182" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="10.5" font-weight="700" fill="#2563EB">∑ W ⊙ X</text>
+
+  <!-- 3x3 输出特征图 (x=220, y=182, 格宽 20px -> 60x60) -->
+  <g transform="translate(218, 184)">
+    <rect x="0" y="0" width="60" height="60" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.2"/>
+    <line x1="20" y1="0" x2="20" y2="60" stroke="#CBD5E1"/><line x1="40" y1="0" x2="40" y2="60" stroke="#CBD5E1"/>
+    <line x1="0" y1="20" x2="60" y2="20" stroke="#CBD5E1"/><line x1="0" y1="40" x2="60" y2="40" stroke="#CBD5E1"/>
+    <rect x="20" y="20" width="20" height="20" fill="#E07A5F" stroke="#C2410C" stroke-width="1.8"/>
+  </g>
+
+  <text x="292" y="198" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="600" fill="#1E3A5F">平移等变性：</text>
+  <text x="292" y="216" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#475569">木块在桌面平移，特征</text>
+  <text x="292" y="232" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#475569">响应同步平移；配合</text>
+  <text x="292" y="248" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="10.5" font-weight="700" fill="#C2410C">Spatial Softmax</text>
+  <text x="292" y="264" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#475569">直接输出关键点 (u,v)！</text>
+
+  <!-- 左下：ResNet 残差块 y = F(x) + x -->
+  <rect x="44" y="286" width="400" height="212" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="58" y="308" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" fill="#0F172A">② ResNet 残差块（ResNet-18 具身视觉主干）：梯度无损直通车</text>
+
+  <!-- 输入 x -> 主路 Conv-BN-ReLU-Conv-BN -> ⊕ <- 恒等捷径 x -->
+  <text x="64" y="378" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#1E3A5F">x</text>
+  <line x1="78" y1="374" x2="120" y2="374" stroke="#2563EB" stroke-width="2.2" marker-end="url(#nBlue)"/>
+
+  <rect x="126" y="352" width="102" height="44" rx="6" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/>
+  <text x="177" y="371" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="700" fill="#1E3A5F">3×3 Conv + BN</text>
+  <text x="177" y="387" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#2563EB">ReLU 激活</text>
+
+  <line x1="228" y1="374" x2="254" y2="374" stroke="#2563EB" stroke-width="2.2" marker-end="url(#nBlue)"/>
+
+  <rect x="260" y="352" width="96" height="44" rx="6" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/>
+  <text x="308" y="371" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="700" fill="#1E3A5F">3×3 Conv + BN</text>
+  <text x="308" y="387" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#2563EB">残差映射 F(x)</text>
+
+  <line x1="356" y1="374" x2="380" y2="374" stroke="#2563EB" stroke-width="2.2" marker-end="url(#nBlue)"/>
+  <circle cx="395" cy="374" r="13" fill="#ECFDF5" stroke="#10B981" stroke-width="2.2"/>
+  <text x="395" y="379" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="700" fill="#047857">+</text>
+  <line x1="408" y1="374" x2="434" y2="374" stroke="#10B981" stroke-width="2.4" marker-end="url(#nGreen)"/>
+
+  <!-- 上方绿色恒等跳跃连接 Identity Shortcut x -->
+  <path d="M 96 374 L 96 326 L 395 326 L 395 356" fill="none" stroke="#10B981" stroke-width="2.6" marker-end="url(#nGreen)"/>
+  <text x="245" y="321" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="700" fill="#047857">恒等跳跃连接 Identity Shortcut (+x)</text>
+
+  <!-- 下方琥珀橙色反向梯度高速公路箭头 -->
+  <path d="M 395 390 L 395 426 L 106 426" fill="none" stroke="#E07A5F" stroke-width="2.2" stroke-dasharray="5,3" marker-end="url(#nOrange)"/>
+  <text x="250" y="444" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="700" fill="#C2410C">反向梯度：∂L/∂x = ∂L/∂y · (1 + ∂F/∂x) —— 常数 "1" 保底绝不梯度消失！</text>
+  <text x="244" y="480" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#475569">注：具身小 Batch 训练强烈建议将 BatchNorm 替换为 GroupNorm 防统计抖动</text>
+
+  <!-- 右半图：FP32 vs FP16 vs BF16 二进制位宽精确解剖 -->
+  <rect x="476" y="80" width="456" height="432" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="476" y="80" width="456" height="34" rx="12" fill="#1E3A5F"/>
+  <rect x="476" y="102" width="456" height="12" fill="#1E3A5F"/>
+  <text x="704" y="102" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">B. 混合精度训练位宽对比：为什么 BF16 是大模型免溢出神器？</text>
+
+  <!-- 图例：符号位 S (红橙) / 指数位 Exponent (深蓝，决定动态范围) / 尾数位 Mantissa (翡翠绿，决定小数精度) -->
+  <rect x="496" y="126" width="14" height="14" rx="3" fill="#F59E0B"/>
+  <text x="515" y="138" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="600" fill="#334155">符号位 S (1 bit)</text>
+  <rect x="616" y="126" width="14" height="14" rx="3" fill="#2563EB"/>
+  <text x="635" y="138" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="600" fill="#1E3A5F">指数位 E (动态范围)</text>
+  <rect x="758" y="126" width="14" height="14" rx="3" fill="#10B981"/>
+  <text x="777" y="138" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="600" fill="#065F46">尾数位 M (有效精度)</text>
+
+  <!-- 每 1 bit 宽度统一为 12.5px！32 bits = 400px (x: 504 -> 904), 16 bits = 200px (x: 504 -> 704)！严格按物理 bit 比例尺绘制！ -->
+  <!-- 1. FP32 (32 bits = 1*12.5 + 8*12.5 + 23*12.5 = 12.5 + 100 + 287.5 = 400px) -->
+  <text x="504" y="166" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">1. FP32 单精度浮点 (32-bit, 4 Bytes) —— GTX 1060 / C++ ONNX 基准</text>
+  <g transform="translate(504, 175)">
+    <rect x="0" y="0" width="13" height="32" fill="#F59E0B" stroke="#FFFFFF" stroke-width="1"/>
+    <rect x="13" y="0" width="100" height="32" fill="#2563EB" stroke="#FFFFFF" stroke-width="1"/>
+    <rect x="113" y="0" width="287" height="32" fill="#10B981" stroke="#FFFFFF" stroke-width="1"/>
+    <!-- 细微 bit 刻度线 -->
+    <text x="6.5" y="20" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#FFFFFF">1</text>
+    <text x="63" y="20" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">8 bits 指数</text>
+    <text x="256" y="20" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">23 bits 尾数（高精度，显存开销 100%）</text>
+  </g>
+  <text x="504" y="223" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" fill="#475569">最大表示值 ≈ 3.4 × 10³⁸（动态范围极宽，永不轻易梯度下溢/上溢 NaN）</text>
+
+  <!-- 2. FP16 (16 bits = 1*12.5 + 5*12.5 + 10*12.5 = 12.5 + 62.5 + 125 = 200px) -->
+  <text x="504" y="254" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="700" fill="#B91C1C">2. FP16 半精度浮点 (16-bit, 2 Bytes) —— 指数仅 5 位，极易溢出 NaN！</text>
+  <g transform="translate(504, 263)">
+    <rect x="0" y="0" width="13" height="32" fill="#F59E0B" stroke="#FFFFFF" stroke-width="1"/>
+    <rect x="13" y="0" width="62" height="32" fill="#EF4444" stroke="#FFFFFF" stroke-width="1"/>
+    <rect x="75" y="0" width="125" height="32" fill="#10B981" stroke="#FFFFFF" stroke-width="1"/>
+    <rect x="200" y="0" width="200" height="32" fill="#F1F5F9" stroke="#CBD5E1" stroke-dasharray="4,3"/>
+    <text x="6.5" y="20" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#FFFFFF">1</text>
+    <text x="44" y="20" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#FFFFFF">仅 5 bits!</text>
+    <text x="137" y="20" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">10 bits 尾数</text>
+    <text x="300" y="20" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#64748B">节省 50% 显存</text>
+  </g>
+  <text x="504" y="311" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" fill="#DC2626">最大值仅 65504！注意力内积或扩散损失稍大即爆 inf/NaN，必须配 GradScaler</text>
+
+  <!-- 3. BF16 (16 bits = 1*12.5 + 8*12.5 + 7*12.5 = 12.5 + 100 + 87.5 = 200px) -->
+  <text x="504" y="342" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="700" fill="#047857">3. BF16 脑浮点 (16-bit, 2 Bytes) —— RTX 4060 (Ada sm_89) 训练首选！</text>
+  <g transform="translate(504, 351)">
+    <rect x="0" y="0" width="13" height="32" fill="#F59E0B" stroke="#FFFFFF" stroke-width="1"/>
+    <rect x="13" y="0" width="100" height="32" fill="#2563EB" stroke="#FFFFFF" stroke-width="1"/>
+    <rect x="113" y="0" width="87" height="32" fill="#10B981" stroke="#FFFFFF" stroke-width="1"/>
+    <rect x="200" y="0" width="200" height="32" fill="#ECFDF5" stroke="#6EE7B7" stroke-dasharray="4,3"/>
+    <text x="6.5" y="20" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#FFFFFF">1</text>
+    <text x="63" y="20" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">8 bits 指数!</text>
+    <text x="156" y="20" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#FFFFFF">7 bits 尾数</text>
+    <text x="300" y="20" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#047857">同 FP32 范围 + 省 50% 显存!</text>
+  </g>
+  <!-- 垂直对齐虚线证明 FP32 与 BF16 的 1+8 位指数完全对齐！ -->
+  <line x1="617" y1="207" x2="617" y2="351" stroke="#2563EB" stroke-width="1.5" stroke-dasharray="3,3"/>
+  <text x="504" y="399" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" fill="#065F46">直接截断 FP32 低 16 位即可得 BF16：动态范围 ≈ 3.4 × 10³⁸，无需 GradScaler！</text>
+
+  <!-- 右下本书双 GPU 显卡适配矩阵提示框 -->
+  <rect x="496" y="414" width="416" height="84" rx="8" fill="#FFFBEB" stroke="#FDE68A"/>
+  <text x="510" y="435" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" fill="#92400E">本书双机硬件自适应精度路由规范（代码自动检测）：</text>
+  <text x="510" y="456" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" fill="#78350F">• <tspan font-weight="700" fill="#047857">Win11 沙盒 RTX 4060 (8GB, sm_89)</tspan>：硬件 Tensor Core 原生加速 <tspan font-weight="700">BF16</tspan></text>
+  <text x="510" y="476" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" fill="#78350F">• <tspan font-weight="700" fill="#C2410C">拯救者 Y7000 GTX 1060 (6GB, sm_61)</tspan>：Pascal 无 Tensor Core，锁定纯 <tspan font-weight="700">FP32</tspan></text>
+</svg>

@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <defs>
+    <marker id="mRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#EF4444"/>
+    </marker>
+    <marker id="mBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3B82F6"/>
+    </marker>
+    <marker id="mGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10B981"/>
+    </marker>
+    <marker id="mOrange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#E07A5F"/>
+    </marker>
+    <radialGradient id="sphereGrad" cx="38%" cy="32%" r="65%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="65%" stop-color="#EFF6FF"/>
+      <stop offset="100%" stop-color="#DBEAFE"/>
+    </radialGradient>
+  </defs>
+
+  <!-- 底板 -->
+  <rect x="4" y="4" width="952" height="532" rx="14" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="2"/>
+
+  <!-- 标题栏 -->
+  <rect x="28" y="22" width="6" height="40" rx="3" fill="#E07A5F"/>
+  <text x="46" y="41" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="19" font-weight="700" fill="#0F172A">欧拉角万向节死锁（Gimbal Lock） vs. 单位四元数球面最短大圆弧插值（Slerp）</text>
+  <text x="46" y="60" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="500" fill="#64748B">EULER ANGLE SINGULARITY AT PITCH = 90° VS. UNIT QUATERNION GEODESIC SLERP ON S³ MANIFOLD</text>
+
+  <!-- 左半图：万向节死锁 (Pitch = 90°) -->
+  <rect x="28" y="80" width="440" height="432" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="28" y="80" width="440" height="36" rx="12" fill="#FEF2F2"/>
+  <rect x="28" y="104" width="440" height="12" fill="#FEF2F2"/>
+  <text x="46" y="103" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="700" fill="#B91C1C">A. 欧拉角万向节死锁：当俯仰角 Pitch β = +90° 时</text>
+
+  <!-- 万向节几何绘制 中心 (248, 255) -->
+  <g transform="translate(248, 252)">
+    <!-- 共线旋转轴（竖直 Z 轴：外环 Yaw 轴 与 内环 Roll 轴 重合！） -->
+    <line x1="0" y1="-126" x2="0" y2="126" stroke="#EF4444" stroke-width="3" stroke-dasharray="7,4"/>
+
+    <!-- 外环：Yaw 轴环 (蓝色大椭圆，轴线竖直) -->
+    <ellipse cx="0" cy="0" rx="132" ry="105" fill="none" stroke="#3B82F6" stroke-width="7" opacity="0.85"/>
+    <!-- 外环上下轴承柱 -->
+    <rect x="-6" y="-116" width="12" height="14" rx="2" fill="#1E3A5F"/>
+    <rect x="-6" y="102" width="12" height="14" rx="2" fill="#1E3A5F"/>
+
+    <!-- 中环：Pitch 轴环 (绿色，已旋转90°使内环平面与外环同轴面) -->
+    <ellipse cx="0" cy="0" rx="102" ry="36" fill="none" stroke="#22C55E" stroke-width="6"/>
+    <!-- Pitch 左右轴承销 -->
+    <circle cx="-102" cy="0" r="6" fill="#16A34A" stroke="#0F172A" stroke-width="1.5"/>
+    <circle cx="102" cy="0" r="6" fill="#16A34A" stroke="#0F172A" stroke-width="1.5"/>
+    <text x="112" y="5" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="700" fill="#16A34A">Pitch = 90°</text>
+
+    <!-- 内环：Roll 轴环 (琥珀橙色，因 Pitch=90° 导致其旋转轴也变成竖直方向！) -->
+    <ellipse cx="0" cy="0" rx="68" ry="56" fill="none" stroke="#E07A5F" stroke-width="6"/>
+    <!-- 内环上下轴承销 (同样落在了竖直共线轴上！) -->
+    <circle cx="0" cy="-56" r="6" fill="#E07A5F" stroke="#0F172A" stroke-width="1.5"/>
+    <circle cx="0" cy="56" r="6" fill="#E07A5F" stroke="#0F172A" stroke-width="1.5"/>
+
+    <!-- 中心夹爪指向竖直向上 -->
+    <line x1="0" y1="18" x2="0" y2="-24" stroke="#1E3A5F" stroke-width="5" stroke-linecap="round"/>
+    <path d="M -10 -34 L -10 -22 L 10 -22 L 10 -34" fill="none" stroke="#1E3A5F" stroke-width="3.5" stroke-linecap="round"/>
+
+    <!-- 外环旋转箭头 & 内环旋转箭头 同轴共线标注 -->
+    <path d="M -26 -96 A 28 10 0 1 1 26 -96" fill="none" stroke="#3B82F6" stroke-width="2.5" marker-end="url(#mBlue)"/>
+    <path d="M -22 -44 A 22 8 0 1 1 22 -44" fill="none" stroke="#E07A5F" stroke-width="2.5" marker-end="url(#mOrange)"/>
+
+    <text x="-152" y="-92" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="700" fill="#2563EB">外环 Yaw (α)</text>
+    <text x="-152" y="-40" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="700" fill="#C2410C">内环 Roll (γ)</text>
+    <rect x="14" y="-82" width="128" height="22" rx="4" fill="#FEE2E2" stroke="#EF4444"/>
+    <text x="78" y="-67" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="700" fill="#B91C1C">两轴共线重合锁死！</text>
+  </g>
+
+  <!-- 左下代数解释框 -->
+  <rect x="46" y="394" width="404" height="102" rx="8" fill="#FFF7ED" stroke="#FDBA74"/>
+  <text x="60" y="416" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" fill="#9A3412">奇异退化机理：R_z(α) · R_y(90°) · R_x(γ) 仅取决于 (α - γ)</text>
+  <text x="60" y="437" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#7C2D12">• 调节 α 与调节 γ 产生完全相同的绕竖直轴旋转，丢失 1 个自由度</text>
+  <text x="60" y="457" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#7C2D12">• 夹爪竖直朝下/朝上抓取时，欧拉角逆解跳变 180° 引发机械臂猛甩！</text>
+  <text x="60" y="477" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="700" fill="#DC2626">结论：轨迹插值与网络姿态回归严禁直接使用三欧拉角线性插值！</text>
+
+  <!-- 右半图：单位四元数 Slerp vs Lerp -->
+  <rect x="492" y="80" width="440" height="432" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="492" y="80" width="440" height="36" rx="12" fill="#ECFDF5"/>
+  <rect x="492" y="104" width="440" height="12" fill="#ECFDF5"/>
+  <text x="510" y="103" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="700" fill="#065F46">B. 单位四元数流形 S³：球面匀速插值 Slerp vs. 弦线 Lerp</text>
+
+  <!-- 单位超球面三维截面圆 中心 (712, 256) R=118 -->
+  <g transform="translate(712, 256)">
+    <circle cx="0" cy="0" r="118" fill="url(#sphereGrad)" stroke="#2563EB" stroke-width="2"/>
+    <!-- 赤道椭圆虚线 -->
+    <ellipse cx="0" cy="0" rx="118" ry="36" fill="none" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="5,4"/>
+    <!-- 经线椭圆虚线 -->
+    <ellipse cx="0" cy="0" rx="42" ry="118" fill="none" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="5,4"/>
+
+    <!-- 球心 O -->
+    <circle cx="0" cy="0" r="4" fill="#1E3A5F"/>
+    <text x="-18" y="16" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" fill="#1E3A5F">O</text>
+
+    <!-- q0 向量: 角度 -135° -> (-83.4, -83.4) 改为上半球左右两侧更直观！ -->
+    <!-- 设 q0 在左上 (-96, -68), 模长 sqrt(96^2+68^2)=117.6≈118! -->
+    <!-- 设 q1 在右上 (+102, -59), 模长 sqrt(102^2+59^2)=117.8≈118! -->
+    <line x1="0" y1="0" x2="-96" y2="-68" stroke="#1E3A5F" stroke-width="2.4"/>
+    <line x1="0" y1="0" x2="102" y2="-59" stroke="#1E3A5F" stroke-width="2.4"/>
+
+    <!-- 夹角 Ω 扇形标注 -->
+    <path d="M -28 -20 A 34 34 0 0 1 30 -17" fill="none" stroke="#1E3A5F" stroke-width="1.8"/>
+    <text x="2" y="-28" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#1E3A5F">Ω</text>
+
+    <!-- Lerp 割线（内部弦线：模长缩水 ||q|| < 1，且两端慢中间快！） -->
+    <line x1="-96" y1="-68" x2="102" y2="-59" stroke="#E07A5F" stroke-width="2.5" stroke-dasharray="6,4"/>
+    <!-- Lerp 等分点 (t=0.25, 0.5, 0.75) 落在球面内部 -->
+    <circle cx="-46.5" cy="-65.7" r="3.5" fill="#E07A5F"/>
+    <circle cx="3" cy="-63.5" r="4.5" fill="#E07A5F"/>
+    <circle cx="52.5" cy="-61.2" r="3.5" fill="#E07A5F"/>
+    <text x="4" y="-46" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="700" fill="#C2410C">Lerp 弦线 (||q|| &lt; 1 缩水变速)</text>
+
+    <!-- Slerp 最短大圆弧（沿球面 R=118 恒定角速度！） -->
+    <path d="M -96 -68 A 118 118 0 0 1 102 -59" fill="none" stroke="#10B981" stroke-width="4.2"/>
+    <!-- Slerp 等角采样点 (等弧长匀速!) -->
+    <!-- q0 角 -144.7°, q1 角 -30.0°, 差 114.7° -> t=0.25(-116°: -51.7,-106), t=0.5(-87.3°: 5.5,-117.9), t=0.75(-58.7°: 61.3,-100.8) -->
+    <circle cx="-51.7" cy="-106" r="4.5" fill="#FFFFFF" stroke="#10B981" stroke-width="2.5"/>
+    <circle cx="5.5" cy="-117.9" r="5" fill="#10B981" stroke="#FFFFFF" stroke-width="1.5"/>
+    <circle cx="61.3" cy="-100.8" r="4.5" fill="#FFFFFF" stroke="#10B981" stroke-width="2.5"/>
+    <line x1="0" y1="0" x2="5.5" y2="-117.9" stroke="#10B981" stroke-width="1.5" stroke-dasharray="3,3"/>
+
+    <text x="6" y="-128" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" fill="#047857">Slerp 最短测地大圆弧 (恒角速度 ||q(t)|| = 1)</text>
+
+    <!-- 对径点 -q1 (左下 -102, +59) 说明双重覆盖 q 与 -q 同姿态 -->
+    <line x1="0" y1="0" x2="-102" y2="59" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4,4"/>
+    <circle cx="-102" cy="59" r="4.5" fill="#94A3B8"/>
+    <text x="-114" y="78" text-anchor="end" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="600" fill="#64748B">-q₁ (同姿态对径点: 若 q₀·q₁ &lt; 0 先翻号防绕远路!)</text>
+
+    <!-- 起点 q0 与 终点 q1 节点 -->
+    <circle cx="-96" cy="-68" r="6" fill="#2563EB" stroke="#FFFFFF" stroke-width="2"/>
+    <text x="-108" y="-74" text-anchor="end" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#1E3A5F">q₀ (t=0)</text>
+
+    <circle cx="102" cy="-59" r="6" fill="#2563EB" stroke="#FFFFFF" stroke-width="2"/>
+    <text x="114" y="-64" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#1E3A5F">q₁ (t=1)</text>
+  </g>
+
+  <!-- 右下 Slerp 闭式公式卡片 -->
+  <rect x="510" y="394" width="404" height="102" rx="8" fill="#EFF6FF" stroke="#93C5FD"/>
+  <text x="712" y="418" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#1E3A5F">Slerp(q₀, q₁, t) = [sin((1-t)Ω)/sinΩ] q₀ + [sin(tΩ)/sinΩ] q₁</text>
+  <text x="524" y="442" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#1E40AF">• 最短路径保护：若点积 cosΩ = q₀·q₁ &lt; 0，强制令 q₁ ← -q₁ 保证 Ω ≤ 90°</text>
+  <text x="524" y="462" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#1E40AF">• 小角度数值保护：当 Ω &lt; 10⁻⁴ rad 时平滑退化为归一化 Nlerp 防除零</text>
+  <text x="524" y="481" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="700" fill="#047857">• 全局无奇异点，500Hz C++ 实时姿态插值丝滑无跳变！</text>
+</svg>

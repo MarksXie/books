@@ -1,0 +1,84 @@
+# ==============================================================================
+# 《从零构建具身智能》板级内核增量配置片段 (Linux 6.12 LTS Mainline)
+# 目标硬件: KickPi K1 Mini (Rockchip RK3568B2, Quad-Core Cortex-A55, ARM64)
+# 衔接工程: 仓库姊妹书《从零构建 RK3568 主线 Linux 完整系统》
+# 使用方法 (在 Y7000 宿主机 Linux 6.12 内核源码根目录下执行):
+#   ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- ./scripts/kconfig/merge_config.sh \
+#       -m arch/arm64/configs/defconfig \
+#       ../rk3568_book/board/rk3568_base.fragment \
+#       companion_src/board/rk3568_embodied_robot_linux612.fragment
+#   ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- make olddefconfig
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# 1. 主线 Linux 6.12 原生硬实时抢占内核 (Native PREEMPT_RT)
+# 说明: Linux 6.12 LTS 已将 PREEMPT_RT 正式合入主线 (包含 ARM64 架构支持)。
+# 开启后内核自旋锁转换为可睡眠实时互斥锁，将 500Hz (2000us) 控制环的调度抖动
+# 压制在数十微秒级；配合高精度定时器与无滴答隔离核实现确定性关节伺服。
+# ------------------------------------------------------------------------------
+CONFIG_EXPERT=y
+CONFIG_PREEMPT_RT=y
+CONFIG_HIGH_RES_TIMERS=y
+CONFIG_NO_HZ_FULL=y
+CONFIG_RCU_NOCB_CPU=y
+CONFIG_IRQ_FORCED_THREADING=y
+
+# CPU 调频策略默认锁定为 performance，避免 Cortex-A55 动态升降频引入唤醒延迟尖峰
+CONFIG_CPU_FREQ=y
+CONFIG_CPU_FREQ_GOV_PERFORMANCE=y
+CONFIG_CPU_FREQ_DEFAULT_GOV_PERFORMANCE=y
+
+# ------------------------------------------------------------------------------
+# 2. 免驱 USB 视觉相机子系统 (V4L2 + UVC 腕部/全局双视角相机)
+# 说明: 支持 SO-100 机械臂搭载的全局俯视相机 (top_cam) 与腕部眼在手上相机 (wrist_cam)
+# 通过 MJPEG / YUYV 低延迟零拷贝采集视觉观测帧。
+# ------------------------------------------------------------------------------
+CONFIG_MEDIA_SUPPORT=m
+CONFIG_MEDIA_CAMERA_SUPPORT=y
+CONFIG_MEDIA_USB_SUPPORT=y
+CONFIG_USB_VIDEO_CLASS=m
+CONFIG_USB_VIDEO_CLASS_INPUT_EVDEV=y
+CONFIG_V4L2_MEM2MEM_DEV=m
+CONFIG_VIDEOBUF2_CORE=m
+CONFIG_VIDEOBUF2_V4L2=m
+CONFIG_VIDEOBUF2_VMALLOC=m
+CONFIG_VIDEOBUF2_DMA_CONTIG=m
+
+# ------------------------------------------------------------------------------
+# 3. 全系机械臂 USB 转串口总线驱动 (1Mbps 高速半双工舵机总线与串口传感器)
+# 说明:
+#   - CONFIG_USB_ACM       : 原生 CDC-ACM 接口转接板 (/dev/ttyACM*)
+#   - CONFIG_USB_SERIAL_CH341 : 飞特 FE-URT-1 / Waveshare 舵机驱动板常见 CH340/CH341 芯片
+#   - CONFIG_USB_SERIAL_CP210X: Silicon Labs CP2102/CP2104 高速串口转接板
+#   - CONFIG_USB_SERIAL_FTDI_SIO: FT232RL/FT232H 工业低延迟(1ms latency_timer)转接器
+# ------------------------------------------------------------------------------
+CONFIG_USB_ACM=m
+CONFIG_USB_SERIAL=y
+CONFIG_USB_SERIAL_GENERIC=y
+CONFIG_USB_SERIAL_CH341=m
+CONFIG_USB_SERIAL_CP210X=m
+CONFIG_USB_SERIAL_FTDI_SIO=m
+
+# ------------------------------------------------------------------------------
+# 4. 工业关节电机 SocketCAN 协议栈与 USB-CAN 适配器驱动
+# 说明: 支持达妙 (Damiao)、宇树、小米 CyberGear、ODrive 等采用 MIT 五参数力控协议
+# 的准直驱无刷行星关节电机，兼容原生控制器与 CandleLight (gs_usb) / SLCAN 固件适配器。
+# ------------------------------------------------------------------------------
+CONFIG_NET=y
+CONFIG_CAN=m
+CONFIG_CAN_RAW=m
+CONFIG_CAN_BCM=m
+CONFIG_CAN_GW=m
+CONFIG_CAN_DEV=m
+CONFIG_CAN_CALC_BITTIMING=y
+CONFIG_CAN_GS_USB=m
+CONFIG_CAN_SLCAN=m
+CONFIG_CAN_VCAN=m
+
+# ------------------------------------------------------------------------------
+# 5. 物理常闭型 (NC) 急停开关 GPIO 字符设备接口 (libgpiod v2 / /dev/gpiochip*)
+# 说明: 供 EstopMonitor 通过中断边沿事件或低开销轮询监听蘑菇头急停断路信号。
+# ------------------------------------------------------------------------------
+CONFIG_GPIOLIB=y
+CONFIG_GPIO_CDEV=y
+CONFIG_GPIO_CDEV_V1=y

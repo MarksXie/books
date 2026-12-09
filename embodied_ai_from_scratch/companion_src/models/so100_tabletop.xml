@@ -1,0 +1,168 @@
+<mujoco model="so100_tabletop">
+  <!--
+    ============================================================================
+    SO-100 六自由度桌面机械臂 + 双视角视觉相机 + 抓取与避障实验台 (100% 自包含原语版)
+    ============================================================================
+    坐标系基准 (严格遵循 CONVENTIONS.md):
+      - 世界/基座原点 (0, 0, 0) 位于桌面表面与第 1 关节旋转轴交点
+      - +X (红): 正前方桌面工作区; +Y (绿): 正左方; +Z (蓝): 竖直向上
+    零位几何链 (当 q1..q5 = 0 时机械臂竖直向上伸展, 便于口算验算 PoE 正运动学):
+      - Joint 1 (shoulder_pan) : pos=(0, 0, 0.060), axis=(0, 0, 1)  [绕 +Z 水平旋转]
+      - Joint 2 (shoulder_lift): pos=(0, 0, 0.105), axis=(0, 1, 0)  [绕 +Y 俯仰, 正角朝 +X 前探]
+      - Joint 3 (elbow_flex)   : pos=(0, 0, 0.225), axis=(0, 1, 0)  [大臂长 L1 = 0.120 m]
+      - Joint 4 (wrist_flex)   : pos=(0, 0, 0.345), axis=(0, 1, 0)  [小臂长 L2 = 0.120 m]
+      - Joint 5 (wrist_roll)   : pos=(0, 0, 0.390), axis=(0, 0, 1)  [腕部偏置 L3 = 0.045 m]
+      - Site    (tcp)          : pos=(0, 0, 0.450), R = I_3         [指尖中心 L4 = 0.060 m]
+      总零位高度 Z_home = 0.060 + 0.045 + 0.120 + 0.120 + 0.045 + 0.060 = 0.450 m
+  -->
+  <compiler angle="radian" coordinate="local" inertiafromgeom="true"/>
+
+  <option timestep="0.002" gravity="0 0 -9.81" integrator="implicitfast" cone="elliptic" impratio="10"/>
+
+  <visual>
+    <headlight diffuse="0.6 0.6 0.6" ambient="0.3 0.3 0.3" specular="0.1 0.1 0.1"/>
+    <rgba haze="0.92 0.95 0.98 1"/>
+    <global offwidth="640" offheight="480"/>
+  </visual>
+
+  <default>
+    <joint armature="0.015" damping="0.35" limited="true"/>
+    <geom condim="4" friction="1.2 0.02 0.002" solimp="0.95 0.99 0.001" solref="0.004 1"/>
+    <position kp="45.0" kv="3.2" forcelimited="true" forcerange="-4.5 4.5"/>
+  </default>
+
+  <asset>
+    <texture name="grid_tex" type="2d" builtin="checker" rgb1="0.91 0.93 0.96" rgb2="0.82 0.86 0.90" width="512" height="512"/>
+    <material name="table_mat" texture="grid_tex" texrepeat="6 6" reflectance="0.05"/>
+    <material name="arm_dark" rgba="0.12 0.23 0.37 1"/>
+    <material name="arm_accent" rgba="0.88 0.48 0.37 1"/>
+    <material name="finger_rubber" rgba="0.20 0.22 0.25 1"/>
+    <material name="cube_red" rgba="0.86 0.20 0.18 1"/>
+    <material name="tray_blue" rgba="0.18 0.45 0.72 1"/>
+    <material name="obstacle_mat" rgba="0.45 0.52 0.60 0.85"/>
+  </asset>
+
+  <worldbody>
+    <light pos="0.3 0.2 1.2" dir="-0.1 -0.1 -1" directional="true" diffuse="0.85 0.85 0.85"/>
+    <light pos="0.2 -0.4 0.9" dir="0 0.3 -1" directional="false" diffuse="0.4 0.4 0.4"/>
+
+    <!-- 实验桌面平面 (表面严格位于 z = 0) -->
+    <geom name="table_top" type="box" pos="0.18 0 -0.025" size="0.42 0.42 0.025" material="table_mat"/>
+
+    <!-- 世界原点 XYZ 视觉参考短轴 (无碰撞 contype=0 conaffinity=0) -->
+    <geom name="world_axis_x" type="capsule" fromto="0 0 0.002 0.08 0 0.002" size="0.0025" rgba="0.9 0.2 0.2 0.9" contype="0" conaffinity="0"/>
+    <geom name="world_axis_y" type="capsule" fromto="0 0 0.002 0 0.08 0.002" size="0.0025" rgba="0.2 0.8 0.3 0.9" contype="0" conaffinity="0"/>
+    <geom name="world_axis_z" type="capsule" fromto="0 0 0.002 0 0 0.082" size="0.0025" rgba="0.2 0.4 0.9 0.9" contype="0" conaffinity="0"/>
+
+    <!-- 全局眼在手外固定相机 (Eye-to-Hand): 位于前上方俯视桌面操作区 (0.20, 0.0, 0.02) -->
+    <camera name="top_cam" pos="0.46 0.0 0.42" xyaxes="0 1 0 -0.78 0 0.626" fovy="52"/>
+
+    <!-- ==================== SO-100 机械臂运动学链 ==================== -->
+    <body name="base_link" pos="0 0 0">
+      <geom name="base_pedestal" type="cylinder" fromto="0 0 0 0 0 0.055" size="0.042" material="arm_dark" mass="0.45"/>
+
+      <!-- Joint 1: shoulder_pan (z = 0.060, 绕 +Z) -->
+      <body name="link1_shoulder" pos="0 0 0.060">
+        <joint name="shoulder_pan" type="hinge" axis="0 0 1" range="-2.618 2.618"/>
+        <geom name="turntable_geom" type="cylinder" fromto="0 0 -0.005 0 0 0.040" size="0.034" material="arm_accent" mass="0.16"/>
+
+        <!-- Joint 2: shoulder_lift (相对偏移 +0.045 -> 世界 z = 0.105, 绕 +Y) -->
+        <body name="link2_upper_arm" pos="0 0 0.045">
+          <joint name="shoulder_lift" type="hinge" axis="0 1 0" range="-1.920 1.920"/>
+          <geom name="shoulder_servo" type="cylinder" fromto="0 -0.026 0 0 0.026 0" size="0.022" material="arm_dark" mass="0.09"/>
+          <geom name="upper_arm_beam" type="capsule" fromto="0 0 0 0 0 0.120" size="0.017" material="arm_dark" mass="0.18"/>
+
+          <!-- Joint 3: elbow_flex (相对偏移 +0.120 -> 世界 z = 0.225, 绕 +Y) -->
+          <body name="link3_forearm" pos="0 0 0.120">
+            <joint name="elbow_flex" type="hinge" axis="0 1 0" range="-2.356 2.356"/>
+            <geom name="elbow_servo" type="cylinder" fromto="0 -0.024 0 0 0.024 0" size="0.020" material="arm_accent" mass="0.085"/>
+            <geom name="forearm_beam" type="capsule" fromto="0 0 0 0 0 0.120" size="0.015" material="arm_dark" mass="0.15"/>
+
+            <!-- Joint 4: wrist_flex (相对偏移 +0.120 -> 世界 z = 0.345, 绕 +Y) -->
+            <body name="link4_wrist_pitch" pos="0 0 0.120">
+              <joint name="wrist_flex" type="hinge" axis="0 1 0" range="-2.094 2.094"/>
+              <geom name="wrist_pitch_servo" type="cylinder" fromto="0 -0.020 0 0 0.020 0" size="0.018" material="arm_accent" mass="0.075"/>
+              <geom name="wrist_collar" type="cylinder" fromto="0 0 0 0 0 0.045" size="0.015" material="arm_dark" mass="0.05"/>
+
+              <!-- Joint 5: wrist_roll (相对偏移 +0.045 -> 世界 z = 0.390, 绕 +Z) -->
+              <body name="link5_gripper_base" pos="0 0 0.045">
+                <joint name="wrist_roll" type="hinge" axis="0 0 1" range="-3.14159 3.14159"/>
+                <geom name="palm_block" type="box" pos="0 0 0.012" size="0.018 0.034 0.012" material="arm_dark" mass="0.07"/>
+
+                <!-- 腕部眼在手上相机 (Eye-in-Hand): 安装在手掌侧面偏后 (-0.038, 0, 0.015), 光轴沿指尖 +Z 略微向中心内倾 -->
+                <body name="wrist_cam_mount" pos="-0.038 0 0.015">
+                  <geom name="cam_housing" type="box" size="0.010 0.016 0.008" rgba="0.15 0.15 0.15 1" mass="0.02" contype="0" conaffinity="0"/>
+                  <!-- MuJoCo 相机朝自身 -Z 看, 为使其看向夹爪正前方 (+Z_palm) 且画面上方对齐 +X_palm, 设定明确旋转轴 -->
+                  <camera name="wrist_cam" pos="0 0 0.010" xyaxes="0 -1 0 -0.966 0 -0.259" fovy="62"/>
+                </body>
+
+                <!-- 工具中心点 TCP (相对偏移 +0.060 -> 零位世界 z = 0.450 m, R = I_3) -->
+                <site name="tcp" pos="0 0 0.060" size="0.006" rgba="0.95 0.75 0.15 0.9"/>
+
+                <!-- 左夹爪指 (沿 +Y 方向滑动张开: 0.002 闭合 -> 0.032 完全张开) -->
+                <body name="left_finger" pos="0 0.010 0.024">
+                  <joint name="gripper_left" type="slide" axis="0 1 0" range="0.0 0.026" damping="0.8"/>
+                  <geom name="left_finger_pad" type="box" pos="0 0.003 0.024" size="0.010 0.003 0.024" material="finger_rubber" friction="1.8 0.03 0.003" mass="0.02"/>
+                </body>
+
+                <!-- 右夹爪指 (沿 -Y 方向镜像同步滑动张开) -->
+                <body name="right_finger" pos="0 -0.010 0.024">
+                  <joint name="gripper_right" type="slide" axis="0 -1 0" range="0.0 0.026" damping="0.8"/>
+                  <geom name="right_finger_pad" type="box" pos="0 -0.003 0.024" size="0.010 0.003 0.024" material="finger_rubber" friction="1.8 0.03 0.003" mass="0.02"/>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+
+    <!-- ==================== 桌面交互物体 ==================== -->
+    <!-- 1. 可抓取红色目标木块 (边长 3.0 cm, 半尺寸 0.015 m, 质量 35g) -->
+    <body name="red_cube" pos="0.22 0.04 0.015">
+      <freejoint name="red_cube_joint"/>
+      <geom name="red_cube_geom" type="box" size="0.015 0.015 0.015" material="cube_red" mass="0.035" friction="1.5 0.02 0.002"/>
+      <site name="cube_center" pos="0 0 0" size="0.004" rgba="1 1 0 1"/>
+    </body>
+
+    <!-- 2. 蓝色目标收纳托盘 (中心位于 (0.20, -0.16, 0.003), 带四周低矮围栏) -->
+    <body name="blue_tray" pos="0.20 -0.16 0.0">
+      <geom name="tray_bottom" type="box" pos="0 0 0.002" size="0.055 0.055 0.002" material="tray_blue"/>
+      <geom name="tray_wall_n" type="box" pos="0.053 0 0.012" size="0.003 0.055 0.010" material="tray_blue"/>
+      <geom name="tray_wall_s" type="box" pos="-0.053 0 0.012" size="0.003 0.055 0.010" material="tray_blue"/>
+      <geom name="tray_wall_e" type="box" pos="0 0.053 0.012" size="0.055 0.003 0.010" material="tray_blue"/>
+      <geom name="tray_wall_w" type="box" pos="0 -0.053 0.012" size="0.055 0.003 0.010" material="tray_blue"/>
+      <site name="tray_target" pos="0 0 0.020" size="0.006" rgba="0.2 0.6 1.0 0.8"/>
+    </body>
+
+    <!-- 3. 可选避障挡板 (默认放在远处地下不干扰常规实验; 第 6 章 RRT 避障实验动态移至 (0.21, -0.06, 0.065)) -->
+    <body name="obstacle_wall" mocap="true" pos="0.80 0.80 -0.20">
+      <geom name="obstacle_geom" type="box" size="0.080 0.008 0.065" material="obstacle_mat"/>
+    </body>
+
+    <!-- 4. 可视化目标参考点 (第 3/11 章 IK 与 PPO Reach 目标指示球, 无碰撞) -->
+    <body name="target_marker" mocap="true" pos="0.22 0.04 0.12">
+      <geom name="target_sphere" type="sphere" size="0.010" rgba="0.15 0.85 0.35 0.55" contype="0" conaffinity="0"/>
+    </body>
+  </worldbody>
+
+  <!-- 左右夹爪手指严格镜像同步约束 -->
+  <equality>
+    <joint joint1="gripper_left" joint2="gripper_right" polycoef="0 1 0 0 0"/>
+  </equality>
+
+  <!-- 6 路位置伺服执行器 (模拟飞特 STS3215 舵机闭环伺服特性) -->
+  <actuator>
+    <position name="act_shoulder_pan"  joint="shoulder_pan"  ctrlrange="-2.618 2.618" kp="55" kv="4.0" forcerange="-5.5 5.5"/>
+    <position name="act_shoulder_lift" joint="shoulder_lift" ctrlrange="-1.920 1.920" kp="65" kv="4.5" forcerange="-6.5 6.5"/>
+    <position name="act_elbow_flex"    joint="elbow_flex"    ctrlrange="-2.356 2.356" kp="55" kv="3.8" forcerange="-5.5 5.5"/>
+    <position name="act_wrist_flex"    joint="wrist_flex"    ctrlrange="-2.094 2.094" kp="40" kv="2.8" forcerange="-4.0 4.0"/>
+    <position name="act_wrist_roll"    joint="wrist_roll"    ctrlrange="-3.142 3.142" kp="30" kv="2.0" forcerange="-3.5 3.5"/>
+    <position name="act_gripper"       joint="gripper_left"  ctrlrange="0.0 0.026"    kp="120" kv="8.0" forcerange="-18.0 18.0"/>
+  </actuator>
+
+  <sensor>
+    <framepos name="tcp_pos" objtype="site" objname="tcp"/>
+    <framequat name="tcp_quat" objtype="site" objname="tcp"/>
+  </sensor>
+</mujoco>

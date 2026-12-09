@@ -1,0 +1,77 @@
+# ==============================================================================
+# 《从零构建具身智能》RK3568 边缘控制小脑 udev 硬件确定性绑定与低延迟规则
+# 部署路径 (在 KickPi K1 Mini 开发板上以 root 权限执行):
+#   sudo cp 99-embodied-robot.rules /etc/udev/rules.d/
+#   sudo udevadm control --reload-rules && sudo udevadm trigger
+#
+# 设计目的:
+#   Linux 内核枚举多个 USB 串口 (/dev/ttyUSB0, /dev/ttyACM0) 与多路 USB 相机
+#   (/dev/video0, /dev/video2) 的顺序取决于上电瞬间的总线竞争。一旦主从臂串口号互换
+#   或腕部/全局相机颠倒，策略网络将输入错乱的图像并向错误机械臂下发力矩！
+#   本文件演示按芯片序列号 (ATTRS{serial}) 与物理 USB 拓扑端口 (KERNELS) 双保险固定绑定。
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# 一、 机械臂串口舵机总线绑定 (/dev/so100_follower 与 /dev/so100_leader)
+# 查询真实设备属性命令:
+#   udevadm info -a -n /dev/ttyACM0 | grep -E "idVendor|idProduct|serial|KERNELS" | head -n 20
+# ------------------------------------------------------------------------------
+
+# 方式 A (推荐首选): 按转接板唯一出厂序列号绑定 SO-100 从臂 (执行臂 Follower)
+# 示例覆盖 CH340/CH343 (1a86) / CP210x (10c4) / FTDI (0403) 转接板，请将 ATTRS{serial} 替换为实测值
+SUBSYSTEM=="tty", ATTRS{idVendor}=="1a86", ATTRS{serial}=="SO100_FOLLOWER_01", \
+    MODE="0660", GROUP="dialout", SYMLINK+="so100_follower"
+
+SUBSYSTEM=="tty", ATTRS{idVendor}=="10c4", ATTRS{serial}=="SO100_FOLLOWER_01", \
+    MODE="0660", GROUP="dialout", SYMLINK+="so100_follower"
+
+# 方式 A: 按唯一序列号绑定 SO-100 主臂 (遥操作示教臂 Leader)
+SUBSYSTEM=="tty", ATTRS{idVendor}=="1a86", ATTRS{serial}=="SO100_LEADER_01", \
+    MODE="0660", GROUP="dialout", SYMLINK+="so100_leader"
+
+# 方式 B (无独立序列号 CH340 转接板兜底方案): 按 RK3568 USB Host 物理端口拓扑路径 KERNELS 绑定
+# 只要插入开发板固定的物理 USB 口 (例如上层 USB 3.0 口为 1-1.1，下层 USB 2.0 口为 1-1.2)，映射永不漂移
+SUBSYSTEM=="tty", ENV{ID_SERIAL_SHORT}=="", KERNELS=="1-1.1", \
+    MODE="0660", GROUP="dialout", SYMLINK+="so100_follower"
+
+SUBSYSTEM=="tty", ENV{ID_SERIAL_SHORT}=="", KERNELS=="1-1.2", \
+    MODE="0660", GROUP="dialout", SYMLINK+="so100_leader"
+
+# ------------------------------------------------------------------------------
+# 二、 FTDI USB-串口硬件缓冲延迟定时器调优 (16ms -> 1ms)
+# 说明: FTDI 驱动默认 latency_timer 为 16ms，会彻底摧毁 500Hz (2ms) 硬实时读写闭环！
+# 匹配到 FTDI 芯片 (idVendor == 0403) 时自动将内核 sysfs 中的 latency_timer 压至 1ms。
+# ------------------------------------------------------------------------------
+ACTION=="add", SUBSYSTEM=="usb-serial", DRIVER=="ftdi_sio", \
+    ATTR{latency_timer}="1"
+
+SUBSYSTEM=="tty", ATTRS{idVendor}=="0403", ATTRS{serial}=="SO100_FTDI_FOLLOWER", \
+    MODE="0660", GROUP="dialout", SYMLINK+="so100_follower"
+
+# ------------------------------------------------------------------------------
+# 三、 双视角 UVC 免驱相机确定性绑定 (/dev/cam_wrist 与 /dev/cam_top)
+# 注意: 每个 UVC 相机在 Linux 下会生成两个 video 节点：
+#   ATTR{index}=="0" 为真实视频流采集节点，ATTR{index}=="1" 为元数据控制节点。
+#   必须严格限定 ATTR{index}=="0"，否则 OpenCV / V4L2 打开时会出现无法采集图像的错误！
+# ------------------------------------------------------------------------------
+
+# 1. 腕部眼在手上相机 (Eye-in-Hand: 插入 USB 物理拓扑端口 1-1.3 或匹配序列号)
+SUBSYSTEM=="video4linux", ATTR{index}=="0", KERNELS=="1-1.3*", \
+    MODE="0660", GROUP="video", SYMLINK+="cam_wrist"
+
+SUBSYSTEM=="video4linux", ATTR{index}=="0", ATTRS{serial}=="CAM_WRIST_SN01", \
+    MODE="0660", GROUP="video", SYMLINK+="cam_wrist"
+
+# 2. 全局眼在手外俯视相机 (Eye-to-Hand: 插入 USB 物理拓扑端口 1-1.4 或匹配序列号)
+SUBSYSTEM=="video4linux", ATTR{index}=="0", KERNELS=="1-1.4*", \
+    MODE="0660", GROUP="video", SYMLINK+="cam_top"
+
+SUBSYSTEM=="video4linux", ATTR{index}=="0", ATTRS{serial}=="CAM_TOP_SN01", \
+    MODE="0660", GROUP="video", SYMLINK+="cam_top"
+
+# ------------------------------------------------------------------------------
+# 四、 RK3568 GPIO 字符设备权限 (常闭物理急停开关 NC E-Stop 免 root 访问)
+# 说明: 允许隶属于 gpio 用户组的实时控制进程直接通过 libgpiod 访问 /dev/gpiochip*
+# ------------------------------------------------------------------------------
+SUBSYSTEM=="gpio", KERNEL=="gpiochip*", \
+    MODE="0660", GROUP="gpio"

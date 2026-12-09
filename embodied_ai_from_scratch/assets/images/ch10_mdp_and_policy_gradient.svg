@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <defs>
+    <marker id="nBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="nGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10B981"/>
+    </marker>
+    <marker id="nOrange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#E07A5F"/>
+    </marker>
+    <marker id="nRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+    </marker>
+  </defs>
+
+  <!-- 底板 -->
+  <rect x="4" y="4" width="952" height="532" rx="14" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="2"/>
+
+  <!-- 标题栏 -->
+  <rect x="28" y="22" width="6" height="40" rx="3" fill="#1E3A5F"/>
+  <text x="46" y="41" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="19" font-weight="700" fill="#0F172A">马尔可夫决策过程（MDP）闭环与连续高斯策略梯度更新原理</text>
+  <text x="46" y="60" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="500" fill="#64748B">AGENT-ENVIRONMENT MDP LOOP · DISCOUNTED RETURN G_t · GAUSSIAN POLICY GRADIENT &amp; VALUE BASELINE V(s)</text>
+
+  <!-- 左半图：MDP 循环与折扣累积回报 -->
+  <rect x="28" y="80" width="432" height="432" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="28" y="80" width="432" height="34" rx="12" fill="#EFF6FF"/>
+  <rect x="28" y="102" width="432" height="12" fill="#EFF6FF"/>
+  <text x="44" y="102" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="700" fill="#1E3A5F">A. 具身智能体-物理环境 MDP 交互循环与折扣回报</text>
+
+  <!-- 上方 Agent 节点 -->
+  <rect x="134" y="132" width="220" height="72" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="244" y="157" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#1E3A5F">具身智能体 (Policy Agent)</text>
+  <text x="244" y="177" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" font-weight="700" fill="#2563EB">a_t ~ π_θ( a | s_t )</text>
+  <text x="244" y="194" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="10" fill="#475569">Actor 策略网络 + Critic 价值网络 V_φ(s)</text>
+
+  <!-- 下方 Environment 节点 -->
+  <rect x="134" y="270" width="220" height="76" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="2"/>
+  <text x="244" y="295" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#065F46">物理环境 (MuJoCo / 真机)</text>
+  <text x="244" y="315" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#047857">s_{t+1} ~ P( · | s_t, a_t )</text>
+  <text x="244" y="333" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="10" fill="#065F46">刚体接触动力学积分 + 奖励函数 R(s,a)</text>
+
+  <!-- 右侧动作下发弧线 a_t -->
+  <path d="M 354 168 L 414 168 L 414 308 L 358 308" fill="none" stroke="#2563EB" stroke-width="2.4" marker-end="url(#nBlue)"/>
+  <rect x="372" y="216" width="76" height="44" rx="6" fill="#EFF6FF" stroke="#93C5FD"/>
+  <text x="410" y="235" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="700" fill="#1E3A5F">动作 a_t</text>
+  <text x="410" y="251" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="9.5" fill="#2563EB">Δq / 关节力矩</text>
+
+  <!-- 左侧状态反馈弧线 s_{t+1} -->
+  <path d="M 134 316 L 68 316 L 68 162 L 130 162" fill="none" stroke="#10B981" stroke-width="2.4" marker-end="url(#nGreen)"/>
+  <rect x="40" y="204" width="84" height="44" rx="6" fill="#ECFDF5" stroke="#6EE7B7"/>
+  <text x="82" y="223" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="700" fill="#065F46">状态 s_{t+1}</text>
+  <text x="82" y="239" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="9.5" fill="#047857">qpos, qvel, 视觉</text>
+
+  <!-- 内侧奖励反馈弧线 r_t -->
+  <path d="M 134 292 L 104 292 L 104 186 L 130 186" fill="none" stroke="#E07A5F" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#nOrange)"/>
+  <text x="116" y="268" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#C2410C">奖励 r_t</text>
+
+  <!-- 左下：折扣累积回报卡片 -->
+  <rect x="44" y="364" width="400" height="132" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="58" y="386" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" fill="#0F172A">折扣累积回报（Discounted Return）—— 克服短视贪婪：</text>
+  <rect x="58" y="396" width="372" height="34" rx="6" fill="#FFFBEB" stroke="#FDE68A"/>
+  <text x="244" y="418" text-anchor="middle" font-family="Consolas, monospace" font-size="12.5" font-weight="700" fill="#92400E">G_t = r_t + γ·r_{t+1} + γ²·r_{t+2} + … = ∑ γ^k r_{t+k}</text>
+
+  <!-- 时间衰减色块示意 -->
+  <rect x="62" y="442" width="76" height="22" rx="4" fill="#E07A5F"/>
+  <text x="100" y="457" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#FFFFFF">r_t (×1.0)</text>
+  <rect x="148" y="442" width="76" height="22" rx="4" fill="#E07A5F" fill-opacity="0.78"/>
+  <text x="186" y="457" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#FFFFFF">γ·r_{t+1}</text>
+  <rect x="234" y="442" width="76" height="22" rx="4" fill="#E07A5F" fill-opacity="0.52"/>
+  <text x="272" y="457" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#7C2D12">γ²·r_{t+2}</text>
+  <rect x="320" y="442" width="106" height="22" rx="4" fill="#E07A5F" fill-opacity="0.25"/>
+  <text x="373" y="457" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#7C2D12">γ ∈ [0.97, 0.99]</text>
+  <text x="244" y="484" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#475569">靠近木块虽暂未抓住，但能铺垫高额终局抓取奖励，γ 把未来价值传回当下！</text>
+
+  <!-- 右半图：连续高斯策略钟形分布与优势函数推高/压低 + 基线 V(s) -->
+  <rect x="476" y="80" width="456" height="432" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="476" y="80" width="456" height="34" rx="12" fill="#1E3A5F"/>
+  <rect x="476" y="102" width="456" height="12" fill="#1E3A5F"/>
+  <text x="704" y="102" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">B. 高斯策略概率密度推拉与价值基线 V(s) 减方差</text>
+
+  <!-- 上半部：钟形曲线坐标系 -->
+  <rect x="494" y="126" width="420" height="226" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="508" y="146" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="700" fill="#0F172A">连续动作高斯策略：π_θ(a|s) = 𝒩( μ_θ(s), σ² )</text>
+
+  <!-- 坐标轴 (原点 x=524, y=312; 横轴到 890, 纵轴到 162) -->
+  <line x1="520" y1="312" x2="894" y2="312" stroke="#475569" stroke-width="1.6"/>
+  <line x1="528" y1="316" x2="528" y2="162" stroke="#475569" stroke-width="1.6"/>
+  <text x="886" y="330" text-anchor="end" font-family="system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#475569">连续动作空间 a (rad)</text>
+  <text x="536" y="172" font-family="Consolas, monospace" font-size="10.5" font-weight="700" fill="#1E3A5F">π_θ(a|s)</text>
+
+  <!-- 旧策略钟形曲线（蓝色实线，峰值在 x=685, y=185） -->
+  <path d="M 545 310 C 595 310, 635 185, 685 185 C 735 185, 775 310, 825 310" fill="#DBEAFE" fill-opacity="0.45" stroke="#2563EB" stroke-width="2.6"/>
+  <line x1="685" y1="185" x2="685" y2="312" stroke="#2563EB" stroke-width="1.4" stroke-dasharray="3,3"/>
+  <text x="685" y="328" text-anchor="middle" font-family="Consolas, monospace" font-size="10.5" font-weight="700" fill="#2563EB">旧均值 μ_old</text>
+
+  <!-- 更新后新策略钟形曲线（翡翠绿虚线，峰值右移至 x=745, y=176） -->
+  <path d="M 605 310 C 655 310, 695 176, 745 176 C 795 176, 835 310, 885 310" fill="none" stroke="#10B981" stroke-width="2.4" stroke-dasharray="6,3"/>
+  <path d="M 692 178 L 736 178" fill="none" stroke="#10B981" stroke-width="2.2" marker-end="url(#nGreen)"/>
+  <text x="745" y="168" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#047857">更新后新分布 μ_new</text>
+
+  <!-- 左侧坏动作采样点 Â < 0 压低概率 -->
+  <circle cx="622" cy="252" r="5.5" fill="#DC2626"/>
+  <line x1="622" y1="258" x2="622" y2="296" stroke="#DC2626" stroke-width="2.4" marker-end="url(#nRed)"/>
+  <rect x="540" y="206" width="96" height="36" rx="5" fill="#FEF2F2" stroke="#FCA5A5"/>
+  <text x="588" y="221" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#B91C1C">Â_t &lt; 0 (劣于预期)</text>
+  <text x="588" y="235" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#DC2626">↓ 压低采样概率</text>
+
+  <!-- 右侧好动作采样点 Â > 0 推高概率 -->
+  <circle cx="752" cy="256" r="5.5" fill="#10B981"/>
+  <line x1="752" y1="250" x2="752" y2="202" stroke="#10B981" stroke-width="2.6" marker-end="url(#nGreen)"/>
+  <rect x="772" y="202" width="128" height="40" rx="5" fill="#ECFDF5" stroke="#6EE7B7"/>
+  <text x="836" y="218" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#047857">Â_t &gt; 0 (优于预期!)</text>
+  <text x="836" y="234" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#065F46">↑ 推高 log π_θ 概率密度</text>
+
+  <!-- 下半部：策略梯度公式与价值基线 V(s) 减方差对比 -->
+  <rect x="494" y="364" width="420" height="132" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="508" y="385" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="700" fill="#1E3A5F">优势函数基线减方差：∇_θ J(θ) = 𝔼[ ∇_θ log π_θ(a_t|s_t) · Â_t ]</text>
+
+  <!-- 左对比框：无基线全正回报 -->
+  <rect x="508" y="396" width="188" height="86" rx="6" fill="#FEF2F2" stroke="#FECACA"/>
+  <text x="602" y="415" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="10.5" font-weight="700" fill="#B91C1C">✕ 无基线 (直接乘 G_t &gt; 0)</text>
+  <text x="602" y="434" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="10" fill="#7F1D1D">所有动作回报均为正 (+10 vs +50)</text>
+  <text x="602" y="450" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="10" fill="#7F1D1D">好坏动作概率一起被推高，</text>
+  <text x="602" y="466" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="10" font-weight="700" fill="#DC2626">梯度方差极大、收敛极慢！</text>
+
+  <!-- 右对比框：减去价值基线 V(s) -->
+  <rect x="710" y="396" width="190" height="86" rx="6" fill="#ECFDF5" stroke="#6EE7B7"/>
+  <text x="805" y="415" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="10.5" font-weight="700" fill="#047857">✓ 引入基线 Â_t = G_t − V_φ(s_t)</text>
+  <text x="805" y="434" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="10" fill="#065F46">以状态平均期望 V(s)=+30 为零点：</text>
+  <text x="805" y="450" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="10" fill="#065F46">好动作 +20 奖励，差动作 -20 惩罚，</text>
+  <text x="805" y="466" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="10" font-weight="700" fill="#047857">不改梯度期望、方差骤降！</text>
+</svg>

@@ -1,0 +1,170 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <defs>
+    <marker id="nBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="nGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10B981"/>
+    </marker>
+    <marker id="nOrange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#E07A5F"/>
+    </marker>
+    <marker id="nRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+    </marker>
+  </defs>
+
+  <!-- 底板 -->
+  <rect x="4" y="4" width="952" height="532" rx="14" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="2"/>
+
+  <!-- 标题栏 -->
+  <rect x="28" y="22" width="6" height="40" rx="3" fill="#1E3A5F"/>
+  <text x="46" y="41" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="19" font-weight="700" fill="#0F172A">多峰分布轨迹平均灾难与扩散策略（Diffusion Policy）条件去噪生成</text>
+  <text x="46" y="60" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="500" fill="#64748B">MULTIMODAL MSE AVERAGING COLLISION VS. DIFFUSION · 1D TEMPORAL U-NET + VISUAL FiLM · 10-STEP DDIM</text>
+
+  <!-- 左半图：多峰避障轨迹 MSE 平均撞障 vs 扩散策略选单峰绕障 -->
+  <rect x="28" y="80" width="416" height="432" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="28" y="80" width="416" height="34" rx="12" fill="#EFF6FF"/>
+  <rect x="28" y="102" width="416" height="12" fill="#EFF6FF"/>
+  <text x="44" y="102" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="700" fill="#1E3A5F">A. 为什么传统 MSE 回归会在双分支演示下撞上障碍物？</text>
+
+  <!-- 桌面俯视避障竞技场 -->
+  <rect x="44" y="124" width="384" height="270" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>
+
+  <!-- 起点（底部机械臂末端夹爪 x=236, y=358） -->
+  <circle cx="236" cy="360" r="13" fill="#1E3A5F"/>
+  <text x="236" y="364" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#FFFFFF">起点</text>
+  <text x="236" y="386" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#334155">末端当前位姿 s_t</text>
+
+  <!-- 终点（顶部目标方块 x=236, y=154） -->
+  <rect x="218" y="136" width="36" height="36" rx="6" fill="#FFFBEB" stroke="#F59E0B" stroke-width="2.2"/>
+  <text x="236" y="159" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#B45309">目标</text>
+
+  <!-- 正中央圆柱形水杯障碍物 (x=236, y=256, r=34) -->
+  <circle cx="236" cy="256" r="34" fill="#FEE2E2" stroke="#DC2626" stroke-width="2.4"/>
+  <text x="236" y="253" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#991B1B">障碍物</text>
+  <text x="236" y="269" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#B91C1C">(禁区)</text>
+
+  <!-- 人类演示左绕轨迹（浅蓝虚线，50% 数据） -->
+  <path d="M 224 352 C 102 316, 102 196, 214 158" fill="none" stroke="#93C5FD" stroke-width="5" stroke-linecap="round"/>
+  <text x="98" y="242" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="600" fill="#2563EB">人类左绕</text>
+  <text x="98" y="256" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#2563EB">(50% 演示)</text>
+
+  <!-- 人类演示右绕 & 扩散策略采样选中单峰轨迹（翡翠绿粗实线，绿勾 ✓） -->
+  <path d="M 248 352 C 370 316, 370 196, 258 158" fill="none" stroke="#10B981" stroke-width="3.6" marker-end="url(#nGreen)"/>
+  <circle cx="340" cy="256" r="13" fill="#ECFDF5" stroke="#10B981" stroke-width="2"/>
+  <text x="340" y="261" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#047857">✓</text>
+  <text x="382" y="248" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#047857">扩散采样</text>
+  <text x="382" y="263" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#065F46">安全绕障!</text>
+
+  <!-- 传统 MSE 算术平均轨迹（(左+右)/2 = 0 直线撞向中央障碍物！红叉 ✕） -->
+  <line x1="236" y1="346" x2="236" y2="294" stroke="#DC2626" stroke-width="3" stroke-dasharray="5,3" marker-end="url(#nRed)"/>
+  <circle cx="236" cy="292" r="12" fill="#DC2626"/>
+  <text x="236" y="297" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">✕</text>
+  <text x="236" y="324" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#DC2626">MSE 均值 𝔼[a|s]</text>
+
+  <!-- 左下：双峰概率密度对比结论框 -->
+  <rect x="44" y="406" width="384" height="90" rx="8" fill="#FFFBEB" stroke="#FDE68A"/>
+  <text x="58" y="427" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="700" fill="#92400E">多峰分布数学本质对比：</text>
+  <text x="58" y="447" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#B91C1C">• <tspan font-weight="700">MSE 回归 L = ‖a − π(s)‖²</tspan>：最优解必为条件期望 (a_左 + a_右)/2 → 撞障！</text>
+  <text x="58" y="467" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#065F46">• <tspan font-weight="700">Diffusion Policy</tspan>：学习梯度场 ∇_a log p(a|s)，随机噪声坍缩进单一波峰！</text>
+  <text x="58" y="485" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="10" fill="#78350F">每一次采样要么坚定走左、要么坚定走右，绝不折中和稀泥</text>
+
+  <!-- 右半图：条件 1D 时序 U-Net + 视觉 FiLM 调制 + 10 步 DDIM 雕刻平滑轨迹 -->
+  <rect x="460" y="80" width="472" height="432" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="460" y="80" width="472" height="34" rx="12" fill="#1E3A5F"/>
+  <rect x="460" y="102" width="472" height="12" fill="#1E3A5F"/>
+  <text x="696" y="102" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">B. 条件 1D 时序 U-Net + 视觉 FiLM 调制与 10 步 DDIM 去噪雕刻</text>
+
+  <!-- 上半部：视觉观测 + 步数嵌入 -> FiLM -> 1D Temporal U-Net 架构 -->
+  <rect x="478" y="124" width="436" height="196" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+
+  <!-- 顶部条件输入：视觉编码 O_t + 扩散步 k -->
+  <rect x="494" y="136" width="174" height="44" rx="6" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="581" y="154" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="10.5" font-weight="700" fill="#1E3A5F">视觉特征 O_t + 本体 q_t</text>
+  <text x="581" y="170" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#2563EB">(过去 T_o=2 帧观测窗口)</text>
+
+  <rect x="684" y="136" width="112" height="44" rx="6" fill="#FFF7ED" stroke="#E07A5F" stroke-width="1.5"/>
+  <text x="740" y="154" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#C2410C">去噪步数 k</text>
+  <text x="740" y="170" text-anchor="middle" font-family="Consolas, monospace" font-size="9.5" fill="#9A3412">Sinusoidal Emb</text>
+
+  <!-- FiLM 调制器卡片 -->
+  <rect x="808" y="136" width="94" height="44" rx="6" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5"/>
+  <text x="855" y="154" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#065F46">FiLM 调制</text>
+  <text x="855" y="170" text-anchor="middle" font-family="Consolas, monospace" font-size="9.5" font-weight="700" fill="#047857">γ·h + β</text>
+
+  <line x1="668" y1="158" x2="682" y2="158" stroke="#1E3A5F" stroke-width="1.5"/>
+  <line x1="796" y1="158" x2="806" y2="158" stroke="#10B981" stroke-width="1.5"/>
+
+  <!-- 1D Temporal U-Net 主体（U型金字塔：Down1 -> Bottleneck -> Up1 + Skip Connection） -->
+  <!-- 输入带噪轨迹 A^k -->
+  <rect x="492" y="216" width="76" height="54" rx="6" fill="#F1F5F9" stroke="#64748B" stroke-width="1.5"/>
+  <text x="530" y="238" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#334155">A^(k)</text>
+  <text x="530" y="256" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#475569">带噪动作块</text>
+
+  <line x1="568" y1="243" x2="590" y2="243" stroke="#2563EB" stroke-width="1.8" marker-end="url(#nBlue)"/>
+
+  <!-- Down 1D Conv -->
+  <rect x="594" y="212" width="68" height="62" rx="6" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="628" y="238" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#1E3A5F">1D Conv</text>
+  <text x="628" y="254" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#2563EB">Down ↓</text>
+
+  <!-- Bottleneck -->
+  <path d="M 662 254 L 680 272" fill="none" stroke="#2563EB" stroke-width="1.8"/>
+  <rect x="680" y="254" width="66" height="48" rx="6" fill="#1E3A5F"/>
+  <text x="713" y="276" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#FFFFFF">Bottleneck</text>
+  <text x="713" y="291" text-anchor="middle" font-family="Consolas, monospace" font-size="9" fill="#93C5FD">+ FiLM(γ,β)</text>
+  <path d="M 746 272 L 764 254" fill="none" stroke="#2563EB" stroke-width="1.8"/>
+
+  <!-- Up 1D Conv -->
+  <rect x="764" y="212" width="68" height="62" rx="6" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="798" y="238" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#1E3A5F">1D Conv</text>
+  <text x="798" y="254" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#2563EB">Up ↑</text>
+
+  <!-- U-Net Skip Connection -->
+  <path d="M 662 224 L 760 224" fill="none" stroke="#10B981" stroke-width="1.8" stroke-dasharray="4,2" marker-end="url(#nGreen)"/>
+  <text x="713" y="218" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" font-weight="700" fill="#047857">Skip 跳跃连接</text>
+
+  <!-- FiLM 注入箭头从上方注入各层 -->
+  <path d="M 855 180 L 855 198 L 628 198 L 628 210" fill="none" stroke="#10B981" stroke-width="1.4" stroke-dasharray="3,2"/>
+  <path d="M 798 198 L 798 210" fill="none" stroke="#10B981" stroke-width="1.4" stroke-dasharray="3,2"/>
+
+  <!-- 输出预测噪声 ε_θ -->
+  <line x1="832" y1="243" x2="850" y2="243" stroke="#E07A5F" stroke-width="1.8" marker-end="url(#nOrange)"/>
+  <rect x="854" y="216" width="52" height="54" rx="6" fill="#FFF7ED" stroke="#E07A5F" stroke-width="1.6"/>
+  <text x="880" y="239" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#C2410C">ε_θ</text>
+  <text x="880" y="256" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" fill="#9A3412">预测噪声</text>
+
+  <!-- 下半部：10 步 DDIM 从纯高斯白噪声雕刻出平滑轨迹的 4 帧演化 -->
+  <rect x="478" y="332" width="436" height="164" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="492" y="352" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="700" fill="#0F172A">DDIM 跳步加速采样（100步 → 10步）：从高斯白噪声雕刻平滑动作块</text>
+
+  <!-- 帧 1: k=10 纯高斯白噪声 -->
+  <rect x="492" y="366" width="90" height="84" rx="6" fill="#FFFFFF" stroke="#94A3B8"/>
+  <text x="537" y="382" text-anchor="middle" font-family="Consolas, monospace" font-size="10" font-weight="700" fill="#64748B">k = 10 (噪声)</text>
+  <path d="M 500 422 L 508 396 L 516 438 L 524 392 L 532 434 L 540 402 L 548 440 L 556 394 L 564 428 L 574 406" fill="none" stroke="#94A3B8" stroke-width="1.6"/>
+
+  <line x1="584" y1="408" x2="598" y2="408" stroke="#2563EB" stroke-width="1.8" marker-end="url(#nBlue)"/>
+
+  <!-- 帧 2: k=6 雏形初现 -->
+  <rect x="602" y="366" width="90" height="84" rx="6" fill="#FFFFFF" stroke="#60A5FA"/>
+  <text x="647" y="382" text-anchor="middle" font-family="Consolas, monospace" font-size="10" font-weight="700" fill="#2563EB">k = 6 (去粗噪)</text>
+  <path d="M 610 434 L 619 418 L 628 426 L 637 404 L 646 412 L 655 394 L 664 404 L 673 392 L 684 398" fill="none" stroke="#3B82F6" stroke-width="1.8"/>
+
+  <line x1="694" y1="408" x2="708" y2="408" stroke="#2563EB" stroke-width="1.8" marker-end="url(#nBlue)"/>
+
+  <!-- 帧 3: k=2 微调去毛刺 -->
+  <rect x="712" y="366" width="90" height="84" rx="6" fill="#FFFFFF" stroke="#34D399"/>
+  <text x="757" y="382" text-anchor="middle" font-family="Consolas, monospace" font-size="10" font-weight="700" fill="#059669">k = 2 (细化)</text>
+  <path d="M 720 434 Q 738 410, 756 402 T 794 394" fill="none" stroke="#10B981" stroke-width="2" stroke-dasharray="3,1"/>
+
+  <line x1="804" y1="408" x2="818" y2="408" stroke="#10B981" stroke-width="2" marker-end="url(#nGreen)"/>
+
+  <!-- 帧 4: k=0 丝滑动作块 A^0 -->
+  <rect x="822" y="366" width="80" height="84" rx="6" fill="#ECFDF5" stroke="#10B981" stroke-width="2"/>
+  <text x="862" y="382" text-anchor="middle" font-family="Consolas, monospace" font-size="10" font-weight="700" fill="#047857">k = 0 (A⁰)</text>
+  <path d="M 830 434 C 844 408, 862 396, 894 392" fill="none" stroke="#047857" stroke-width="3"/>
+  <text x="862" y="443" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" font-weight="700" fill="#065F46">丝滑可执行!</text>
+
+  <text x="696" y="478" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="10.5" font-weight="600" fill="#1E3A5F">滚动视界控制（Receding Horizon）：每次生成 T_p=16 步动作，仅执行前 T_a=8 步即重新观测规划！</text>
+</svg>

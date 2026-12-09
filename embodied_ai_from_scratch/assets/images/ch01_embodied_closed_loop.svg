@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <defs>
+    <filter id="cardShadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrowNavy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E3A5F"/>
+    </marker>
+    <marker id="arrowOrange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#E07A5F"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10B981"/>
+    </marker>
+    <marker id="arrowGray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/>
+    </marker>
+  </defs>
+
+  <!-- 画布底板 -->
+  <rect x="4" y="4" width="952" height="532" rx="14" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="2"/>
+
+  <!-- 顶部图题栏 -->
+  <rect x="28" y="24" width="6" height="40" rx="3" fill="#2563EB"/>
+  <text x="46" y="43" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="19" font-weight="700" fill="#0F172A">纯软件大模型（离身开环） vs. 具身智能物理闭环（Embodied Closed-Loop）</text>
+  <text x="46" y="62" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="500" fill="#64748B">DISCARNATE TOKEN PREDICTION VS. REAL-TIME SENSORIMOTOR INTERACTION IN IRREVERSIBLE PHYSICAL WORLD</text>
+
+  <!-- 左侧面板：纯软件大模型 -->
+  <g filter="url(#cardShadow)">
+    <rect x="28" y="82" width="330" height="428" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  </g>
+  <rect x="28" y="82" width="330" height="38" rx="12" fill="#F1F5F9"/>
+  <rect x="28" y="106" width="330" height="14" fill="#F1F5F9"/>
+  <text x="46" y="106" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="700" fill="#334155">A. 离身软件 AI（无物理后果）</text>
+  <rect x="266" y="90" width="76" height="22" rx="11" fill="#E2E8F0"/>
+  <text x="304" y="105" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="600" fill="#475569">静态开环</text>
+
+  <!-- 输入 Token 框 -->
+  <rect x="68" y="142" width="250" height="58" rx="8" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5"/>
+  <text x="193" y="165" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#1E3A5F">静态离散输入 Tokens (x₁ ... xₙ)</text>
+  <text x="193" y="185" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" fill="#64748B">"请写一段拿起水杯的步骤文本..."</text>
+
+  <line x1="193" y1="200" x2="193" y2="232" stroke="#64748B" stroke-width="2" marker-end="url(#arrowGray)"/>
+
+  <!-- LLM 模块 -->
+  <rect x="68" y="238" width="250" height="76" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="193" y="266" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="700" fill="#1E3A5F">大语言/视觉模型 LLM / VLM</text>
+  <text x="193" y="287" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="12" fill="#2563EB">P(wₜ | w₁, ..., wₜ₋₁)</text>
+  <text x="193" y="304" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" fill="#64748B">离线固定语料 · 时间静止无截止期</text>
+
+  <line x1="193" y1="314" x2="193" y2="346" stroke="#64748B" stroke-width="2" marker-end="url(#arrowGray)"/>
+
+  <!-- 输出 Token 框 -->
+  <rect x="68" y="352" width="250" height="58" rx="8" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5"/>
+  <text x="193" y="375" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#1E3A5F">自回归符号输出 (y₁ ... yₘ)</text>
+  <text x="193" y="395" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" fill="#64748B">答错可一键 Ctrl+Z 重新生成</text>
+
+  <!-- 局限总结条 -->
+  <rect x="48" y="426" width="290" height="68" rx="8" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1.2"/>
+  <text x="62" y="447" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" fill="#C2410C">核心特征差异：</text>
+  <text x="62" y="465" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#7C2D12">• 输出不改变外部客观世界状态，无动力学耦合</text>
+  <text x="62" y="483" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#7C2D12">• 无重力、静摩擦死区、传感器噪声与通信抖动</text>
+
+  <!-- 右侧面板：具身智能物理闭环 -->
+  <g filter="url(#cardShadow)">
+    <rect x="378" y="82" width="554" height="428" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8"/>
+  </g>
+  <rect x="378" y="82" width="554" height="38" rx="12" fill="#1E3A5F"/>
+  <rect x="378" y="106" width="554" height="14" fill="#1E3A5F"/>
+  <text x="398" y="106" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">B. 具身智能系统（感知—决策—驱动—物理世界不可逆闭环）</text>
+  <rect x="802" y="90" width="114" height="22" rx="11" fill="#10B981"/>
+  <text x="859" y="105" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">30Hz / 500Hz 闭环</text>
+
+  <!-- 1. 左上：多模态传感器感知 o_t -->
+  <rect x="404" y="140" width="218" height="106" rx="10" fill="#F0F9FF" stroke="#0284C7" stroke-width="1.8"/>
+  <rect x="404" y="140" width="218" height="26" rx="10" fill="#0284C7"/>
+  <rect x="404" y="156" width="218" height="10" fill="#0284C7"/>
+  <text x="513" y="158" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF">1. 多模态本体与外感观测 oₜ</text>
+  <text x="418" y="185" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#0F172A">• 腕部 + 全局 RGB 图像 Iₜ (30Hz)</text>
+  <text x="418" y="204" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#0F172A">• 6 轴编码器位置 qₜ, 角速度 q̇ₜ (rad)</text>
+  <text x="418" y="223" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#64748B">• 部分可观测 + 镜头畸变 + 测量噪声</text>
+
+  <!-- 箭头 o_t -> pi_theta -->
+  <line x1="622" y1="193" x2="682" y2="193" stroke="#2563EB" stroke-width="2.5" marker-end="url(#arrowBlue)"/>
+  <text x="652" y="183" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" fill="#2563EB">oₜ</text>
+
+  <!-- 2. 右上：具身策略大脑 pi_theta -->
+  <rect x="688" y="140" width="220" height="106" rx="10" fill="#EFF6FF" stroke="#1E3A5F" stroke-width="2"/>
+  <rect x="688" y="140" width="220" height="26" rx="10" fill="#1E3A5F"/>
+  <rect x="688" y="156" width="220" height="10" fill="#1E3A5F"/>
+  <text x="798" y="158" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF">2. 具身控制策略大脑 πθ(aₜ | oₜ)</text>
+  <text x="702" y="185" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#0F172A">• 神经网络: PPO / ACT / DP / VLA</text>
+  <text x="702" y="204" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#2563EB" font-weight="600">• 输出动作块 Aₜ = aₜ:ₜ₊ₕ ∈ ℝᴴˣ⁶</text>
+  <text x="702" y="223" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#10B981" font-weight="600">• 500Hz 实时插值 + SafetyGuard 限速</text>
+
+  <!-- 箭头 pi_theta -> 物理执行 (向下) -->
+  <line x1="798" y1="246" x2="798" y2="306" stroke="#10B981" stroke-width="2.8" marker-end="url(#arrowGreen)"/>
+  <rect x="808" y="260" width="104" height="34" rx="5" fill="#ECFDF5" stroke="#A7F3D0"/>
+  <text x="860" y="275" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="700" fill="#047857">实时控制 aₜ</text>
+  <text x="860" y="289" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#065F46">位置 q_cmd / 力矩 τ</text>
+
+  <!-- 3. 右下：机械臂本体与物理环境动力学 -->
+  <rect x="634" y="312" width="274" height="132" rx="10" fill="#FFFBEB" stroke="#E07A5F" stroke-width="2"/>
+  <rect x="634" y="312" width="274" height="26" rx="10" fill="#E07A5F"/>
+  <rect x="634" y="328" width="274" height="10" fill="#E07A5F"/>
+  <text x="771" y="330" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF">3. 物理本体与不可逆接触世界 P(sₜ₊₁|sₜ,aₜ)</text>
+
+  <!-- 简明机械臂与红木块矢量示意 -->
+  <g transform="translate(648, 348)">
+    <!-- 桌面 -->
+    <line x1="0" y1="78" x2="92" y2="78" stroke="#64748B" stroke-width="2.5"/>
+    <!-- 底座 -->
+    <rect x="10" y="66" width="24" height="12" rx="2" fill="#1E3A5F"/>
+    <!-- 连杆1 -->
+    <line x1="22" y1="66" x2="34" y2="30" stroke="#2563EB" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="22" cy="66" r="4" fill="#F59E0B"/>
+    <!-- 连杆2 -->
+    <line x1="34" y1="30" x2="68" y2="42" stroke="#1E3A5F" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="34" cy="30" r="4" fill="#F59E0B"/>
+    <!-- 夹爪与TCP -->
+    <path d="M 68 42 L 76 54 M 68 42 L 64 56" stroke="#E07A5F" stroke-width="3" stroke-linecap="round"/>
+    <!-- 红木块 -->
+    <rect x="63" y="62" width="16" height="16" rx="2" fill="#EF4444" stroke="#991B1B" stroke-width="1.2"/>
+  </g>
+
+  <text x="750" y="362" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="600" fill="#7C2D12">真实物理铁律约束：</text>
+  <text x="750" y="381" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" fill="#0F172A">• 重力 M(q)q̈ + C + G(q) = τ</text>
+  <text x="750" y="399" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" fill="#0F172A">• 接触碰撞 / 静摩擦 / 齿隙延迟</text>
+  <text x="750" y="417" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="700" fill="#DC2626">• 状态跃迁 sₜ→sₜ₊₁ 不可撤销！</text>
+  <text x="750" y="434" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#64748B">（撞机/打滑/误差随时间指数累积）</text>
+
+  <!-- 4. 左下：世界状态跃迁反馈回传感器 -->
+  <rect x="404" y="336" width="174" height="86" rx="10" fill="#F8FAFC" stroke="#64748B" stroke-width="1.6" stroke-dasharray="6,4"/>
+  <text x="491" y="362" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="700" fill="#1E3A5F">世界状态演进 sₜ₊₁</text>
+  <text x="491" y="382" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" fill="#475569">物理延迟 Δt = 2ms ~ 33ms</text>
+  <text x="491" y="401" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" fill="#E07A5F" font-weight="600">协变量偏移分布演化</text>
+
+  <!-- 箭头 物理世界 -> s_{t+1} -->
+  <line x1="634" y1="378" x2="584" y2="378" stroke="#E07A5F" stroke-width="2.5" marker-end="url(#arrowOrange)"/>
+
+  <!-- 箭头 s_{t+1} -> o_{t+1} (向上闭环) -->
+  <line x1="491" y1="336" x2="491" y2="252" stroke="#1E3A5F" stroke-width="2.5" marker-end="url(#arrowNavy)"/>
+  <rect x="424" y="276" width="134" height="24" rx="4" fill="#EFF6FF"/>
+  <text x="491" y="292" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="700" fill="#1E3A5F">光学成像 &amp; 编码器采样</text>
+
+  <!-- 底部闭环核心警示栏 -->
+  <rect x="404" y="458" width="504" height="36" rx="8" fill="#FEF2F2" stroke="#FECACA" stroke-width="1.2"/>
+  <text x="656" y="480" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" fill="#B91C1C">具身核心铁律：当前动作 aₜ 直接决定下一刻看到的观测 oₜ₊₁ —— 感知与控制必须在硬实时周期内紧耦合！</text>
+</svg>

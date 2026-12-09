@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <defs>
+    <marker id="cRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#EF4444"/>
+    </marker>
+    <marker id="cGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22C55E"/>
+    </marker>
+    <marker id="cBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3B82F6"/>
+    </marker>
+    <marker id="cOrange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#E07A5F"/>
+    </marker>
+    <marker id="cNavy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E3A5F"/>
+    </marker>
+  </defs>
+
+  <!-- 底板 -->
+  <rect x="4" y="4" width="952" height="532" rx="14" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="2"/>
+
+  <!-- 标题栏 -->
+  <rect x="28" y="22" width="6" height="40" rx="3" fill="#2563EB"/>
+  <text x="46" y="41" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="19" font-weight="700" fill="#0F172A">针孔相机射线反投影平面求交与手眼标定双模式（Eye-in-Hand vs. Eye-to-Hand）</text>
+  <text x="46" y="60" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="500" fill="#64748B">PINHOLE RAY-PLANE INTERSECTION (OPENCV VS. OPENGL) &amp; HAND-EYE CALIBRATION (AX = XB)</text>
+
+  <!-- 左半图：针孔透视投影 + z=h 平面射线求交 + OpenCV vs OpenGL 轴翻转 -->
+  <rect x="28" y="80" width="446" height="432" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="28" y="80" width="446" height="34" rx="12" fill="#EFF6FF"/>
+  <rect x="28" y="102" width="446" height="12" fill="#EFF6FF"/>
+  <text x="44" y="102" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="700" fill="#1E3A5F">A. 单目像素 (u, v) 射线反投影与已知高度平面 z = h 求交</text>
+
+  <!-- 光心 O_c (96, 152) -->
+  <circle cx="96" cy="152" r="5" fill="#1E3A5F"/>
+  <text x="52" y="148" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="700" fill="#1E3A5F">光心 O_c</text>
+
+  <!-- OpenCV 光学系三轴 {C_cv} -->
+  <line x1="96" y1="152" x2="146" y2="142" stroke="#EF4444" stroke-width="2.2" marker-end="url(#cRed)"/>
+  <line x1="96" y1="152" x2="96" y2="196" stroke="#22C55E" stroke-width="2.2" marker-end="url(#cGreen)"/>
+  <line x1="96" y1="152" x2="365" y2="338" stroke="#3B82F6" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#cBlue)"/>
+  <text x="150" y="142" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="10.5" font-weight="700" fill="#EF4444">+X_cv</text>
+  <text x="72" y="206" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="10.5" font-weight="700" fill="#16A34A">+Y_cv</text>
+  <text x="372" y="340" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="10.5" font-weight="700" fill="#2563EB">+Z_cv(光轴)</text>
+
+  <!-- 虚拟像平面 z_c = f (平行四边形位于光心与桌面之间) -->
+  <polygon points="168,162 246,154 226,232 148,240" fill="#DBEAFE" fill-opacity="0.55" stroke="#2563EB" stroke-width="1.8"/>
+  <text x="252" y="166" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="700" fill="#1E40AF">像平面 (u, v)</text>
+  <text x="138" y="182" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="700" fill="#2563EB">焦距 f</text>
+
+  <!-- 桌面高度平面 z_B = h (木块顶面高度平面 y≈352) -->
+  <polygon points="154,368 418,368 452,318 188,318" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.5"/>
+  <text x="164" y="384" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="700" fill="#334155">已知木块中心高度平面 z_B = h (如 h = 0.015 m)</text>
+
+  <!-- 射线穿过像素点 p_uv (204, 202) 命中桌面木块 P_B (332, 344) -->
+  <line x1="96" y1="152" x2="332" y2="344" stroke="#E07A5F" stroke-width="2.6" marker-end="url(#cOrange)"/>
+  <circle cx="195" cy="232" r="4" fill="#E07A5F" stroke="#FFFFFF" stroke-width="1.2"/>
+  <text x="204" y="226" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="700" fill="#C2410C">像素 (u, v)</text>
+
+  <!-- 红木块交点 P_B -->
+  <rect x="322" y="336" width="20" height="18" rx="2" fill="#EF4444" stroke="#991B1B" stroke-width="1.3"/>
+  <circle cx="332" cy="344" r="3.5" fill="#FCD34D"/>
+  <text x="348" y="356" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="700" fill="#B91C1C">交点 P_B(x, y, h)</text>
+
+  <!-- 反投影公式与 OpenCV vs MuJoCo OpenGL 翻转警告框 -->
+  <rect x="44" y="396" width="414" height="102" rx="8" fill="#FFF7ED" stroke="#FDBA74"/>
+  <text x="56" y="416" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="700" fill="#9A3412">射线反投影：d_B = R_B^C · K⁻¹[u, v, 1]ᵀ，求 λ = (h - o_z) / d_z</text>
+  <text x="56" y="438" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="700" fill="#DC2626">高频踩坑铁律（OpenCV 光学系 vs. MuJoCo OpenGL 相机系）：</text>
+  <text x="56" y="458" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" fill="#7C2D12">• OpenCV: +Z 朝前, +Y 朝下  |  MuJoCo cam_xmat: -Z 朝前, +Y 朝上！</text>
+  <text x="56" y="478" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="700" fill="#1E3A5F">• 统一转换：R_B^{C_cv} = R_B^{C_gl} · diag(1, -1, -1)（严禁手凑负号！）</text>
+
+  <!-- 右半图：手眼标定双模式 Eye-in-Hand vs Eye-to-Hand -->
+  <rect x="490" y="80" width="442" height="432" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="490" y="80" width="442" height="34" rx="12" fill="#ECFDF5"/>
+  <rect x="490" y="102" width="442" height="12" fill="#ECFDF5"/>
+  <text x="508" y="102" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="700" fill="#065F46">B. 手眼标定闭环链：眼在手上 (AX=XB) vs. 眼在手外</text>
+
+  <!-- 右上卡片：眼在手上 Eye-in-Hand -->
+  <rect x="506" y="126" width="410" height="182" rx="8" fill="#F8FAFC" stroke="#93C5FD" stroke-width="1.5"/>
+  <text x="520" y="148" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="700" fill="#1E3A5F">① 眼在手上 (Eye-in-Hand)：腕部相机固连在夹爪 {E} 上</text>
+
+  <!-- 机械臂 + 腕部相机 + 桌面固定标定板 {G} -->
+  <rect x="530" y="256" width="40" height="10" rx="2" fill="#1E3A5F"/>
+  <polyline points="550,256 575,186 648,196" fill="none" stroke="#1E3A5F" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="575" cy="186" r="5" fill="#F59E0B"/>
+  <circle cx="648" cy="196" r="5" fill="#E07A5F"/>
+  <!-- 腕部相机小块 -->
+  <rect x="646" y="176" width="22" height="14" rx="3" fill="#0284C7"/>
+  <text x="674" y="187" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="10.5" font-weight="700" fill="#0284C7">{C_wrist}</text>
+  <!-- 桌面固定棋盘格 {G} -->
+  <rect x="670" y="258" width="48" height="8" rx="1" fill="#0F172A"/>
+  <text x="694" y="280" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">固定标定板 {G}</text>
+
+  <!-- 未知量 X = T_E^C 红色高亮箭头 -->
+  <path d="M 638 198 Q 630 176 646 180" fill="none" stroke="#EF4444" stroke-width="2.2"/>
+  <line x1="660" y1="190" x2="690" y2="254" stroke="#0284C7" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#cBlue)"/>
+
+  <!-- 公式说明 (右侧文字) -->
+  <text x="735" y="182" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="700" fill="#DC2626">待求常量：X = T_E^C</text>
+  <text x="735" y="204" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" fill="#334155">变换多个姿态 i, j 消去 T_B^G：</text>
+  <rect x="735" y="214" width="166" height="32" rx="6" fill="#EFF6FF" stroke="#2563EB"/>
+  <text x="818" y="235" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="700" fill="#1E3A5F">A · X = X · B</text>
+  <text x="735" y="266" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#475569">A = (T_B^{E_j})⁻¹ T_B^{E_i} (运动学)</text>
+  <text x="735" y="284" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#475569">B = T_{C_j}^G (T_{C_i}^G)⁻¹ (PnP视觉)</text>
+
+  <!-- 右下卡片：眼在手外 Eye-to-Hand -->
+  <rect x="506" y="320" width="410" height="178" rx="8" fill="#F8FAFC" stroke="#6EE7B7" stroke-width="1.5"/>
+  <text x="520" y="342" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="700" fill="#065F46">② 眼在手外 (Eye-to-Hand)：全局支架相机固定于桌面</text>
+
+  <!-- 机械臂末端夹着标定板 + 外部支架相机 {C_top} -->
+  <rect x="530" y="452" width="40" height="10" rx="2" fill="#1E3A5F"/>
+  <polyline points="550,452 572,390 626,404" fill="none" stroke="#1E3A5F" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- 夹爪手持标定板 -->
+  <rect x="626" y="392" width="10" height="26" rx="1" fill="#E07A5F"/>
+  <text x="615" y="434" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="10" font-weight="700" fill="#C2410C">末端标定板</text>
+
+  <!-- 支架全局相机 -->
+  <polyline points="704,462 704,366 686,366" fill="none" stroke="#475569" stroke-width="3"/>
+  <rect x="668" y="358" width="22" height="14" rx="3" fill="#047857"/>
+  <line x1="668" y1="368" x2="638" y2="400" stroke="#10B981" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#cGreen)"/>
+  <!-- 基座到支架相机的未知常量 X = T_B^C -->
+  <path d="M 556 456 Q 635 486 682 376" fill="none" stroke="#EF4444" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#cRed)"/>
+  <text x="635" y="482" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="10.5" font-weight="700" fill="#DC2626">待求常量 X = T_B^C</text>
+
+  <!-- 公式说明 -->
+  <text x="735" y="376" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="700" fill="#047857">全局视野无遮挡死角：</text>
+  <text x="735" y="398" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" fill="#334155">闭环恒等式：</text>
+  <rect x="735" y="408" width="166" height="32" rx="6" fill="#ECFDF5" stroke="#10B981"/>
+  <text x="818" y="429" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="700" fill="#065F46">T_B^E · T_E^G = T_B^C · T_C^G</text>
+  <text x="735" y="460" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#475569">本书 ACT / VLA 双视角架构同时</text>
+  <text x="735" y="476" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#475569">融合全局粗定位 + 腕部毫米对准！</text>
+</svg>

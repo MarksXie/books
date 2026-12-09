@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <defs>
+    <marker id="pBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="pGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10B981"/>
+    </marker>
+    <marker id="pOrange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#E07A5F"/>
+    </marker>
+    <marker id="pRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#EF4444"/>
+    </marker>
+    <marker id="pDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E3A5F"/>
+    </marker>
+  </defs>
+
+  <!-- 底板 -->
+  <rect x="4" y="4" width="952" height="532" rx="14" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="2"/>
+
+  <!-- 标题栏 -->
+  <rect x="28" y="22" width="6" height="40" rx="3" fill="#2563EB"/>
+  <text x="46" y="41" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="19" font-weight="700" fill="#0F172A">五次多项式最小急动度轨迹规划 vs. 工业级抗饱和微分先行 500Hz PID 闭环</text>
+  <text x="46" y="60" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="500" fill="#64748B">QUINTIC POLYNOMIAL MINIMUM-JERK TRAJECTORY VS. 500HZ DISCRETE PID WITH ANTI-WINDUP &amp; DERIVATIVE-ON-MEASUREMENT</text>
+
+  <!-- 左半图：上下三联曲线对比 阶跃指令 vs 五次多项式 s(τ) = 10τ³ - 15τ⁴ + 6τ⁵ -->
+  <rect x="28" y="80" width="406" height="432" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="28" y="80" width="406" height="34" rx="12" fill="#EFF6FF"/>
+  <rect x="28" y="102" width="406" height="12" fill="#EFF6FF"/>
+  <text x="44" y="102" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#1E3A5F">A. 阶跃突变指令（红）vs. 五次多项式轨迹（绿）</text>
+
+  <!-- 图例 -->
+  <line x1="52" y1="128" x2="80" y2="128" stroke="#EF4444" stroke-width="2.2" stroke-dasharray="5,3"/>
+  <text x="86" y="132" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="600" fill="#DC2626">阶跃跳变指令 (伤齿轮!)</text>
+  <line x1="224" y1="128" x2="254" y2="128" stroke="#10B981" stroke-width="3"/>
+  <text x="260" y="132" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="700" fill="#047857">五次多项式 10τ³-15τ⁴+6τ⁵</text>
+
+  <!-- 子图 1：位置 q(t) [x: 84 -> 394, y: 222(q0) -> 154(qT)] -->
+  <rect x="46" y="142" width="370" height="96" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <line x1="84" y1="222" x2="400" y2="222" stroke="#94A3B8" stroke-width="1.2"/>
+  <line x1="84" y1="226" x2="84" y2="148" stroke="#94A3B8" stroke-width="1.2"/>
+  <text x="76" y="192" text-anchor="end" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="700" fill="#1E3A5F">位置 q(t)</text>
+  <!-- 红色阶跃 -->
+  <polyline points="84,222 106,222 106,156 388,156" fill="none" stroke="#EF4444" stroke-width="2" stroke-dasharray="5,3"/>
+  <!-- 绿色 S 型平滑曲线 -->
+  <path d="M 106 222 C 186 222, 296 156, 388 156" fill="none" stroke="#10B981" stroke-width="3"/>
+  <circle cx="106" cy="222" r="3.5" fill="#10B981"/>
+  <circle cx="388" cy="156" r="3.5" fill="#10B981"/>
+  <text x="380" y="214" text-anchor="end" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#047857">S 型平滑过渡</text>
+
+  <!-- 子图 2：速度 q̇(t) [x: 84 -> 394, 零线 y: 334, 峰值 y: 266] -->
+  <rect x="46" y="250" width="370" height="102" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <line x1="84" y1="334" x2="400" y2="334" stroke="#94A3B8" stroke-width="1.2"/>
+  <line x1="84" y1="340" x2="84" y2="256" stroke="#94A3B8" stroke-width="1.2"/>
+  <text x="76" y="302" text-anchor="end" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="700" fill="#1E3A5F">速度 q̇(t)</text>
+  <!-- 红色狄拉克无穷尖峰 -->
+  <line x1="106" y1="334" x2="106" y2="258" stroke="#EF4444" stroke-width="2.5" marker-end="url(#pRed)"/>
+  <text x="114" y="272" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="10" font-weight="700" fill="#DC2626">δ(t)→∞</text>
+  <!-- 绿色钟形速度曲线 30τ² - 60τ³ + 30τ⁴ -->
+  <path d="M 106 334 C 158 334, 198 266, 247 266 C 296 266, 336 334, 388 334" fill="none" stroke="#10B981" stroke-width="3"/>
+  <text x="386" y="284" text-anchor="end" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#047857">钟形：q̇(0)=q̇(T)=0</text>
+
+  <!-- 子图 3：加速度 q̈(t) [零线 y: 416] -->
+  <rect x="46" y="364" width="370" height="114" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <line x1="84" y1="420" x2="400" y2="420" stroke="#94A3B8" stroke-width="1.2"/>
+  <line x1="84" y1="468" x2="84" y2="372" stroke="#94A3B8" stroke-width="1.2"/>
+  <text x="76" y="424" text-anchor="end" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="700" fill="#1E3A5F">加速度 q̈</text>
+  <!-- 红色正负无穷冲击 -->
+  <line x1="104" y1="420" x2="104" y2="374" stroke="#EF4444" stroke-width="2.2" marker-end="url(#pRed)"/>
+  <line x1="110" y1="420" x2="110" y2="466" stroke="#EF4444" stroke-width="2.2" marker-end="url(#pRed)"/>
+  <!-- 绿色正弦式双波连续曲线 60τ - 180τ² + 120τ³ (在 τ=0, 0.5, 1 处严格为 0！) -->
+  <path d="M 106 420 C 138 364, 205 372, 247 420 C 289 468, 356 476, 388 420" fill="none" stroke="#10B981" stroke-width="3"/>
+  <circle cx="106" cy="420" r="3.5" fill="#10B981"/>
+  <circle cx="247" cy="420" r="3.5" fill="#10B981"/>
+  <circle cx="388" cy="420" r="3.5" fill="#10B981"/>
+  <text x="388" y="388" text-anchor="end" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="10.5" font-weight="700" fill="#047857">q̈(0) = q̈(T) = 0 零冲击启停！</text>
+  <text x="106" y="497" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#64748B">t = 0</text>
+  <text x="247" y="497" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#64748B">t = T/2</text>
+  <text x="388" y="497" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#64748B">t = T</text>
+
+  <!-- 右半图：工业级 500Hz 离散 PID 控制框图（抗积分饱和 + 微分先行） -->
+  <rect x="450" y="80" width="482" height="432" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="450" y="80" width="482" height="34" rx="12" fill="#1E3A5F"/>
+  <rect x="450" y="102" width="482" height="12" fill="#1E3A5F"/>
+  <text x="691" y="102" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">B. 500Hz (Δt = 2ms) 抗积分饱和 + 微分先行 PID 控制架构</text>
+
+  <!-- 输入 q_ref[k] -> 求和点 Σ1 (536, 232) -->
+  <text x="486" y="216" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" fill="#1E3A5F">q_ref[k]</text>
+  <line x1="466" y1="232" x2="518" y2="232" stroke="#1E3A5F" stroke-width="2.2" marker-end="url(#pDark)"/>
+  <circle cx="534" cy="232" r="14" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="2"/>
+  <text x="534" y="237" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="700" fill="#1E3A5F">Σ</text>
+  <text x="514" y="224" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="700" fill="#047857">+</text>
+  <text x="542" y="258" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#DC2626">−</text>
+
+  <!-- 误差干线 e[k] -->
+  <line x1="548" y1="232" x2="582" y2="232" stroke="#2563EB" stroke-width="2.2"/>
+  <text x="566" y="222" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="700" fill="#2563EB">e[k]</text>
+
+  <!-- 分支 1 (上)：比例项 P (y = 160) -->
+  <polyline points="582,232 582,160 612,160" fill="none" stroke="#2563EB" stroke-width="2" marker-end="url(#pBlue)"/>
+  <rect x="618" y="140" width="128" height="40" rx="7" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/>
+  <text x="682" y="164" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" fill="#1E3A5F">比例增益 K_p · e[k]</text>
+  <polyline points="746,160 784,160 784,214" fill="none" stroke="#2563EB" stroke-width="2" marker-end="url(#pBlue)"/>
+
+  <!-- 分支 2 (中)：带 Anti-Windup 钳位的积分项 I (y = 232) -->
+  <line x1="582" y1="232" x2="612" y2="232" stroke="#E07A5F" stroke-width="2" marker-end="url(#pOrange)"/>
+  <rect x="618" y="206" width="128" height="52" rx="7" fill="#FFF7ED" stroke="#E07A5F" stroke-width="1.8"/>
+  <text x="682" y="228" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="700" fill="#9A3412">积分 K_i ∑ e·Δt</text>
+  <text x="682" y="246" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="10.5" font-weight="700" fill="#C2410C">Anti-Windup 钳位!</text>
+  <line x1="746" y1="232" x2="766" y2="232" stroke="#E07A5F" stroke-width="2" marker-end="url(#pOrange)"/>
+
+  <!-- 分支 3 (下)：微分先行 (直接对测量反馈 q[k] 求导，绕开设定值突变 e[k]！) (y = 312) -->
+  <rect x="606" y="286" width="150" height="52" rx="7" fill="#ECFDF5" stroke="#10B981" stroke-width="1.8"/>
+  <text x="681" y="307" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="700" fill="#065F46">微分先行 + 低通滤波</text>
+  <text x="681" y="325" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="10.5" font-weight="700" fill="#047857">-K_d · LPF((q[k]-q[k-1])/Δt)</text>
+  <polyline points="756,312 784,312 784,250" fill="none" stroke="#10B981" stroke-width="2" marker-end="url(#pGreen)"/>
+
+  <!-- 汇总求和点 Σ2 (784, 232) -->
+  <circle cx="784" cy="232" r="14" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="2"/>
+  <text x="784" y="237" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="700" fill="#1E3A5F">Σ</text>
+
+  <!-- 力矩饱和限幅器 + 电机本体 -->
+  <line x1="798" y1="232" x2="824" y2="232" stroke="#1E3A5F" stroke-width="2.2" marker-end="url(#pDark)"/>
+  <rect x="830" y="202" width="86" height="60" rx="8" fill="#1E3A5F"/>
+  <text x="873" y="226" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="700" fill="#FFFFFF">饱和限幅</text>
+  <text x="873" y="244" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#FCD34D">[-τ_max,+τ_max]</text>
+  <text x="873" y="257" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="9.5" fill="#93C5FD">&amp; 机械臂</text>
+
+  <!-- 底部反馈回路 q[k] (同时接入微分先行模块和 Σ1 负反馈端！) -->
+  <polyline points="873,262 873,372 534,372 534,250" fill="none" stroke="#1E3A5F" stroke-width="2.2" marker-end="url(#pDark)"/>
+  <!-- 测量值直接进入微分先行模块 -->
+  <line x1="681" y1="372" x2="681" y2="342" stroke="#10B981" stroke-width="2.2" marker-end="url(#pGreen)"/>
+  <circle cx="681" cy="372" r="4" fill="#10B981"/>
+  <text x="775" y="364" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="700" fill="#1E3A5F">实时关节编码器反馈 q[k]</text>
+
+  <!-- 饱和回授触发 Anti-Windup 虚线 -->
+  <path d="M 852 202 Q 770 112 682 202" fill="none" stroke="#E07A5F" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#pOrange)"/>
+  <text x="782" y="132" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="10" font-weight="700" fill="#C2410C">饱和时冻结同向积分</text>
+
+  <!-- 右下两条工程防炸机要点卡片 -->
+  <rect x="468" y="396" width="446" height="100" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="482" y="418" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" fill="#0F172A">为什么教科书裸 PID 上真机必震荡猛甩？</text>
+  <text x="482" y="440" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" fill="#334155">1. <tspan font-weight="700" fill="#C2410C">抗积分饱和 (Anti-Windup)</tspan>：堵转受阻时若不钳位积分器，松手瞬间巨额累积误差将导致剧烈超调撞机。</text>
+  <text x="482" y="462" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" fill="#334155">2. <tspan font-weight="700" fill="#047857">微分先行 (-K_d q̇)</tspan>：对测量值 q[k] 而非误差 e[k] 求导，彻底消除 30Hz 策略更新设定值时的“微分冲击尖峰” (Derivative Kick)！</text>
+  <text x="482" y="483" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#64748B">3. 配合一阶指数滑动低通滤波 (α=0.2) 抑制编码器量化高频毛刺。</text>
+</svg>

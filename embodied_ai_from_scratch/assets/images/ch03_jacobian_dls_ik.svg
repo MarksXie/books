@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <defs>
+    <marker id="vGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10B981"/>
+    </marker>
+    <marker id="vRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#EF4444"/>
+    </marker>
+    <marker id="vGray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <!-- 底板 -->
+  <rect x="4" y="4" width="952" height="532" rx="14" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="2"/>
+
+  <!-- 标题栏 -->
+  <rect x="28" y="22" width="6" height="40" rx="3" fill="#2563EB"/>
+  <text x="46" y="41" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="19" font-weight="700" fill="#0F172A">雅可比速度可操作度椭球奇异退化 vs. 阻尼最小二乘（DLS）平滑逆运动学</text>
+  <text x="46" y="60" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="500" fill="#64748B">MANIPULABILITY ELLIPSOID SINGULARITY COLLAPSE VS. DAMPED LEAST-SQUARES (LEVENBERG-MARQUARDT) IK</text>
+
+  <!-- 左半图：正常姿态 vs 完全伸直奇异姿态 -->
+  <rect x="28" y="80" width="442" height="432" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="28" y="80" width="442" height="36" rx="12" fill="#EFF6FF"/>
+  <rect x="28" y="104" width="442" height="12" fill="#EFF6FF"/>
+  <text x="46" y="103" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="700" fill="#1E3A5F">A. 几何雅可比 v = J(q)q̇ 与速度椭球 (||q̇|| ≤ 1)</text>
+
+  <!-- 左上子图：正常弯曲构型 (良态满秩) -->
+  <rect x="44" y="128" width="410" height="172" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="58" y="149" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="700" fill="#047857">① 正常肘部弯曲姿态 (q₃ ≠ 0, rank(J) 满秩)</text>
+
+  <!-- 二连杆弯曲 -->
+  <circle cx="96" cy="264" r="7" fill="#1E3A5F"/>
+  <line x1="96" y1="264" x2="176" y2="194" stroke="#1E3A5F" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="176" cy="194" r="6" fill="#F59E0B" stroke="#1E3A5F" stroke-width="1.5"/>
+  <line x1="176" y1="194" x2="266" y2="218" stroke="#2563EB" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- 饱满可操作度椭球 -->
+  <g transform="translate(266, 218) rotate(-18)">
+    <ellipse cx="0" cy="0" rx="58" ry="38" fill="#10B981" fill-opacity="0.16" stroke="#10B981" stroke-width="2.2"/>
+    <line x1="0" y1="0" x2="54" y2="0" stroke="#10B981" stroke-width="2" marker-end="url(#vGreen)"/>
+    <line x1="0" y1="0" x2="0" y2="-34" stroke="#10B981" stroke-width="2" marker-end="url(#vGreen)"/>
+  </g>
+  <circle cx="266" cy="218" r="5" fill="#E07A5F"/>
+  <text x="336" y="198" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="700" fill="#047857">σ₁, σ₂ &gt; 0</text>
+  <text x="336" y="216" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" fill="#334155">各向同性良好</text>
+  <text x="336" y="234" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" fill="#334155">任意方向平滑可达</text>
+
+  <!-- 左下子图：完全伸直奇异构型 (秩亏退化) -->
+  <rect x="44" y="314" width="410" height="182" rx="8" fill="#FEF2F2" stroke="#FECACA"/>
+  <text x="58" y="336" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="700" fill="#B91C1C">② 大小臂完全伸直边界奇异 (q₃ = 0, σ_min → 0)</text>
+
+  <!-- 二连杆共线伸直 -->
+  <circle cx="76" cy="415" r="7" fill="#1E3A5F"/>
+  <line x1="76" y1="415" x2="178" y2="415" stroke="#1E3A5F" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="178" cy="415" r="6" fill="#F59E0B" stroke="#1E3A5F" stroke-width="1.5"/>
+  <line x1="178" y1="415" x2="276" y2="415" stroke="#2563EB" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- 退化压扁成一条竖线的椭球 -->
+  <ellipse cx="276" cy="415" rx="3" ry="54" fill="#EF4444" fill-opacity="0.35" stroke="#EF4444" stroke-width="2.2"/>
+  <line x1="276" y1="415" x2="276" y2="363" stroke="#10B981" stroke-width="2" marker-end="url(#vGreen)"/>
+  <!-- 径向目标速度 v_des 无法产生！ -->
+  <line x1="276" y1="415" x2="342" y2="415" stroke="#EF4444" stroke-width="2.5" stroke-dasharray="5,3" marker-end="url(#vRed)"/>
+  <circle cx="276" cy="415" r="5" fill="#E07A5F"/>
+
+  <text x="348" y="388" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="700" fill="#B91C1C">径向 σ₂ = 0！</text>
+  <text x="348" y="407" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" fill="#7F1D1D">椭球压扁成线段</text>
+  <text x="348" y="425" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" fill="#7F1D1D">径向法线瞬时不可动</text>
+  <text x="58" y="482" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="700" fill="#DC2626">朴素伪逆 J⁺ = V Σ⁻¹ Uᵀ 中 1/σ₂ → ∞，引发关节指令爆炸猛甩！</text>
+
+  <!-- 右半图：DLS 阻尼最小二乘增益曲线与公式 -->
+  <rect x="488" y="80" width="444" height="432" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="488" y="80" width="444" height="36" rx="12" fill="#ECFDF5"/>
+  <rect x="488" y="104" width="444" height="12" fill="#ECFDF5"/>
+  <text x="506" y="103" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="700" fill="#065F46">B. 阻尼最小二乘（DLS）奇异值滤波抑制曲线</text>
+
+  <!-- 坐标系绘图区: 原点 (555, 345), 横轴奇异值 σ ∈ [0, 1.0] (宽 330px), 纵轴逆增益 (高 185px) -->
+  <rect x="512" y="132" width="396" height="246" rx="8" fill="#F8FAFC" stroke="#E2E8F0"/>
+
+  <!-- 奇异危险阴影区 σ ∈ [0, 0.22] -->
+  <rect x="555" y="148" width="76" height="197" fill="#FEE2E2" opacity="0.55"/>
+  <text x="593" y="166" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="10.5" font-weight="700" fill="#B91C1C">奇异危险区</text>
+
+  <!-- 网格与坐标轴 -->
+  <line x1="555" y1="295" x2="885" y2="295" stroke="#E2E8F0" stroke-width="1"/>
+  <line x1="555" y1="245" x2="885" y2="245" stroke="#E2E8F0" stroke-width="1"/>
+  <line x1="555" y1="195" x2="885" y2="195" stroke="#E2E8F0" stroke-width="1"/>
+  <line x1="631" y1="148" x2="631" y2="345" stroke="#F59E0B" stroke-width="1.4" stroke-dasharray="4,3"/>
+
+  <line x1="555" y1="345" x2="892" y2="345" stroke="#475569" stroke-width="2" marker-end="url(#vGray)"/>
+  <line x1="555" y1="345" x2="555" y2="144" stroke="#475569" stroke-width="2" marker-end="url(#vGray)"/>
+
+  <text x="724" y="369" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="700" fill="#334155">雅可比奇异值 σᵢ (接近 0 代表趋近奇异位形)</text>
+  <text x="538" y="245" text-anchor="middle" transform="rotate(-90 538 245)" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="700" fill="#334155">求逆放大增益 ||Δq||</text>
+  <text x="550" y="360" text-anchor="end" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" fill="#475569">0</text>
+  <text x="631" y="360" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="700" fill="#D97706">σ = λ</text>
+
+  <!-- 曲线 1：朴素伪逆 f(σ) = 1/σ (红色双曲线冲顶爆炸!) -->
+  <!-- 令 1 单位 σ = 330px, 1 单位增益 = 36px, λ = 0.23 (76px -> x=631):
+       σ=0.19(x=618)->y=345-5.26*36=155; σ=0.25(638)->201; σ=0.35(671)->242; σ=0.5(720)->273; σ=0.75(802)->297; σ=1.0(885)->309 -->
+  <path d="M 615 148 Q 632 215 671 242 T 760 286 T 885 309" fill="none" stroke="#EF4444" stroke-width="2.8" stroke-dasharray="6,4"/>
+  <text x="678" y="180" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="700" fill="#DC2626">朴素伪逆 1/σᵢ → ∞ (速度尖峰爆炸)</text>
+
+  <!-- 曲线 2：DLS 阻尼增益 f(σ) = σ / (σ² + λ²) (翡翠绿平滑先升后降归零！) -->
+  <!-- 在 σ=0(x=555)->y=345(增益严格归零!); 在峰值 σ=λ=0.23(x=631) 峰值 1/(2λ)=2.17 -> y=345-2.17*48(放大纵轴便于清晰观察, 同比例重标!):
+       用统一纵轴 scaleY=42:
+       DLS (λ=0.23):
+       σ=0(555) -> 0 -> y=345
+       σ=0.11(591) -> 0.11/(0.0121+0.0529)=1.69 -> y=274
+       σ=0.23(631) -> 1/(0.46)=2.17 -> y=254 (最高封顶峰值 1/(2λ)!)
+       σ=0.35(671) -> 0.35/(0.1225+0.0529)=2.00 -> y=261
+       σ=0.50(720) -> 0.50/(0.25+0.0529)=1.65 -> y=276
+       σ=0.75(802) -> 0.75/(0.5625+0.0529)=1.22 -> y=294
+       σ=1.00(885) -> 1.00/(1.0529)=0.95 -> y=305 (远离奇异区与 1/σ 几乎重合！) -->
+  <path d="M 555 345 C 578 292, 604 254, 631 254 C 662 254, 710 274, 775 290 C 825 301, 860 305, 885 308" fill="none" stroke="#10B981" stroke-width="3.6"/>
+  <circle cx="631" cy="254" r="5" fill="#10B981" stroke="#FFFFFF" stroke-width="1.5"/>
+  <circle cx="555" cy="345" r="4.5" fill="#10B981"/>
+  <text x="642" y="246" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="700" fill="#047857">DLS 封顶峰值 1/(2λ)，当 σᵢ→0 时平滑归零！</text>
+
+  <!-- 右下 DLS 优化目标与闭式解框 -->
+  <rect x="512" y="388" width="396" height="108" rx="8" fill="#EFF6FF" stroke="#93C5FD"/>
+  <text x="710" y="411" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="700" fill="#1E3A5F">min_Δq  || J(q)Δq - e ||² + λ² || Δq ||²</text>
+  <text x="710" y="436" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="700" fill="#047857">Δq = Jᵀ ( J Jᵀ + λ² I₆ )⁻¹ e</text>
+  <text x="526" y="460" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" fill="#1E40AF">• 正则项 λ²I 保证 (JJᵀ + λ²I) 恒对称正定可逆（书中默认 λ = 0.05）</text>
+  <text x="526" y="480" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" fill="#1E40AF">• 远离奇异区精度无损；接近奇异边界自动牺牲不可行方向保安全！</text>
+</svg>

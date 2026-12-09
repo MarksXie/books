@@ -1,0 +1,34 @@
+[project]
+name = "embodied-ai-from-scratch"
+version = "1.0.0"
+description = "Companion source code for Embodied AI From Scratch Guide (Ubuntu 26.04 / Win11 Sandbox / RK3568)"
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "numpy>=1.26.0",
+    "scipy>=1.13.0",
+    "mujoco>=3.2.0",
+    "gymnasium>=1.0.0",
+    "h5py>=3.11.0",
+    "pillow>=10.3.0",
+    "matplotlib>=3.9.0",
+    "onnx>=1.16.0",
+    "onnxruntime>=1.19.0",
+    "pyserial>=3.5",
+]
+
+[project.optional-dependencies]
+# 注意：PyTorch 请按照 CONVENTIONS.md 根据显卡架构显式指定 --index-url 安装：
+# - 拯救者 Y7000 (GTX 1060, Pascal sm_61): uv pip install torch torchvision --index-url https://download.pytorch.org/whl/cu126
+# - Win11 沙盒 (RTX 4060, Ada sm_89):     uv pip install torch torchvision --index-url https://download.pytorch.org/whl/cu126
+train = [
+    "torch>=2.6.0",
+    "torchvision>=0.21.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["common"]

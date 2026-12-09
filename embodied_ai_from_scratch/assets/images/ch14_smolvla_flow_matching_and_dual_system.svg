@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <defs>
+    <marker id="nBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="nGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10B981"/>
+    </marker>
+    <marker id="nOrange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#E07A5F"/>
+    </marker>
+  </defs>
+
+  <!-- 底板 -->
+  <rect x="4" y="4" width="952" height="532" rx="14" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="2"/>
+
+  <!-- 标题栏 -->
+  <rect x="28" y="22" width="6" height="40" rx="3" fill="#1E3A5F"/>
+  <text x="46" y="41" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="19" font-weight="700" fill="#0F172A">流匹配（Flow Matching）直线向量场、SmolVLA LoRA 微调与快慢双系统</text>
+  <text x="46" y="60" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="500" fill="#64748B">STRAIGHT-LINE ODE FLOW MATCHING · SMOLVLA (450M) + LoRA ΔW=BA · SYSTEM 2 (1-2Hz) &amp; SYSTEM 1 (30-50Hz)</text>
+
+  <!-- 左半图：扩散弯曲漫步 vs 流匹配直线 ODE + SmolVLA LoRA -->
+  <rect x="28" y="80" width="440" height="432" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="28" y="80" width="440" height="34" rx="12" fill="#EFF6FF"/>
+  <rect x="28" y="102" width="440" height="12" fill="#EFF6FF"/>
+  <text x="44" y="102" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="700" fill="#1E3A5F">A. 流匹配直线 ODE 生成与 SmolVLA (450M) LoRA 微调</text>
+
+  <!-- 左上：扩散弯曲路径 vs 流匹配最优传输直线恒速向量场 -->
+  <rect x="44" y="124" width="408" height="184" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="58" y="144" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="700" fill="#0F172A">① 扩散随机弯曲漫步 vs 流匹配（Flow Matching）直线恒速积分</text>
+
+  <!-- 左侧噪声先验分布 x_0 ~ N(0,I) -->
+  <ellipse cx="96" cy="226" rx="28" ry="52" fill="#E2E8F0" stroke="#64748B" stroke-width="1.5"/>
+  <text x="96" y="222" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#334155">x₀</text>
+  <text x="96" y="238" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#475569">𝒩(0, I)</text>
+  <text x="96" y="294" text-anchor="middle" font-family="Consolas, monospace" font-size="10" fill="#64748B">t = 0</text>
+
+  <!-- 右侧目标动作分布 x_1 ~ p_data -->
+  <ellipse cx="394" cy="226" rx="32" ry="54" fill="#ECFDF5" stroke="#10B981" stroke-width="1.8"/>
+  <circle cx="394" cy="202" r="5" fill="#047857"/>
+  <circle cx="394" cy="252" r="5" fill="#047857"/>
+  <text x="394" y="230" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#065F46">x₁</text>
+  <text x="394" y="294" text-anchor="middle" font-family="Consolas, monospace" font-size="10" font-weight="700" fill="#047857">t = 1 (动作)</text>
+
+  <!-- 扩散模型曲折随机轨迹（橙红虚线，需多步修正曲率） -->
+  <path d="M 118 196 C 160 150, 210 218, 256 168 C 296 138, 336 196, 384 198" fill="none" stroke="#E07A5F" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#nOrange)"/>
+  <text x="248" y="162" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="600" fill="#C2410C">传统扩散 SDE/DDPM：曲线曲折 (数十步)</text>
+
+  <!-- Flow Matching 直线恒速向量场（翡翠绿笔直箭头！） -->
+  <line x1="120" y1="246" x2="382" y2="252" stroke="#10B981" stroke-width="3.2" marker-end="url(#nGreen)"/>
+  <!-- 中途恒速向量小箭头 -->
+  <line x1="196" y1="248" x2="216" y2="248.5" stroke="#047857" stroke-width="2.4" marker-end="url(#nGreen)"/>
+  <line x1="286" y1="250" x2="306" y2="250.5" stroke="#047857" stroke-width="2.4" marker-end="url(#nGreen)"/>
+  <text x="250" y="270" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="10.5" font-weight="700" fill="#047857">Flow Matching 直线路径：v_θ(x_t, t) ≈ x₁ − x₀</text>
+  <text x="250" y="288" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#065F46">斜率恒定，仅需 5~10 步欧拉积分 x_{t+Δt} = x_t + Δt·v_θ 即达终点！</text>
+
+  <!-- 左下：SmolVLA (450M) 冻结主干 + LoRA 低秩适配器微调 -->
+  <rect x="44" y="318" width="408" height="178" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="58" y="338" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="700" fill="#0F172A">② SmolVLA (450M) + LoRA 低秩微调：6GB/8GB 显卡轻松驾驭</text>
+
+  <!-- 冻结的预训练权重 W_0 -->
+  <rect x="64" y="356" width="144" height="94" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/>
+  <text x="136" y="378" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#1E3A5F">❄️ 冻结 SmolVLM 主干</text>
+  <text x="136" y="398" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#2563EB">W₀ ∈ ℝ^(d×d)</text>
+  <text x="136" y="416" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#475569">保留通用图文常识理解</text>
+  <text x="136" y="434" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" font-weight="600" fill="#1E3A5F">不存优化器动量 (省显存!)</text>
+
+  <!-- 旁路 LoRA 低秩矩阵 A (降维 d->r) 与 B (升维 r->d) -->
+  <polygon points="228,438 316,438 294,408 250,408" fill="#FFEDD5" stroke="#E07A5F" stroke-width="1.6"/>
+  <text x="272" y="428" text-anchor="middle" font-family="Consolas, monospace" font-size="10" font-weight="700" fill="#C2410C">A (d → r=8)</text>
+
+  <polygon points="250,396 294,396 316,364 228,364" fill="#FFEDD5" stroke="#E07A5F" stroke-width="1.6"/>
+  <text x="272" y="383" text-anchor="middle" font-family="Consolas, monospace" font-size="10" font-weight="700" fill="#C2410C">B (r=8 → d)</text>
+
+  <text x="272" y="405" text-anchor="middle" font-family="Consolas, monospace" font-size="9.5" font-weight="700" fill="#9A3412">秩 r ≪ d</text>
+
+  <!-- 汇总相加 h = W_0 x + B A x -->
+  <circle cx="352" cy="402" r="13" fill="#ECFDF5" stroke="#10B981" stroke-width="2"/>
+  <text x="352" y="407" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="700" fill="#047857">+</text>
+  <path d="M 208 402 L 336 402" fill="none" stroke="#2563EB" stroke-width="1.8" marker-end="url(#nBlue)"/>
+  <path d="M 306 376 L 342 392" fill="none" stroke="#E07A5F" stroke-width="1.8" marker-end="url(#nOrange)"/>
+
+  <rect x="372" y="366" width="68" height="72" rx="6" fill="#ECFDF5" stroke="#10B981" stroke-width="1.6"/>
+  <text x="406" y="390" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#065F46">可训练参数</text>
+  <text x="406" y="408" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" font-weight="700" fill="#047857">&lt; 3%!</text>
+  <text x="406" y="425" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" fill="#065F46">防灾难遗忘</text>
+
+  <text x="248" y="478" text-anchor="middle" font-family="Consolas, monospace" font-size="10.5" font-weight="700" fill="#1E3A5F">h = W₀·x + ΔW·x = W₀·x + (B·A)·x</text>
+
+  <!-- 右半图：System 2 + System 1 快慢双系统闭环 -->
+  <rect x="484" y="80" width="448" height="432" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="484" y="80" width="448" height="34" rx="12" fill="#1E3A5F"/>
+  <rect x="484" y="102" width="448" height="12" fill="#1E3A5F"/>
+  <text x="708" y="102" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">B. System 2 (慢思考规划) + System 1 (快反射控制) 双系统闭环</text>
+
+  <!-- 顶部人类自然语言指令 -->
+  <rect x="506" y="126" width="404" height="38" rx="8" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.5"/>
+  <text x="708" y="150" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="700" fill="#92400E">用户长程任务指令：“先把红色木块放进蓝盒，再把桌面黄色圆柱摆正”</text>
+
+  <line x1="708" y1="164" x2="708" y2="184" stroke="#1E3A5F" stroke-width="2" marker-end="url(#nBlue)"/>
+
+  <!-- System 2 慢系统卡片 (1 ~ 2 Hz) -->
+  <rect x="506" y="188" width="404" height="104" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <rect x="518" y="198" width="132" height="22" rx="4" fill="#1E3A5F"/>
+  <text x="584" y="213" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#FFFFFF">System 2 慢系统 (1~2 Hz)</text>
+  <text x="660" y="213" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="700" fill="#1E3A5F">视觉-语言语义大脑 (VLM Planner)</text>
+
+  <text x="522" y="238" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#334155">• <tspan font-weight="700" fill="#1E3A5F">任务拆解</tspan>：Step 1 [抓取红木块] → Step 2 [移至蓝盒松爪] → Step 3 [扶正圆柱]</text>
+  <text x="522" y="258" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#334155">• <tspan font-weight="700" fill="#C2410C">异常检测与重规划</tspan>：视觉检查夹爪是否抓空/物体滑落？若抓空立即回退 Step 1！</text>
+  <text x="522" y="278" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="10" fill="#64748B">异步后台推理：耗时 300~500ms 亦绝不卡顿底层电机伺服！</text>
+
+  <!-- 异步潜特征 / 当前原子子目标桥梁 -->
+  <line x1="650" y1="292" x2="650" y2="328" stroke="#2563EB" stroke-width="2.4" marker-end="url(#nBlue)"/>
+  <rect x="540" y="301" width="218" height="20" rx="4" fill="#DBEAFE"/>
+  <text x="649" y="315" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#1E3A5F">异步刷新子目标 Token / KV Cache</text>
+
+  <!-- System 1 快系统卡片 (30 ~ 50 Hz) -->
+  <rect x="506" y="332" width="404" height="94" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="2"/>
+  <rect x="518" y="342" width="142" height="22" rx="4" fill="#047857"/>
+  <text x="589" y="357" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#FFFFFF">System 1 快系统 (30~50 Hz)</text>
+  <text x="670" y="357" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="700" fill="#065F46">流匹配动作专家 (Flow Action Expert)</text>
+
+  <text x="522" y="382" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#065F46">• 融合最新腕部高频图像 + 实时关节角 q_t + System 2 语义条件特征</text>
+  <text x="522" y="402" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#065F46">• 轻量级 ~100M 动作头：每 <tspan font-weight="700">20~33ms</tspan> 吐出一组平滑连续动作块 ActionChunk</text>
+  <text x="522" y="418" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="10" fill="#047857">→ 下发底层 500Hz C++ 实时插值控制环驱动真机</text>
+
+  <!-- 底部物理机械臂执行 & 抓空视觉反馈闭环 -->
+  <line x1="650" y1="426" x2="650" y2="452" stroke="#10B981" stroke-width="2.4" marker-end="url(#nGreen)"/>
+  <rect x="506" y="456" width="290" height="40" rx="8" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5"/>
+  <text x="651" y="480" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="700" fill="#0F172A">物理机械臂环境 (双相机图像 + 夹爪接触反馈)</text>
+
+  <!-- 右侧橙色异常重规划闭环反馈弧线 -->
+  <path d="M 796 476 L 888 476 L 888 240 L 876 240" fill="none" stroke="#E07A5F" stroke-width="2.4" stroke-dasharray="5,3"/>
+  <rect x="814" y="440" width="96" height="30" rx="5" fill="#FFF7ED" stroke="#E07A5F"/>
+  <text x="862" y="459" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#C2410C">抓空重规划闭环!</text>
+</svg>
