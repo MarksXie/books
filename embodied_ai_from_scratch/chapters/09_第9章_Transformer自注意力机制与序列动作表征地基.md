@@ -124,7 +124,7 @@ Vision Transformer（Dosovitskiy et al., 2020）提出极其干脆的切块法�
 
 ```bash
 [Host-Ubuntu]$ cd ~/embodied-ws/companion_src
-[Host-Ubuntu]$ uv run python ch09_transformer/mini_transformer.py
+[Host-Ubuntu]$ python ch09_transformer/mini_transformer.py
 ```
 
 脚本会直接输出三项硬核定量诊断结果：
@@ -136,10 +136,10 @@ Vision Transformer（Dosovitskiy et al., 2020）提出极其干脆的切块法�
 
 ```bash
 # 快速冒烟 (10 Epochs)
-[Host-Ubuntu]$ uv run python ch09_transformer/seq_trajectory_pred.py --quick
+[Host-Ubuntu]$ python ch09_transformer/seq_trajectory_pred.py --quick
 
 # 完整 40 Epochs 对比实验
-[Host-Ubuntu]$ uv run python ch09_transformer/seq_trajectory_pred.py --epochs 40
+[Host-Ubuntu]$ python ch09_transformer/seq_trajectory_pred.py --epochs 40
 ```
 
 在完整运行对比报告中，您可以清晰地观察到具身智能领域为什么几乎全员抛弃“逐步自回归预测连续关节角”而拥抱 **Action Chunking（并行动作块）**：

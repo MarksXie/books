@@ -138,7 +138,7 @@ ARM Mali GPU 家族分为多代微架构：
 
 ```bash
 [Board-RK3568]# sudo apt install -y \
-    libegl-mesa0 libgles2-mesa libgbm1 mesa-utils mesa-utils-bin \
+    libegl-mesa0 libgles2 libgbm1 mesa-utils mesa-utils-bin \
     kmscube glmark2-es2-drm weston
 ```
 
@@ -158,6 +158,8 @@ ARM Mali GPU 家族分为多代微架构：
 #### 测试 2：一键启动丝滑的现代 Wayland 图形界面（`Weston`）
 如果您插上了 USB 鼠标和键盘，想体验图形窗口系统，只需一行命令启动 Wayland 官方参考合成器 `weston`：
 ```bash
+[Board-RK3568]# export XDG_RUNTIME_DIR=/tmp/xdg
+[Board-RK3568]# mkdir -p "${XDG_RUNTIME_DIR}" && chmod 700 "${XDG_RUNTIME_DIR}"
 [Board-RK3568]# weston --tty=1
 ```
 不到 1 秒钟，HDMI 显示器秒进带顶栏时钟和图形终端图标的硬件加速桌面，拖动窗口如黄油般顺滑，整套系统内存占用仅 **`140MB`**！

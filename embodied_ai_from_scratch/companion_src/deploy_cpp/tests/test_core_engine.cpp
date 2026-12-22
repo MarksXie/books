@@ -3,7 +3,8 @@
 // 文件路径: companion_src/deploy_cpp/tests/test_core_engine.cpp
 //
 // 零第三方依赖编译运行 (支持 Linux GCC/Clang、aarch64 交叉编译及 Windows MinGW g++):
-//   g++ -std=c++17 -O2 -Wall -Wextra -Iinclude tests/test_core_engine.cpp -lpthread -lws2_32 -o test_core_engine
+//   Linux / RK3568 : g++ -std=c++17 -O2 -Wall -Wextra -Iinclude tests/test_core_engine.cpp -lpthread -o test_core_engine
+//   Windows MinGW  : g++ -std=c++17 -O2 -Wall -Wextra -Iinclude tests/test_core_engine.cpp -lpthread -lws2_32 -o test_core_engine.exe
 //
 // 覆盖测试项:
 //   1. SpscRingBuffer 多线程生产者/消费者 10,000 次并发无锁读写零丢包零乱序 + pop_latest 陈旧块丢弃验证

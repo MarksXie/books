@@ -333,7 +333,7 @@ class MiniFlowVLA(nn.Module):
         return torch.clamp(x_k, -1.0, 1.0)
 
 
-def run_language_conditioned_flow_demo(quick: bool = False) -> None:
+def run_language_conditioned_flow_demo(quick: bool = False, euler_steps: int = 8) -> None:
     """
     本地秒级验证实验：
       构造完全相同的视觉画面与初始机械臂姿态，但配对两条语义截然不同的自然语言指令：
@@ -407,7 +407,7 @@ def run_language_conditioned_flow_demo(quick: bool = False) -> None:
 
     train_sec = time.perf_counter() - t0
 
-    # 推理测试：相同画面下仅切换自然语言指令，执行 K=8 步欧拉积分
+    # 推理测试：相同画面下仅切换自然语言指令，执行 K 步欧拉积分
     model.eval()
     eval_ids = tokenizer.encode_batch([cmd_a, cmd_b], device=device)
     t_inf0 = time.perf_counter()
@@ -416,7 +416,7 @@ def run_language_conditioned_flow_demo(quick: bool = False) -> None:
         shared_top.expand(2, -1, -1, -1),
         shared_wrist.expand(2, -1, -1, -1),
         shared_qpos.expand(2, -1),
-        euler_steps=8,
+        euler_steps=euler_steps,
     )
     infer_ms = (time.perf_counter() - t_inf0) * 1000.0
 
@@ -426,11 +426,11 @@ def run_language_conditioned_flow_demo(quick: bool = False) -> None:
     end_b = pred_chunks[1, -1].cpu().numpy()
 
     print("=" * 84)
-    print(f" 第 14 章 MiniFlowVLA 流匹配多模态训练与 8 步欧拉积分验证 (设备: {device})")
+    print(f" 第 14 章 MiniFlowVLA 流匹配多模态训练与 {euler_steps} 步欧拉积分验证 (设备: {device})")
     print("-" * 84)
     print(
         f"训练步数={steps}, 最终速度场 MSE={final_loss:.5f}, 训练耗时={train_sec:.2f}s, "
-        f"K=8 步欧拉推理耗时={infer_ms:.2f} ms"
+        f"K={euler_steps} 步欧拉推理耗时={infer_ms:.2f} ms"
     )
     print(
         f"指令 A ('{cmd_a}')\n"
@@ -446,8 +446,9 @@ def run_language_conditioned_flow_demo(quick: bool = False) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description="教学版 Flow Matching VLA (MiniFlowVLA) 本地实验")
     parser.add_argument("--quick", action="store_true", help="快速冒烟验证模式")
+    parser.add_argument("--euler-steps", type=int, default=8, help="流匹配欧拉积分步数 K (默认: 8)")
     args = parser.parse_args()
-    run_language_conditioned_flow_demo(quick=args.quick)
+    run_language_conditioned_flow_demo(quick=args.quick, euler_steps=args.euler_steps)
 
 
 if __name__ == "__main__":

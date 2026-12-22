@@ -5,7 +5,7 @@
 # 使用方法 (在 Y7000 宿主机 Linux 6.12 内核源码根目录下执行):
 #   ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- ./scripts/kconfig/merge_config.sh \
 #       -m arch/arm64/configs/defconfig \
-#       ../rk3568_book/board/rk3568_base.fragment \
+#       ~/books/rk3568_linux_from_scratch/companion_src/configs/kickpi_k1_mini_linux612.fragment \
 #       companion_src/board/rk3568_embodied_robot_linux612.fragment
 #   ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- make olddefconfig
 # ==============================================================================

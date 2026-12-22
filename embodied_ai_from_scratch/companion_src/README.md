@@ -39,7 +39,7 @@
 # 一键交叉编译 ARM64 部署程序并推送至 192.168.10.100 开发板
 [Host-Ubuntu]$ cmake -B build-arm64 -DCMAKE_TOOLCHAIN_FILE=toolchain/aarch64-linux-gnu.cmake
 [Host-Ubuntu]$ cmake --build build-arm64 -j$(nproc)
-[Host-Ubuntu]$ scp -r build-arm64/main_* config/ ubuntu@192.168.10.100:~/embodied-edge/
+[Host-Ubuntu]$ scp -r build-arm64/edge_closedloop build-arm64/cerebellum_daemon config/ ubuntu@192.168.10.100:~/embodied-edge/
 ```
 
 ---

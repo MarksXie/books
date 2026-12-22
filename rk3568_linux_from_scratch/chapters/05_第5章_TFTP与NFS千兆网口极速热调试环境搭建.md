@@ -205,7 +205,7 @@ tftp \${kernel_addr_r} \${kernel_file} || exit 1
 echo "-> Fetching DTB (\${fdt_file}) to \${fdt_addr_r} ..."
 tftp \${fdt_addr_r} \${fdt_file} || exit 1
 
-setenv bootargs "earlycon=uart8250,mmio32,0xfe660000 console=ttyS2,1500000n8 root=/dev/nfs rw nfsroot=\${serverip}:\${nfsroot_path},nfsvers=3,tcp ip=\${ipaddr}:\${serverip}:\${serverip}:\${netmask}:k1-mini:eth0:off rootwait"
+setenv bootargs "earlycon=uart8250,mmio32,0xfe660000 console=ttyS2,1500000n8 root=/dev/nfs rw nfsroot=\${serverip}:\${nfsroot_path},nfsvers=3,tcp ip=\${ipaddr}:\${serverip}:\${serverip}:\${netmask}:k1-mini:eth0:off rootwait net.ifnames=0"
 
 echo "-> Booting Mainline Linux Kernel via booti ..."
 booti \${kernel_addr_r} - \${fdt_addr_r}

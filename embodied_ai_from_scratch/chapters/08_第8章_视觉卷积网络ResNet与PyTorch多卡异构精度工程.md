@@ -141,7 +141,7 @@ return cls(
 
 ```bash
 [Host-Ubuntu]$ cd ~/embodied-ws/companion_src
-[Host-Ubuntu]$ uv run python ch08_cnn_pytorch/amp_device_manager.py
+[Host-Ubuntu]$ python ch08_cnn_pytorch/amp_device_manager.py
 ```
 
 脚本会先打印出完整的 `FP32 / FP16 / BF16` 二进制位宽解剖诊断表，随后报告当前物理设备的真实探测结果（Y7000 探测出 `GTX 1060, sm_61 -> FP32`；Win11 沙盒探测出 `RTX 4060, sm_89 -> BF16`），并利用 `_mock_cuda` 验证全部三机策略逻辑分支 100% 通过断言！
@@ -152,10 +152,10 @@ return cls(
 
 ```bash
 # 快速冒烟测试 (96张训练帧, 8 Epochs)
-[Host-Ubuntu]$ uv run python ch08_cnn_pytorch/visual_pose_cnn.py --quick
+[Host-Ubuntu]$ python ch08_cnn_pytorch/visual_pose_cnn.py --quick
 
 # 完整高精度训练 (640张训练帧, 45 Epochs; Win11 RTX 4060 上仅需数十秒)
-[Win11-GPU-Sandbox]> uv run python ch08_cnn_pytorch/visual_pose_cnn.py --img-size 128 --num-train 1000 --epochs 60
+[Win11-GPU-Sandbox]> python ch08_cnn_pytorch/visual_pose_cnn.py --img-size 128 --num-train 1000 --epochs 60
 ```
 
 > [!NOTE] 实机操作提示

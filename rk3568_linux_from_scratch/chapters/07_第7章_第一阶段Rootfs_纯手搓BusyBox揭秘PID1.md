@@ -65,6 +65,7 @@ panic("No working init found. Try passing init= option to kernel.");
 [Host-Ubuntu]$ sed -i 's/^CONFIG_TC=y/# CONFIG_TC is not set/' .config
 [Host-Ubuntu]$ sed -i 's/^CONFIG_SHA1_HWACCEL=y/# CONFIG_SHA1_HWACCEL is not set/' .config
 [Host-Ubuntu]$ sed -i 's/^CONFIG_SHA256_HWACCEL=y/# CONFIG_SHA256_HWACCEL is not set/' .config
+[Host-Ubuntu]$ make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- olddefconfig
 ```
 
 ### 3. 编译并安装软链接树至 `rootfs-busybox` 目录

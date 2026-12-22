@@ -56,13 +56,11 @@ sequenceDiagram
 - `--variant=minbase`：从最干净精简的核心集起步，不塞入任何桌面臃肿组件或云镜像垃圾，每一份后面装的包都由我们亲自掌控！
 - `--include=...`：预拉取 HTTPS 证书（`ca-certificates`，否则后续连镜像站 HTTPS 会报证书不受信任！）、`systemd-sysv`（将 `/sbin/init` 指向 `systemd` 作为 `PID 1`）与硬件设备管理器 `udev`。
 
-### 2. 第二阶段：借力 `qemu-aarch64-static` 完成 ARM64 内部自举
+### 2. 第二阶段：借力 `qemu-user-binfmt` 完成 ARM64 内部自举
 
-为兼容部分严格隔离命名空间的环境，我们先将静态链接的模拟器拷入目标树，然后触发 `--second-stage`：
+Ubuntu 26.04 的 `qemu-user-binfmt` 已通过 `F` 标志固定了宿主机解释器句柄，无需向目标树拷贝静态模拟器，直接触发 `--second-stage` 即可（若您在 Ubuntu 24.04 上使用旧版 `qemu-user-static`，请先执行 `sudo cp /usr/bin/qemu-aarch64-static "${RK_WS}/rootfs-ubuntu/usr/bin/"`）：
 
 ```bash
-[Host-Ubuntu]$ sudo cp /usr/bin/qemu-aarch64-static "${RK_WS}/rootfs-ubuntu/usr/bin/"
-
 [Host-Ubuntu]$ sudo chroot "${RK_WS}/rootfs-ubuntu" \
     /debootstrap/debootstrap --second-stage
 ```
@@ -121,13 +119,13 @@ EOF
     net-tools iproute2 iputils-ping network-manager openssh-server \
     gpiod i2c-tools usbutils pciutils ethtool iperf3 alsa-utils \
     kmod wireless-tools wpasupplicant bluetooth bluez \
-    cloud-guest-utils e2fsprogs parted dosfstools
+    cloud-guest-utils gdisk e2fsprogs parted dosfstools
 ```
 
 **精选软件包职责说明**：
 - `network-manager`：提供极其好用的命令行网络神器 **`nmcli`** 与交互界面 **`nmtui`**——既自动管理千兆有线口 DHCP，又能在第 11 章一行命令扫描并连接 Wi-Fi！
 - `gpiod` / `i2c-tools` / `ethtool` / `iperf3`：对应第 8 章硬件外设验收的现代标准工具集（提供 `gpiodetect`、`i2cdetect`、`iperf3`）。
-- `cloud-guest-utils`：提供神奇的 **`growpart`** 工具，供我们在第 12 章实现“烧入任意容量 eMMC 后首次启动自动无损撑满全盘空间”！
+- `cloud-guest-utils` 与 `gdisk`：分别提供 **`growpart`** 与 **`sgdisk`** 工具，供我们在第 12 章实现“烧入任意容量 eMMC 后首次启动自动无损撑满全盘空间”！
 
 ### 3. 配置时区、UTF-8 语言环境、主机名与管理员用户
 
@@ -217,7 +215,7 @@ EOF
 [Host-Ubuntu]$ sudo mkdir -p "${RK_WS}/rootfs-ubuntu/etc/NetworkManager/conf.d"
 [Host-Ubuntu]$ sudo tee "${RK_WS}/rootfs-ubuntu/etc/NetworkManager/conf.d/99-unmanaged-nfs.conf" > /dev/null << 'EOF'
 [keyfile]
-unmanaged-devices=interface-name:eth0
+unmanaged-devices=interface-name:eth0;interface-name:end0
 EOF
 ```
 *(提示：第 12 章打包进板载 eMMC 镜像前，删掉这个 `99-unmanaged-nfs.conf` 文件即可恢复 `eth0` 自动 DHCP！)*
@@ -226,7 +224,7 @@ EOF
 ```text
 [U-Boot]=> setenv ipaddr 192.168.10.100; setenv serverip 192.168.10.1
 [U-Boot]=> tftp 0x02080000 Image; tftp 0x0a100000 rk3568-kickpi-k1-mini.dtb
-[U-Boot]=> setenv bootargs "earlycon=uart8250,mmio32,0xfe660000 console=ttyS2,1500000n8 root=/dev/nfs rw nfsroot=192.168.10.1:/home/<您的用户名>/rk3568-ws/rootfs-ubuntu,nfsvers=3,tcp ip=192.168.10.100:192.168.10.1::255.255.255.0:kickpi-k1-mini:eth0:off rootwait"
+[U-Boot]=> setenv bootargs "earlycon=uart8250,mmio32,0xfe660000 console=ttyS2,1500000n8 root=/dev/nfs rw nfsroot=192.168.10.1:/home/<您的用户名>/rk3568-ws/rootfs-ubuntu,nfsvers=3,tcp ip=192.168.10.100:192.168.10.1::255.255.255.0:kickpi-k1-mini:eth0:off rootwait net.ifnames=0"
 [U-Boot]=> booti 0x02080000 - 0x0a100000
 ```
 

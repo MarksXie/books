@@ -17,7 +17,7 @@
 ```bash
 [Host-Ubuntu]$ export RK_WS="${HOME}/rk3568-ws"
 [Host-Ubuntu]$ sudo rm -f "${RK_WS}/rootfs-ubuntu/etc/NetworkManager/conf.d/99-unmanaged-nfs.conf"
-# 同时删除阶段二跨架构构建时借放在里面的宿主机模拟器二进制（节省数 MB 空间，保持纯净）
+# 同时删除阶段二跨架构构建时可能借放在里面的宿主机静态模拟器二进制（Ubuntu 26.04 下无此文件时 rm -f 会静默跳过）
 [Host-Ubuntu]$ sudo rm -f "${RK_WS}/rootfs-ubuntu/usr/bin/qemu-aarch64-static"
 ```
 

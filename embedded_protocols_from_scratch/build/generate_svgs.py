@@ -8,6 +8,7 @@
 """
 
 from pathlib import Path
+import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parent.parent
 IMG_DIR = ROOT / "assets" / "images"
@@ -261,7 +262,7 @@ def make_ch01() -> str:
     body = header(w, "图 1-1  常见数字逻辑电平阈值窗口与推挽 / 开漏输出结构", "搞懂“为什么 0 和 1 是一段电压区间”以及“为什么 I2C 非要外接上拉电阻”")
 
     # 左卡：电平阈值对比
-    body += card(30, 92, 550, 616, "A. 1.8V / 3.3V / 5V 逻辑电平高低阈值对比（CMOS & TTL）", BLUE)
+    body += card(30, 92, 550, 616, "A. 1.8V / 3.3V / 5V 逻辑电平高低阈值对比（CMOS &amp; TTL）", BLUE)
 
     def level_bar(x, y, max_v, title, v_il, v_ih, v_dd, note):
         bar_w = 100
@@ -1353,6 +1354,10 @@ def main():
         IMG_DIR / "ch11_debug_waveforms_diagnosis.svg": make_ch11(),
     }
     for path, content in outputs.items():
+        try:
+            ET.fromstring(content)
+        except ET.ParseError as exc:
+            raise ValueError(f"生成的 SVG XML 格式非法 ({path.relative_to(ROOT)}): {exc}") from exc
         path.write_text(content, encoding="utf-8")
         print(f"  [SVG 已生成] {path.relative_to(ROOT)} ({len(content):,} bytes)")
     print(f"全部 {len(outputs)} 幅矢量 SVG 生成完毕！")

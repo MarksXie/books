@@ -68,8 +68,10 @@ flowchart LR
 1. **初始化 Python 环境并运行首个仿真验证**（详见 [companion_src/README.md](companion_src/README.md)）：
    ```bash
    [Host-Ubuntu]$ cd companion_src
-   [Host-Ubuntu]$ uv venv --python 3.12 && uv sync
-   [Host-Ubuntu]$ uv run python ch01_setup/hello_mujoco.py --steps 200
+   [Host-Ubuntu]$ uv venv --python 3.12 .venv && source .venv/bin/activate
+   [Host-Ubuntu]$ uv pip install -e .
+   [Host-Ubuntu]$ uv pip install torch torchvision --index-url https://download.pytorch.org/whl/cu126
+   [Host-Ubuntu]$ python ch01_setup/hello_mujoco.py --steps 200
    ```
 2. **零依赖编译运行 C++17 核心部署引擎全套单元测试**：
    ```bash

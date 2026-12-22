@@ -60,7 +60,7 @@ flowchart TB
 ```bash
 [Host-Ubuntu]$ cd ${RK_WS}/rkbin
 [Host-Ubuntu]$ ./tools/boot_merger RKBOOT/RK3568MINIALL.ini
-[Host-Ubuntu]$ cp rk356x_spl_loader_*.bin ${RK_WS}/out/MiniLoaderAll.bin
+[Host-Ubuntu]$ cp rk356x_loader_v*.bin ${RK_WS}/out/MiniLoaderAll.bin
 ```
 - **原理说明**：`RKBOOT/RK3568MINIALL.ini` 定义了将 DDR 初始化固件与 USB Bulk 协议接收端（`usbplug`）合二为一，生成的 `MiniLoaderAll.bin` 专供后续 USB OTG 线刷使用，先存入 `out/` 目录备用。
 
@@ -80,16 +80,15 @@ flowchart TB
 
 ```bash
 [Host-Ubuntu]$ cd ${RK_WS}
-[Host-Ubuntu]$ git clone --depth=1 https://git.trustedfirmware.org/TF-A/trusted-firmware-a.git
+# 注：官方 git.trustedfirmware.org 主站近年受 AWS WAF 限制易返回 HTTP 202 导致克隆失败，推荐使用官方实时同步的 GitHub 镜像：
+[Host-Ubuntu]$ git clone --depth=1 https://github.com/TrustedFirmware-A/trusted-firmware-a.git
 [Host-Ubuntu]$ cd ${RK_WS}/trusted-firmware-a
 
-# 注意：编译 TF-A 时需临时取消或显式覆盖 ARCH 变量（TF-A 内部使用 PLAT 识别架构），
-#       并解决新版 binutils 对 RWX 段的链接器警告：
+# 注意：编译 TF-A 时需临时取消外部 ARCH 变量（TF-A 内部使用 PLAT 识别架构，主线 v2.11+ 已内置兼容新版 binutils 的 RWX 段检测）
 [Host-Ubuntu]$ env -u ARCH make \
     CROSS_COMPILE=aarch64-linux-gnu- \
     PLAT=rk3568 \
     DEBUG=0 \
-    TF_LDFLAGS="--no-warn-rwx-segments" \
     bl31 -j${JOBS}
 ```
 
@@ -97,7 +96,7 @@ flowchart TB
 - `env -u ARCH`：**关键细节！** 我们在 `env.sh` 中为 Linux 内核设置了 `ARCH=arm64`，但 TF-A 的 `Makefile` 内部期望 `ARCH=aarch64`（根据 `PLAT=rk3568` 自动推导）。如果外部传入了 `ARCH=arm64`，TF-A 会报错找不到 `include/arch/arm64` 目录！使用 `env -u ARCH` 在单条命令内临时屏蔽外部 `ARCH`，干净优雅！
 - `PLAT=rk3568`：指定目标 SoC 平台源码位于 `plat/rockchip/rk3568/`（内含 RK3568 的 PMU 电源域唤醒逻辑、安全定时器与默认 `1500000` 波特率的 `UART2` 控制台驱动）。
 - `DEBUG=0`：构建 `release` 发布版（减少冗余调试体积，仅输出关键的 `NOTICE: BL31: v2.x` 启动横幅）。
-- `TF_LDFLAGS="--no-warn-rwx-segments"`：**Ubuntu 26.04 新版工具链避坑关键！** GNU Binutils 2.39+ 默认对同时具有读/写/执行（RWX）属性的裸机内存段发出警告，而 TF-A 默认开启了 `--fatal-warnings`（将警告视为错误终止编译）。加上此链接标志即可顺利生成 ELF。
+- **工具链 RWX 警告避坑提醒**：GNU Binutils 2.39+ 默认对同时具有读/写/执行（RWX）属性的裸机内存段发出警告，主线 TF-A v2.11+ 已在 `Makefile` 内自动追加兼容标志；**切勿在命令行写 `TF_LDFLAGS=...`**（GNU Make 命令行赋值会硬覆盖内部所有 `TF_LDFLAGS += ...` 链接参数导致链接崩溃！仅当构建旧版 TF-A 报错时才在 `make` 参数中用 `LDFLAGS="--no-warn-rwx-segments"` 追加）。
 - `bl31`：指定编译目标仅为 ARMv8 64 位所需的 `BL31`（EL3 Runtime Firmware）阶段。
 
 ### 3. 验证编译产物与内存段布局
@@ -144,18 +143,21 @@ U-Boot 早已不是二十年前靠无数 `#define` 宏硬编码硬件地址的�
 /* KickPi K1 Mini: Enable GMAC0 + RTL8211F PHY for U-Boot TFTP Hot-Debugging */
 &gmac0 {
 	assigned-clocks = <&cru SCLK_GMAC0_RX_TX>, <&cru SCLK_GMAC0>;
-	assigned-clock-parents = <&cru SCLK_GMAC0_RGMII_SPEED>, <&cru CLK_MAC0_2TOP>;
+	assigned-clock-parents = <&cru SCLK_GMAC0_RGMII_SPEED>;
 	assigned-clock-rates = <0>, <125000000>;
 	clock_in_out = "output";
 	phy-mode = "rgmii";
 	pinctrl-names = "default";
 	pinctrl-0 = <&gmac0_miim &gmac0_tx_bus2 &gmac0_rx_bus2 &gmac0_rgmii_clk &gmac0_rgmii_bus>;
-	snps,reset-gpio = <&gpio3 RK_PC2 GPIO_ACTIVE_LOW>;
-	snps,reset-active-low;
-	snps,reset-delays-us = <0 20000 100000>;
 	tx_delay = <0x30>;
 	rx_delay = <0x10>;
 	status = "okay";
+};
+
+&rgmii_phy0 {
+	reset-assert-us = <20000>;
+	reset-deassert-us = <100000>;
+	reset-gpios = <&gpio3 RK_PC2 GPIO_ACTIVE_LOW>;
 };
 EOF
 ```
@@ -164,8 +166,8 @@ EOF
 
 ```bash
 [Host-Ubuntu]$ ./scripts/config --enable CONFIG_DM_ETH_PHY
-[Host-Ubuntu]$ ./scripts/config --enable CONFIG_ETH_DESIGNWARE
-[Host-Ubuntu]$ ./scripts/config --enable CONFIG_GMAC_ROCKCHIP
+[Host-Ubuntu]$ ./scripts/config --enable CONFIG_DWC_ETH_QOS
+[Host-Ubuntu]$ ./scripts/config --enable CONFIG_DWC_ETH_QOS_ROCKCHIP
 [Host-Ubuntu]$ ./scripts/config --enable CONFIG_PHY_REALTEK
 [Host-Ubuntu]$ ./scripts/config --enable CONFIG_CMD_TFTPPUT
 [Host-Ubuntu]$ ./scripts/config --enable CONFIG_CMD_PING
@@ -174,7 +176,7 @@ EOF
 ```
 
 **参数级精讲**：
-- `CONFIG_GMAC_ROCKCHIP` + `CONFIG_ETH_DESIGNWARE`：RK3568 内置的以太网 MAC 控制器是新思科技（Synopsys）DesignWare IP 核加上瑞芯微的时钟/RGMII 延迟调节胶水层（Glue Layer）。
+- `CONFIG_DWC_ETH_QOS` + `CONFIG_DWC_ETH_QOS_ROCKCHIP`：RK3568 内置的是新一代 Synopsys DWC Ethernet QoS 控制器及瑞芯微时钟/RGMII 胶水层（老款 RK3399 使用的 `CONFIG_ETH_DESIGNWARE` / `CONFIG_GMAC_ROCKCHIP` 不支持 `rockchip,rk3568-gmac`）。
 - `CONFIG_PHY_REALTEK`：驱动板载 `RTL8211F` 物理层收发器芯片，负责双绞线千兆自动协商。
 
 ### 4. 执行全自动联编与 FIT 镜像组装！

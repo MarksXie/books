@@ -57,12 +57,12 @@
 ### 3. 安装阶段二 Ubuntu Rootfs 构建与跨架构模拟套件
 ```bash
 [Host-Ubuntu]$ sudo apt install -y \
-    debootstrap qemu-user-static binfmt-support \
-    gdisk parted dosfstools e2fsprogs bmap-tools
+    debootstrap qemu-user qemu-user-binfmt \
+    gdisk parted dosfstools e2fsprogs bmaptool
 ```
 **逐包用途精讲**：
 - `debootstrap`：Debian/Ubuntu 官方根文件系统引导器，能够从零下载 `.deb` 基础包解包构建纯净的目标系统目录树。
-- `qemu-user-static` 与 `binfmt-support`：向宿主机 Linux 内核的 `/proc/sys/fs/binfmt_misc` 注册 ARM64 ELF 文件头魔数（`\x7fELF\x02\x01\x01...` 机器码 `0xb7`）。注册后，当我们在 x86_64 笔记本上对 ARM64 目录执行 `sudo chroot` 时，内核会自动透明调用 `qemu-aarch64-static` 翻译执行里面的 ARM64 `bash` 和 `apt`！
+- `qemu-user` 与 `qemu-user-binfmt`：通过 `systemd-binfmt` 向宿主机 Linux 内核的 `/proc/sys/fs/binfmt_misc` 注册带 `F`（Fix-binary）标志的 ARM64 ELF 文件头魔数（`\x7fELF\x02\x01\x01...` 机器码 `0xb7`）。注册后，当我们在 x86_64 笔记本上对 ARM64 目录执行 `sudo chroot` 时，内核会自动通过已固定打开的解释器句柄透明翻译执行里面的 ARM64 `bash` 和 `apt`，无需向目标根文件系统手工拷贝静态模拟器（注：若您使用 Ubuntu 24.04 LTS，请将上述包名替换为 `qemu-user-static binfmt-support` 与 `bmap-tools`）。
 - `gdisk`（提供命令行神器 `sgdisk`）：纯命令行非交互式 GPT 分区表雕刻工具，用于精确按扇区号划分分区和设置 `PARTUUID`。
 
 ### 4. 验证交叉工具链与跨架构模拟是否就绪
@@ -70,12 +70,12 @@
 
 ```bash
 [Host-Ubuntu]$ aarch64-linux-gnu-gcc --version
-[Host-Ubuntu]$ update-binfmts --display qemu-aarch64
+[Host-Ubuntu]$ cat /proc/sys/fs/binfmt_misc/qemu-aarch64
 ```
 
 **预期输出解读**：
 1. 第一条命令应输出 `aarch64-linux-gnu-gcc (Ubuntu ...) 14.x / 15.x` 版本信息；
-2. 第二条命令应显示 `qemu-aarch64 (enabled)` 且 `interpreter = /usr/libexec/qemu-binfmt/aarch64-binfmt-P`（或 `/usr/bin/qemu-aarch64-static`），代表跨架构透明执行机制已在您的 Ubuntu 26.04 内核中激活！
+2. 第二条命令应显示 `enabled`、`interpreter /usr/libexec/qemu-binfmt/aarch64-binfmt-P` 以及含 `F` 的 `flags`（Ubuntu 24.04 用户可用 `update-binfmts --display qemu-aarch64` 查看 `/usr/bin/qemu-aarch64-static`），代表跨架构透明执行机制已在您的 Ubuntu 26.04 内核中激活！
 
 ---
 

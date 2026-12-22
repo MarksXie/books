@@ -13,12 +13,14 @@
 
 set -euo pipefail
 
-WS_DIR="${HOME}/rk3568-ws"
+WS_DIR="${WS_DIR:-${HOME}/rk3568-ws}"
 OUT_IMG="${WS_DIR}/out/kickpi-k1-mini-ubuntu-mainline.img"
 IMG_SIZE_MB=4096   # 默认生成 4GB 镜像（烧入 8G/16G/32G eMMC 后首次启动可自动扩容）
 
-IDBLOADER="${WS_DIR}/u-boot/idbloader.img"
-UBOOT_ITB="${WS_DIR}/u-boot/u-boot.itb"
+IDBLOADER="${WS_DIR}/out/idbloader.img"
+[[ -f "${IDBLOADER}" ]] || IDBLOADER="${WS_DIR}/u-boot/idbloader.img"
+UBOOT_ITB="${WS_DIR}/out/u-boot.itb"
+[[ -f "${UBOOT_ITB}" ]] || UBOOT_ITB="${WS_DIR}/u-boot/u-boot.itb"
 KERNEL_IMG="${WS_DIR}/linux/arch/arm64/boot/Image"
 DTB_FILE="${WS_DIR}/linux/arch/arm64/boot/dts/rockchip/rk3568-kickpi-k1-mini.dtb"
 ROOTFS_DIR="${WS_DIR}/rootfs-ubuntu"

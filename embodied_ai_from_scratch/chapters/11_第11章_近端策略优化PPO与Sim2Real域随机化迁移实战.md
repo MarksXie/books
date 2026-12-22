@@ -125,7 +125,7 @@ $$L^{\text{CLIP}}(\theta) = -\mathbb{E}_t \Big[ \min\Big( r_t(\theta)\hat{A}_t,\
 
 ```bash
 [Host-Ubuntu]$ cd ~/embodied-ws/companion_src
-[Host-Ubuntu]$ uv run python ch11_ppo/so100_reach_env.py
+[Host-Ubuntu]$ python ch11_ppo/so100_reach_env.py
 ```
 
 确认观测维度为 `16`、质量扰动系数在 `[0.85, 1.15]` 之间变化且无任何报错。
@@ -134,7 +134,7 @@ $$L^{\text{CLIP}}(\theta) = -\mathbb{E}_t \Big[ \min\Big( r_t(\theta)\hat{A}_t,\
 
 ```bash
 # 快速冒烟跑通全链路 (约数秒完成权重与归一化器保存)
-[Host-Ubuntu]$ uv run python ch11_ppo/train_and_eval_ppo.py --quick
+[Host-Ubuntu]$ python ch11_ppo/train_and_eval_ppo.py --quick
 
 # 完整收敛训练 (40,960 ~ 81,920 步，建议在 Win11 RTX 4060 沙盒或 Y7000 GTX 1060 运行)
 [Win11-GPU-Sandbox]> python ch11_ppo/train_and_eval_ppo.py --total-steps 81920
@@ -148,7 +148,7 @@ $$L^{\text{CLIP}}(\theta) = -\mathbb{E}_t \Big[ \min\Big( r_t(\theta)\hat{A}_t,\
 ### 步骤 3：导出 `.onnx` 并完成 PyTorch vs. ONNX Runtime 跨框架精度核验
 
 ```bash
-[Host-Ubuntu]$ uv run python ch11_ppo/export_verify_onnx.py
+[Host-Ubuntu]$ python ch11_ppo/export_verify_onnx.py
 ```
 
 您将看到静态计算图检查与 `16` 组随机输入在 `CPUExecutionProvider` 下的核验全部通过，最大绝对误差通常在 **`1e-7 ~ 1e-6`** 量级（远优于 `1e-5` 门禁红线）！生成的 `ch11_ppo/checkpoints/ppo_reach_actor.onnx` 与 `ppo_reach_normalizer.json` 已经可以直接拷贝给第 16 章 RK3568 C++17 引擎加载！

@@ -116,7 +116,7 @@ $$\mathcal{L}_{\text{Diff}}(\theta) = \mathbb{E}_{t, \mathbf{x}_0, \boldsymbol{\
 
 ```bash
 [Host-Ubuntu]$ cd ~/embodied-ws/companion_src
-[Host-Ubuntu]$ uv run python ch13_diffusion/ddpm_ddim_scheduler.py
+[Host-Ubuntu]$ python ch13_diffusion/ddpm_ddim_scheduler.py
 ```
 
 您将直接看到震撼的三行统计结果：
@@ -127,7 +127,7 @@ $$\mathcal{L}_{\text{Diff}}(\theta) = \mathbb{E}_{t, \mathbf{x}_0, \boldsymbol{\
 
 ```bash
 # 快速冒烟跑通全流程 (若无数据集会自动采集)
-[Host-Ubuntu]$ uv run python ch13_diffusion/train_diffusion_policy.py --quick
+[Host-Ubuntu]$ python ch13_diffusion/train_diffusion_policy.py --quick
 
 # 完整训练与 DDIM 10步闭环仿真评测 + ONNX 导出 (推荐 Win11 RTX 4060 沙盒或 Y7000)
 [Win11-GPU-Sandbox]> python ch13_diffusion/train_diffusion_policy.py --epochs 40 --ddim-steps 10 --action-horizon 8 --eval-episodes 10
@@ -138,8 +138,8 @@ $$\mathcal{L}_{\text{Diff}}(\theta) = \mathbb{E}_{t, \mathbf{x}_0, \boldsymbol{\
 第 13 章引入的 [benchmark_evaluator.py](../companion_src/tools/benchmark_evaluator.py) 是全书通用的科学评测仪表盘：
 
 ```bash
-[Host-Ubuntu]$ uv run python tools/benchmark_evaluator.py --policy scripted_expert --seeds 101 202 303 --episodes-per-seed 5
-[Host-Ubuntu]$ uv run python tools/benchmark_evaluator.py --policy noisy_unfiltered --seeds 101 202 303 --episodes-per-seed 5
+[Host-Ubuntu]$ python tools/benchmark_evaluator.py --policy scripted_expert --seeds 101 202 303 --episodes 5
+[Host-Ubuntu]$ python tools/benchmark_evaluator.py --policy noisy_unfiltered --seeds 101 202 303 --episodes 5
 ```
 
 通过对照输出表格里的 `Lift Success (%)`、`Place Success (%)`、`Mean Sq. Jerk` 与 `Latency Mean/P95`，您将深刻体会“裸噪声动作就算能完成抓取，Jerk 急动度也会暴涨几十倍”，真正用工程数据说话。

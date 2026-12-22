@@ -46,7 +46,7 @@ fi
 # 5. 组装内核启动命令行参数 (bootargs)
 #    nfsvers=3,tcp : 显式指定 NFSv3 TCP 传输，兼容所有阶段极简环境
 #    ip=192.168.10.100:192.168.10.1:192.168.10.1:255.255.255.0:k1-mini:eth0:off : 内核态静态配置网卡
-setenv bootargs "earlycon=uart8250,mmio32,0xfe660000 console=ttyS2,1500000n8 root=/dev/nfs rw nfsroot=${serverip}:${nfsroot_path},nfsvers=3,tcp ip=${ipaddr}:${serverip}:${serverip}:${netmask}:k1-mini:eth0:off rootwait"
+setenv bootargs "earlycon=uart8250,mmio32,0xfe660000 console=ttyS2,1500000n8 root=/dev/nfs rw nfsroot=${serverip}:${nfsroot_path},nfsvers=3,tcp ip=${ipaddr}:${serverip}:${serverip}:${netmask}:k1-mini:eth0:off rootwait net.ifnames=0"
 
 echo "-> Booting Mainline Linux Kernel via booti ..."
 # 6. 使用 ARM64 专用启动指令 booti 跳转至内核（第二个参数 '-' 表示不使用独立 initramfs）

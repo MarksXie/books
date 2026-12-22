@@ -229,6 +229,6 @@ Hit any key to stop autoboot:  0
 | 故障现象 | 根本原因剖析 | 精准解决步骤 |
 | :--- | :--- | :--- |
 | 打印完 `Trying to boot from MMC2` 后卡死不动或报 `SPL: failed to boot from all boot devices` | 只刷了 `idbloader.img` 忘了刷 `u-boot.itb`，或者 `u-boot.itb` 的 `seek=` 扇区号算错没写在 `16384` | 重新核对执行 `sudo dd if=u-boot.itb of=${SDCARD} bs=512 seek=16384 conv=fsync` |
-| U-Boot 启动显示 `Net: No ethernet found.` | 1. 第 3 章未开启 `CONFIG_GMAC_ROCKCHIP=y`；<br>2. 您的 K1 Mini 硬件版本使用的是 `gmac1` (`ethernet@fe010000`) 而非 `gmac0` | 回头核查第 1 章导出的 `vendor_running.dts` 中究竟是 `fe2a0000` 还是 `fe010000` 为 `"okay"`，修正 `-u-boot.dtsi` 中对应的节点及复位 GPIO 后重新 `make` U-Boot |
+| U-Boot 启动显示 `Net: No ethernet found.` | 1. 第 3 章未开启 `CONFIG_DWC_ETH_QOS=y` / `CONFIG_DWC_ETH_QOS_ROCKCHIP=y`；<br>2. 您的 K1 Mini 硬件版本使用的是 `gmac1` (`ethernet@fe010000`) 而非 `gmac0` | 回头核查第 1 章导出的 `vendor_running.dts` 中究竟是 `fe2a0000` 还是 `fe010000` 为 `"okay"`，修正 `-u-boot.dtsi` 中对应的节点及复位 GPIO 后重新 `make` U-Boot |
 
 破冰大功告成！您已经在完全不碰板载原厂系统的前提下，用纯主线 Bootloader 彻底掌控了这块 KickPi K1 Mini。下一章，我们将插上一根网线，搭建起**改完内核/设备树 5 秒上板验证**的 TFTP + NFS 极速热调试流水线！

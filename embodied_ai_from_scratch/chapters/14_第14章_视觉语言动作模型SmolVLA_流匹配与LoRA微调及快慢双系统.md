@@ -127,7 +127,7 @@ $$\mathbf{h} = W_0 \mathbf{x} + \mathbf{b}_0 + \frac{\alpha}{r} B (A \mathbf{x})
 
 ```bash
 [Host-Ubuntu]$ cd ~/embodied-ws/companion_src
-[Host-Ubuntu]$ uv run python ch14_vla/lora_linear.py
+[Host-Ubuntu]$ python ch14_vla/lora_linear.py
 ```
 
 脚本将严格断言两件事：① `B=0` 初始化瞬间，注入 LoRA 前后模型输出差异 `< 1e-7`；② 经过几步梯度微调后调用 `merge_lora_weights()`，合并成标准 `nn.Linear` 前后输出误差 `< 1e-5`；同时打印出 `450M SmolVLA` 在 `fp32_full`（约 7.5+ GiB 爆卡）、`bf16_full`（约 7.2+ GiB 极危险）与 `bf16_lora`（安全通过 `RTX 4060 8GB` 绿灯！）的完整对比账单！
@@ -136,10 +136,10 @@ $$\mathbf{h} = W_0 \mathbf{x} + \mathbf{b}_0 + \frac{\alpha}{r} B (A \mathbf{x})
 
 ```bash
 # 1. 本地自包含 MiniFlowVLA 训练与 K=8 步欧拉积分验证
-[Host-Ubuntu]$ uv run python ch14_vla/mini_vla_flow.py --quick
+[Host-Ubuntu]$ python ch14_vla/mini_vla_flow.py --quick
 
 # 2. 跑通 8GB 显存防 OOM 多进程隔离评测架构 (Sim Subprocess <--Pipe--> VLA GPU)
-[Host-Ubuntu]$ uv run python ch14_vla/smolvla_finetune_guide.py --quick
+[Host-Ubuntu]$ python ch14_vla/smolvla_finetune_guide.py --quick
 ```
 
 > [!NOTE] 实机操作提示：在 `Win11 RTX 4060` 沙盒微调真实 `lerobot/smolvla_base (450M)`
@@ -148,7 +148,7 @@ $$\mathbf{h} = W_0 \mathbf{x} + \mathbf{b}_0 + \frac{\alpha}{r} B (A \mathbf{x})
 ### 实验 3：高光压力测试 —— System 2 + System 1 半途拍落木块自动重抓！
 
 ```bash
-[Host-Ubuntu]$ uv run python ch14_vla/dual_system_planner.py
+[Host-Ubuntu]$ python ch14_vla/dual_system_planner.py
 ```
 
 请紧盯终端打印出的实时状态机事件日志：

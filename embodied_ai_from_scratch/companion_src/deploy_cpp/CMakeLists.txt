@@ -45,10 +45,12 @@ endif()
 if(EMBEDDED_USE_ONNXRUNTIME)
     find_path(ORT_INCLUDE_DIR onnxruntime_cxx_api.h
         HINTS "${ONNXRUNTIME_ROOT}/include" "/usr/local/include/onnxruntime" "/usr/include/onnxruntime"
+        NO_CMAKE_FIND_ROOT_PATH
         REQUIRED
     )
     find_library(ORT_LIBRARY onnxruntime
         HINTS "${ONNXRUNTIME_ROOT}/lib" "/usr/local/lib" "/usr/lib/aarch64-linux-gnu"
+        NO_CMAKE_FIND_ROOT_PATH
         REQUIRED
     )
     message(STATUS "[Embodied-CMake] Found ONNX Runtime: ${ORT_LIBRARY}")
