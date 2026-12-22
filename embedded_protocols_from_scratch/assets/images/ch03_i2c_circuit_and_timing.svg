@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="1200" height="760">
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E3A5F"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0D9488"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#D97706"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1200" height="760" fill="#FFFFFF"/>
+  
+  <rect x="0" y="0" width="1200" height="68" fill="#0F2744"/>
+  <rect x="0" y="64" width="1200" height="4" fill="#0D9488"/>
+  <text x="36" y="34" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF">图 3-1  I2C 开漏上拉总线拓扑、完整帧时序与多主“线与”仲裁</text>
+  <text x="36" y="55" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="13" fill="#CBD5E1">只用 SDA（数据）与 SCL（时钟）两根线，实现 7 位地址寻址与多主机无损抢麦</text>
+
+  <rect x="30" y="90" width="1140" height="200" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="30" y="90" width="1140" height="32" rx="8" fill="#F8FAFC"/>
+  <rect x="30" y="110" width="1140" height="12" fill="#F8FAFC"/>
+  <line x1="30" y1="122" x2="1170" y2="122" stroke="#CBD5E1" stroke-width="1"/>
+  <rect x="42" y="99" width="6" height="14" rx="2" fill="#0D9488"/>
+  <text x="56" y="111" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="14" font-weight="700" fill="#0F2744">A. I2C 标准开漏上拉总线拓扑（所有设备并联在同一对 SDA / SCL 上）</text>
+
+    <text x="160" y="148" text-anchor="end" font-family="Consolas, Courier New, monospace" font-size="12" font-weight="700" fill="#D97706">VDD (3.3V)</text>
+    <line x1="168" y1="143" x2="255" y2="143" stroke="#D97706" stroke-width="2"/>
+    
+  <line x1="200" y1="143" x2="200" y2="148.0" stroke="#1E293B" stroke-width="2"/>
+  <rect x="193" y="148.0" width="14" height="28" fill="#FFFBEB" stroke="#D97706" stroke-width="2"/>
+  <line x1="200" y1="176.0" x2="200" y2="181" stroke="#1E293B" stroke-width="2"/>
+  <text x="212" y="167.0" font-family="Consolas, Courier New, monospace" font-size="12" font-weight="700" fill="#D97706">Rp</text>
+
+    
+  <line x1="255" y1="143" x2="255" y2="148.0" stroke="#1E293B" stroke-width="2"/>
+  <rect x="248" y="148.0" width="14" height="28" fill="#FFFBEB" stroke="#D97706" stroke-width="2"/>
+  <line x1="255" y1="176.0" x2="255" y2="181" stroke="#1E293B" stroke-width="2"/>
+  <text x="267" y="167.0" font-family="Consolas, Courier New, monospace" font-size="12" font-weight="700" fill="#D97706">Rp</text>
+
+    <text x="200" y="192" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="10" fill="#64748B">4.7kΩ</text>
+
+    <!-- SDA 和 SCL 主干 -->
+    <line x1="120" y1="181" x2="1080" y2="181" stroke="#1E3A5F" stroke-width="3"/>
+    <text x="110" y="185" text-anchor="end" font-family="Consolas, Courier New, monospace" font-size="13" font-weight="700" fill="#1E3A5F">SDA</text>
+    <line x1="120" y1="215" x2="1080" y2="215" stroke="#0D9488" stroke-width="3"/>
+    <text x="110" y="219" text-anchor="end" font-family="Consolas, Courier New, monospace" font-size="13" font-weight="700" fill="#0D9488">SCL</text>
+    <circle cx="200" cy="181" r="4" fill="#D97706"/>
+    <circle cx="255" cy="215" r="4" fill="#D97706"/>
+
+    <!-- Master / Slaves -->
+    
+        <line x1="365" y1="181" x2="365" y2="235" stroke="#1E3A5F" stroke-width="2"/>
+        <line x1="395" y1="215" x2="395" y2="235" stroke="#0D9488" stroke-width="2"/>
+        <circle cx="365" cy="181" r="3.5" fill="#1E3A5F"/>
+        <circle cx="395" cy="215" r="3.5" fill="#0D9488"/>
+        <rect x="320" y="235" width="130" height="44" rx="6" fill="#EFF6FF" stroke="#1E3A5F" stroke-width="1.8"/>
+        <text x="385" y="254" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="12" font-weight="700" fill="#0F2744">Master 主机</text>
+        <text x="385" y="271" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="11" fill="#1E3A5F">(MCU / SoC)</text>
+        
+        <line x1="565" y1="181" x2="565" y2="235" stroke="#1E3A5F" stroke-width="2"/>
+        <line x1="595" y1="215" x2="595" y2="235" stroke="#0D9488" stroke-width="2"/>
+        <circle cx="565" cy="181" r="3.5" fill="#1E3A5F"/>
+        <circle cx="595" cy="215" r="3.5" fill="#0D9488"/>
+        <rect x="520" y="235" width="130" height="44" rx="6" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.8"/>
+        <text x="585" y="254" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="12" font-weight="700" fill="#0F2744">Slave 1</text>
+        <text x="585" y="271" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="11" fill="#0D9488">OLED 0x3C</text>
+        
+        <line x1="765" y1="181" x2="765" y2="235" stroke="#1E3A5F" stroke-width="2"/>
+        <line x1="795" y1="215" x2="795" y2="235" stroke="#0D9488" stroke-width="2"/>
+        <circle cx="765" cy="181" r="3.5" fill="#1E3A5F"/>
+        <circle cx="795" cy="215" r="3.5" fill="#0D9488"/>
+        <rect x="720" y="235" width="130" height="44" rx="6" fill="#FFFBEB" stroke="#D97706" stroke-width="1.8"/>
+        <text x="785" y="254" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="12" font-weight="700" fill="#0F2744">Slave 2</text>
+        <text x="785" y="271" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="11" fill="#D97706">EEPROM 0x50</text>
+        
+        <line x1="965" y1="181" x2="965" y2="235" stroke="#1E3A5F" stroke-width="2"/>
+        <line x1="995" y1="215" x2="995" y2="235" stroke="#0D9488" stroke-width="2"/>
+        <circle cx="965" cy="181" r="3.5" fill="#1E3A5F"/>
+        <circle cx="995" cy="215" r="3.5" fill="#0D9488"/>
+        <rect x="920" y="235" width="130" height="44" rx="6" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.8"/>
+        <text x="985" y="254" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="12" font-weight="700" fill="#0F2744">Slave 3</text>
+        <text x="985" y="271" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="11" fill="#7C3AED">IMU 0x68</text>
+        
+  <rect x="30" y="308" width="1140" height="260" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="30" y="308" width="1140" height="32" rx="8" fill="#F8FAFC"/>
+  <rect x="30" y="328" width="1140" height="12" fill="#F8FAFC"/>
+  <line x1="30" y1="340" x2="1170" y2="340" stroke="#CBD5E1" stroke-width="1"/>
+  <rect x="42" y="317" width="6" height="14" rx="2" fill="#1E3A5F"/>
+  <text x="56" y="329" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="14" font-weight="700" fill="#0F2744">B. I2C 典型写操作完整时序（START → 7位地址 → R/W → ACK → 8位数据 → ACK → STOP）</text>
+<rect x="70" y="352" width="70" height="170" fill="#FEF2F2" opacity="0.55" stroke="#E2E8F0" stroke-width="0.8"/><text x="105.0" y="371" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="12" font-weight="700" fill="#DC2626">S</text><text x="105.0" y="538" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="10.5" fill="#64748B">起始</text><rect x="140" y="352" width="55" height="170" fill="#EFF6FF" opacity="0.55" stroke="#E2E8F0" stroke-width="0.8"/><text x="167.5" y="371" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="12" font-weight="700" fill="#1E3A5F">A6</text><text x="167.5" y="538" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="10.5" fill="#64748B">地址MSB</text><rect x="195" y="352" width="120" height="170" fill="#EFF6FF" opacity="0.55" stroke="#E2E8F0" stroke-width="0.8"/><text x="255.0" y="371" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="12" font-weight="700" fill="#1E3A5F">A5~A1</text><text x="255.0" y="538" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="10.5" fill="#64748B">7位地址</text><rect x="315" y="352" width="55" height="170" fill="#EFF6FF" opacity="0.55" stroke="#E2E8F0" stroke-width="0.8"/><text x="342.5" y="371" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="12" font-weight="700" fill="#1E3A5F">A0</text><text x="342.5" y="538" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="10.5" fill="#64748B">地址LSB</text><rect x="370" y="352" width="65" height="170" fill="#FFFBEB" opacity="0.55" stroke="#E2E8F0" stroke-width="0.8"/><text x="402.5" y="371" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="12" font-weight="700" fill="#D97706">R/W</text><text x="402.5" y="538" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="10.5" fill="#64748B">0写/1读</text><rect x="435" y="352" width="70" height="170" fill="#F0FDF4" opacity="0.55" stroke="#E2E8F0" stroke-width="0.8"/><text x="470.0" y="371" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="12" font-weight="700" fill="#16A34A">ACK</text><text x="470.0" y="538" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="10.5" fill="#64748B">从机拉低</text><rect x="505" y="352" width="55" height="170" fill="#F1F5F9" opacity="0.55" stroke="#E2E8F0" stroke-width="0.8"/><text x="532.5" y="371" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="12" font-weight="700" fill="#0F2744">D7</text><text x="532.5" y="538" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="10.5" fill="#64748B">数据MSB</text><rect x="560" y="352" width="260" height="170" fill="#F1F5F9" opacity="0.55" stroke="#E2E8F0" stroke-width="0.8"/><text x="690.0" y="371" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="12" font-weight="700" fill="#0F2744">D6~D1</text><text x="690.0" y="538" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="10.5" fill="#64748B">数据位(MSB→LSB)</text><rect x="820" y="352" width="55" height="170" fill="#F1F5F9" opacity="0.55" stroke="#E2E8F0" stroke-width="0.8"/><text x="847.5" y="371" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="12" font-weight="700" fill="#0F2744">D0</text><text x="847.5" y="538" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="10.5" fill="#64748B">数据LSB</text><rect x="875" y="352" width="70" height="170" fill="#F0FDF4" opacity="0.55" stroke="#E2E8F0" stroke-width="0.8"/><text x="910.0" y="371" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="12" font-weight="700" fill="#16A34A">ACK</text><text x="910.0" y="538" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="10.5" fill="#64748B">从机拉低</text><rect x="945" y="352" width="75" height="170" fill="#FEF2F2" opacity="0.55" stroke="#E2E8F0" stroke-width="0.8"/><text x="982.5" y="371" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="12" font-weight="700" fill="#DC2626">P</text><text x="982.5" y="538" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="10.5" fill="#64748B">停止</text><text x="58" y="410" text-anchor="end" font-family="Consolas, Courier New, monospace" font-size="12" font-weight="700" fill="#0D9488">SCL</text><text x="58" y="486" text-anchor="end" font-family="Consolas, Courier New, monospace" font-size="12" font-weight="700" fill="#1E3A5F">SDA</text><path d="M 70.0 392.0 L 125.0 392.0 L 125.0 424.0 L 150.0 424.0 L 150.0 392.0 L 185.0 392.0 L 185.0 424.0 L 210.0 424.0 L 210.0 392.0 L 245.0 392.0 L 245.0 424.0 L 270.0 424.0 L 270.0 392.0 L 305.0 392.0 L 305.0 424.0 L 330.0 424.0 L 330.0 392.0 L 360.0 392.0 L 360.0 424.0 L 385.0 424.0 L 385.0 392.0 L 425.0 392.0 L 425.0 424.0 L 450.0 424.0 L 450.0 392.0 L 495.0 392.0 L 495.0 424.0 L 520.0 424.0 L 520.0 392.0 L 550.0 392.0 L 550.0 424.0 L 585.0 424.0 L 585.0 392.0 L 620.0 392.0 L 620.0 424.0 L 660.0 424.0 L 660.0 392.0 L 695.0 392.0 L 695.0 424.0 L 735.0 424.0 L 735.0 392.0 L 770.0 392.0 L 770.0 424.0 L 810.0 424.0 L 810.0 392.0 L 865.0 392.0 L 865.0 424.0 L 890.0 424.0 L 890.0 392.0 L 935.0 392.0 L 935.0 424.0 L 960.0 424.0 L 960.0 392.0 L 1020.0 392.0" fill="none" stroke="#0D9488" stroke-width="2.6"/><path d="M 70.0 464.0 L 105.0 464.0 L 105.0 498.0 L 140.0 498.0 L 140.0 464.0 L 195.0 464.0 L 195.0 498.0 L 255.0 498.0 L 255.0 464.0 L 315.0 464.0 L 315.0 498.0 L 370.0 498.0 L 370.0 498.0 L 435.0 498.0 L 505.0 498.0 L 505.0 464.0 L 560.0 464.0 L 560.0 498.0 L 640.0 498.0 L 640.0 464.0 L 710.0 464.0 L 710.0 498.0 L 780.0 498.0 L 780.0 464.0 L 875.0 464.0 L 875.0 498.0 L 945.0 498.0 L 988.0 498.0 L 988.0 464.0 L 1020.0 464.0" fill="none" stroke="#1E3A5F" stroke-width="2.8"/><circle cx="105" cy="481" r="10" fill="none" stroke="#DC2626" stroke-width="2"/><circle cx="988" cy="481" r="10" fill="none" stroke="#DC2626" stroke-width="2"/><text x="1040" y="405" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="11.5" font-weight="700" fill="#0D9488">数据有效性铁律：</text><text x="1040" y="425" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="11" fill="#1E293B">SCL高时 SDA必须稳！</text><text x="1040" y="445" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="11" fill="#1E293B">SCL低时 SDA才准变！</text><text x="1040" y="473" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="11" font-weight="700" fill="#DC2626">唯一例外：</text><text x="1040" y="492" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="11" fill="#DC2626">S: SCL高，SDA下降沿</text><text x="1040" y="510" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="11" fill="#DC2626">P: SCL高，SDA上升沿</text>
+  <rect x="30" y="586" width="1140" height="144" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="30" y="586" width="1140" height="32" rx="8" fill="#F8FAFC"/>
+  <rect x="30" y="606" width="1140" height="12" fill="#F8FAFC"/>
+  <line x1="30" y1="618" x2="1170" y2="618" stroke="#CBD5E1" stroke-width="1"/>
+  <rect x="42" y="595" width="6" height="14" rx="2" fill="#D97706"/>
+  <text x="56" y="607" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="14" font-weight="700" fill="#0F2744">C. 多主机“线与”无损仲裁（谁先输出 0 谁赢，输出 1 者自觉闭嘴退让）</text>
+
+    <text x="68" y="646" font-family="Consolas, Courier New, monospace" font-size="12" font-weight="700" fill="#1E3A5F">主机 A 意图</text>
+    <text x="68" y="676" font-family="Consolas, Courier New, monospace" font-size="12" font-weight="700" fill="#D97706">主机 B 意图</text>
+    <text x="68" y="708" font-family="Consolas, Courier New, monospace" font-size="12" font-weight="700" fill="#DC2626">实际 SDA 总线</text>
+    <rect x="210" y="624" width="126" height="94" rx="4" fill="#F8FAFC" stroke="#CBD5E1"/><text x="273" y="646" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="13" font-weight="700" fill="#1E3A5F">1</text><text x="273" y="676" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="13" font-weight="700" fill="#D97706">1</text><text x="273" y="708" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="13" font-weight="700" fill="#DC2626">1</text><rect x="350" y="624" width="126" height="94" rx="4" fill="#F8FAFC" stroke="#CBD5E1"/><text x="413" y="646" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="13" font-weight="700" fill="#1E3A5F">0</text><text x="413" y="676" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="13" font-weight="700" fill="#D97706">0</text><text x="413" y="708" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="13" font-weight="700" fill="#DC2626">0</text><rect x="490" y="624" width="126" height="94" rx="4" fill="#F8FAFC" stroke="#CBD5E1"/><text x="553" y="646" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="13" font-weight="700" fill="#1E3A5F">1</text><text x="553" y="676" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="13" font-weight="700" fill="#D97706">1</text><text x="553" y="708" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="13" font-weight="700" fill="#DC2626">1</text><rect x="630" y="624" width="126" height="94" rx="4" fill="#FEF2F2" stroke="#CBD5E1"/><text x="693" y="646" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="13" font-weight="700" fill="#1E3A5F">0</text><text x="693" y="676" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="13" font-weight="700" fill="#D97706">1</text><text x="693" y="708" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="13" font-weight="700" fill="#DC2626">0 ★</text>
+    <rect x="782" y="626" width="366" height="90" rx="6" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.3"/>
+    <text x="798" y="650" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="12.5" font-weight="700" fill="#166534">第 4 拍裁决结果（低者胜出）：</text>
+    <text x="798" y="673" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="12" fill="#1E293B">● 主机 A 发 0、总线确实为 0 → <tspan font-weight="700" fill="#166534">赢得总线继续发</tspan></text>
+    <text x="798" y="695" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="12" fill="#1E293B">● 主机 B 想发 1 却回读到 0 → <tspan font-weight="700" fill="#DC2626">立刻退避变从机</tspan></text>
+    
+</svg>

@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720">
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E3A5F"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0D9488"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#D97706"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1200" height="720" fill="#FFFFFF"/>
+  
+  <rect x="0" y="0" width="1200" height="68" fill="#0F2744"/>
+  <rect x="0" y="64" width="1200" height="4" fill="#0D9488"/>
+  <text x="36" y="34" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF">图 9-1  JTAG 菊花链架构 vs ARM SWD 两线精简调试协议包结构</text>
+  <text x="36" y="55" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="13" fill="#CBD5E1">理解下载器到底靠哪几根线实现“暂停 CPU、打断点、单步执行与读写内存”</text>
+
+  <rect x="30" y="88" width="555" height="600" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="30" y="88" width="555" height="32" rx="8" fill="#F8FAFC"/>
+  <rect x="30" y="108" width="555" height="12" fill="#F8FAFC"/>
+  <line x1="30" y1="120" x2="585" y2="120" stroke="#CBD5E1" stroke-width="1"/>
+  <rect x="42" y="97" width="6" height="14" rx="2" fill="#1E3A5F"/>
+  <text x="56" y="109" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="14" font-weight="700" fill="#0F2744">A. JTAG（IEEE 1149.1）：4~5 线菊花链 + 边界扫描</text>
+
+    <rect x="65" y="150" width="115" height="165" rx="6" fill="#EFF6FF" stroke="#1E3A5F" stroke-width="2"/>
+    <text x="122" y="218" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="13" font-weight="700" fill="#0F2744">调试器</text>
+    <text x="122" y="238" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="11" fill="#1E3A5F">J-Link</text>
+    <text x="122" y="255" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="11" fill="#1E3A5F">OpenOCD</text>
+
+    <rect x="255" y="150" width="120" height="120" rx="6" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.8"/>
+    <text x="315" y="192" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="12.5" font-weight="700" fill="#0F2744">芯片 1</text>
+    <text x="315" y="212" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#0D9488">TAP 状态机</text>
+    <text x="315" y="230" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#64748B">IR / DR 移位</text>
+
+    <rect x="430" y="150" width="120" height="120" rx="6" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.8"/>
+    <text x="490" y="192" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="12.5" font-weight="700" fill="#0F2744">芯片 2</text>
+    <text x="490" y="212" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#7C3AED">FPGA / MCU</text>
+    <text x="490" y="230" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#64748B">TAP 菊花链</text>
+
+    <line x1="180" y1="175" x2="255" y2="175" stroke="#1E3A5F" stroke-width="2" marker-end="url(#arr-blue)"/>
+    <text x="218" y="168" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E3A5F">TDI</text>
+    <line x1="375" y1="175" x2="430" y2="175" stroke="#1E3A5F" stroke-width="2" marker-end="url(#arr-blue)"/>
+    <text x="402" y="168" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="10" fill="#1E3A5F">TDO→</text>
+    <path d="M 550 175 L 568 175 L 568 308 L 180 308" fill="none" stroke="#0D9488" stroke-width="2" marker-end="url(#arr-teal)"/>
+    <text x="380" y="325" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="11" fill="#0D9488">TDO（接力回传到调试器）</text>
+
+    <!-- TCK/TMS 走芯片下方总线，避免穿过文字 -->
+    <line x1="180" y1="280" x2="490" y2="280" stroke="#D97706" stroke-width="1.6" stroke-dasharray="4,3"/>
+    <line x1="300" y1="280" x2="300" y2="270" stroke="#D97706" stroke-width="1.5"/>
+    <line x1="475" y1="280" x2="475" y2="270" stroke="#D97706" stroke-width="1.5"/>
+    <text x="218" y="276" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="10" fill="#D97706">TCK</text>
+    <line x1="180" y1="294" x2="508" y2="294" stroke="#DC2626" stroke-width="1.6" stroke-dasharray="4,3"/>
+    <line x1="330" y1="294" x2="330" y2="270" stroke="#DC2626" stroke-width="1.5"/>
+    <line x1="508" y1="294" x2="508" y2="270" stroke="#DC2626" stroke-width="1.5"/>
+    <text x="218" y="291" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="10" fill="#DC2626">TMS</text>
+
+    <!-- 边界扫描说明框 -->
+    <rect x="65" y="346" width="490" height="314" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+    <text x="86" y="376" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="13.5" font-weight="700" fill="#0F2744">JTAG 的两大杀手级能力：</text>
+    <text x="86" y="406" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="12" fill="#1E293B">1. <tspan font-weight="700" fill="#1E3A5F">多芯片菊花链</tspan>：一块主板上有 CPU + FPGA + DSP，</text>
+    <text x="102" y="428" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="12" fill="#1E293B">只需引出一个 JTAG 座子就能串起所有芯片调试。</text>
+    <text x="86" y="460" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="12" fill="#1E293B">2. <tspan font-weight="700" fill="#0D9488">边界扫描（Boundary Scan）</tspan>：把芯片每个外部引脚</text>
+    <text x="102" y="482" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="12" fill="#1E293B">串成一个虚拟移位链，不写固件就能测试 PCB 虚焊/短路！</text>
+
+    <rect x="86" y="510" width="448" height="128" rx="6" fill="#EFF6FF" stroke="#3B82F6"/>
+    <text x="104" y="536" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="12.5" font-weight="700" fill="#0F2744">核心信号一览：</text>
+    <text x="104" y="560" font-family="Consolas, Courier New, monospace" font-size="11.5" fill="#1E293B">TCK  : 同步测试时钟（调试器提供）</text>
+    <text x="104" y="582" font-family="Consolas, Courier New, monospace" font-size="11.5" fill="#1E293B">TMS  : 模式选择（驱动 16 状态 TAP 状态机跳转）</text>
+    <text x="104" y="604" font-family="Consolas, Courier New, monospace" font-size="11.5" fill="#1E293B">TDI/O: 串行数据输入 / 输出（串联移位寄存器）</text>
+    <text x="104" y="626" font-family="Consolas, Courier New, monospace" font-size="11.5" fill="#64748B">TRST : 可选复位引脚（连续5拍 TMS=1 也能软复位）</text>
+    
+  <rect x="605" y="88" width="565" height="600" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="605" y="88" width="565" height="32" rx="8" fill="#F8FAFC"/>
+  <rect x="605" y="108" width="565" height="12" fill="#F8FAFC"/>
+  <line x1="605" y1="120" x2="1170" y2="120" stroke="#CBD5E1" stroke-width="1"/>
+  <rect x="617" y="97" width="6" height="14" rx="2" fill="#0D9488"/>
+  <text x="631" y="109" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="14" font-weight="700" fill="#0F2744">B. ARM SWD（Serial Wire Debug）：仅需 2 根线的极简神器</text>
+
+    <rect x="640" y="150" width="150" height="110" rx="8" fill="#F0FDFA" stroke="#0D9488" stroke-width="2"/>
+    <text x="715" y="198" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="13.5" font-weight="700" fill="#0F2744">ST-Link / DAPLink</text>
+    <text x="715" y="220" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="11" fill="#0D9488">USB 转 SWD 调试器</text>
+
+    <rect x="980" y="150" width="150" height="110" rx="8" fill="#EFF6FF" stroke="#1E3A5F" stroke-width="2"/>
+    <text x="1055" y="198" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="13.5" font-weight="700" fill="#0F2744">Cortex-M MCU</text>
+    <text x="1055" y="220" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="11" fill="#1E3A5F">DP → AHB-AP → 内存</text>
+
+    <line x1="790" y1="184" x2="980" y2="184" stroke="#0D9488" stroke-width="2.6" marker-end="url(#arr-teal)"/>
+    <text x="885" y="176" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="11.5" font-weight="700" fill="#0D9488">SWCLK (单向时钟)</text>
+    <line x1="790" y1="224" x2="980" y2="224" stroke="#D97706" stroke-width="2.6" marker-start="url(#arr-amber)" marker-end="url(#arr-amber)"/>
+    <text x="885" y="242" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="11.5" font-weight="700" fill="#D97706">SWDIO (双向半双工)</text>
+    <text x="885" y="280" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="11" fill="#64748B">+ GND + VCC参考 + 可选 NRST(救砖神器)</text>
+
+    <!-- SWD 典型一次读/写数据包 -->
+    <text x="640" y="314" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="13.5" font-weight="700" fill="#0F2744">SWD 一次 32 位寄存器传输包结构：</text>
+    <rect x="640" y="334" width="110" height="68" rx="4" fill="#EFF6FF" stroke="#1E3A5F" stroke-width="1.6"/><text x="695.0" y="362" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="11" font-weight="700" fill="#1E3A5F">Header</text><text x="695.0" y="381" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E3A5F">8 bit</text><text x="695.0" y="420" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="10" fill="#64748B">主机发请求</text><rect x="754" y="334" width="42" height="68" rx="4" fill="#F8FAFC" stroke="#64748B" stroke-width="1.6"/><text x="775.0" y="372" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="10.5" font-weight="700" fill="#64748B">Trn</text><text x="775.0" y="420" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="10" fill="#64748B">换向</text><rect x="800" y="334" width="68" height="68" rx="4" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.6"/><text x="834.0" y="362" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="11" font-weight="700" fill="#16A34A">ACK</text><text x="834.0" y="381" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#16A34A">3 bit</text><text x="834.0" y="420" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="10" fill="#64748B">OK/WAIT</text><rect x="872" y="334" width="172" height="68" rx="4" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6"/><text x="958.0" y="362" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="11" font-weight="700" fill="#D97706">Data Payload</text><text x="958.0" y="381" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#D97706">32 bit (LSB先)</text><text x="958.0" y="420" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="10" fill="#64748B">读或写 1 个字</text><rect x="1048" y="334" width="44" height="68" rx="4" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.6"/><text x="1070.0" y="362" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="11" font-weight="700" fill="#7C3AED">P</text><text x="1070.0" y="381" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#7C3AED">1b</text><text x="1070.0" y="420" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="10" fill="#64748B">奇偶</text><rect x="1096" y="334" width="42" height="68" rx="4" fill="#F8FAFC" stroke="#64748B" stroke-width="1.6"/><text x="1117.0" y="372" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="10.5" font-weight="700" fill="#64748B">Trn</text><text x="1117.0" y="420" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="10" fill="#64748B">换向</text>
+    <rect x="640" y="452" width="490" height="208" rx="6" fill="#FFFBEB" stroke="#D97706" stroke-width="1.3"/>
+    <text x="660" y="480" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="13" font-weight="700" fill="#D97706">新手救砖秘籍：SWD 突然连不上了怎么办？</text>
+    <text x="660" y="510" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="12" fill="#1E293B">常见原因：代码把 <tspan font-family="Consolas, Courier New, monospace" font-weight="700">PA13/PA14 (SWDIO/SWCLK)</tspan> 误配成了</text>
+    <text x="660" y="532" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="12" fill="#1E293B">普通 GPIO、芯片进入了深度休眠低功耗模式、或主时钟配崩。</text>
+    <text x="660" y="566" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="12" font-weight="700" fill="#16A34A">✅ 标准救砖三步法（Connect Under Reset）：</text>
+    <text x="660" y="592" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="11.8" fill="#1E293B">1. 手按住板子 <tspan font-family="Consolas, Courier New, monospace">NRST</tspan> 复位键不松（让芯片停在刚上电默认态）；</text>
+    <text x="660" y="616" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="11.8" fill="#1E293B">2. 电脑点击“下载 / 全片擦除”；</text>
+    <text x="660" y="640" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="11.8" fill="#1E293B">3. 瞬间松开复位键，趁错误代码还没运行前夺回控制权！</text>
+    
+</svg>

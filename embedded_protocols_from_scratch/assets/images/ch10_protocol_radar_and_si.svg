@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 740" width="1200" height="740">
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E3A5F"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0D9488"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#D97706"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1200" height="740" fill="#FFFFFF"/>
+  
+  <rect x="0" y="0" width="1200" height="68" fill="#0F2744"/>
+  <rect x="0" y="64" width="1200" height="4" fill="#0D9488"/>
+  <text x="36" y="34" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF">图 10-1  主流嵌入式协议“速率—距离”分布象限与典型信号完整性畸变</text>
+  <text x="36" y="55" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="13" fill="#CBD5E1">选型看懂全局权衡，调试看懂方波为什么会“变圆”或“长尖刺”</text>
+
+  <rect x="30" y="88" width="630" height="620" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="30" y="88" width="630" height="32" rx="8" fill="#F8FAFC"/>
+  <rect x="30" y="108" width="630" height="12" fill="#F8FAFC"/>
+  <line x1="30" y1="120" x2="660" y2="120" stroke="#CBD5E1" stroke-width="1"/>
+  <rect x="42" y="97" width="6" height="14" rx="2" fill="#1E3A5F"/>
+  <text x="56" y="109" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="14" font-weight="700" fill="#0F2744">A. 典型速率 vs 传输距离对数象限图（工程经验范围）</text>
+<line x1="115.0" y1="170" x2="115.0" y2="625" stroke="#E2E8F0" stroke-dasharray="3,4"/><text x="115.0" y="645" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="11" fill="#64748B">0.1m</text><line x1="238.75" y1="170" x2="238.75" y2="625" stroke="#E2E8F0" stroke-dasharray="3,4"/><text x="238.75" y="645" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="11" fill="#64748B">1m</text><line x1="362.5" y1="170" x2="362.5" y2="625" stroke="#E2E8F0" stroke-dasharray="3,4"/><text x="362.5" y="645" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="11" fill="#64748B">10m</text><line x1="486.25" y1="170" x2="486.25" y2="625" stroke="#E2E8F0" stroke-dasharray="3,4"/><text x="486.25" y="645" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="11" fill="#64748B">100m</text><line x1="610.0" y1="170" x2="610.0" y2="625" stroke="#E2E8F0" stroke-dasharray="3,4"/><text x="610.0" y="645" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="11" fill="#64748B">1km</text><line x1="115" y1="625.0" x2="610" y2="625.0" stroke="#E2E8F0" stroke-dasharray="3,4"/><text x="105" y="629.0" text-anchor="end" font-family="Consolas, Courier New, monospace" font-size="11" fill="#64748B">10k</text><line x1="115" y1="534.0" x2="610" y2="534.0" stroke="#E2E8F0" stroke-dasharray="3,4"/><text x="105" y="538.0" text-anchor="end" font-family="Consolas, Courier New, monospace" font-size="11" fill="#64748B">100k</text><line x1="115" y1="443.0" x2="610" y2="443.0" stroke="#E2E8F0" stroke-dasharray="3,4"/><text x="105" y="447.0" text-anchor="end" font-family="Consolas, Courier New, monospace" font-size="11" fill="#64748B">1M</text><line x1="115" y1="352.0" x2="610" y2="352.0" stroke="#E2E8F0" stroke-dasharray="3,4"/><text x="105" y="356.0" text-anchor="end" font-family="Consolas, Courier New, monospace" font-size="11" fill="#64748B">10M</text><line x1="115" y1="261.0" x2="610" y2="261.0" stroke="#E2E8F0" stroke-dasharray="3,4"/><text x="105" y="265.0" text-anchor="end" font-family="Consolas, Courier New, monospace" font-size="11" fill="#64748B">100M</text><line x1="115" y1="170.0" x2="610" y2="170.0" stroke="#E2E8F0" stroke-dasharray="3,4"/><text x="105" y="174.0" text-anchor="end" font-family="Consolas, Courier New, monospace" font-size="11" fill="#64748B">500M+</text><line x1="115" y1="625" x2="625" y2="625" stroke="#0F2744" stroke-width="2" marker-end="url(#arr-blue)"/><line x1="115" y1="625" x2="115" y2="155" stroke="#0F2744" stroke-width="2" marker-end="url(#arr-blue)"/><text x="362.5" y="671" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="12.5" font-weight="700" fill="#0F2744">典型可靠传输距离（对数刻度）</text><text x="58" y="397.5" text-anchor="middle" transform="rotate(-90 58 397.5)" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="12.5" font-weight="700" fill="#0F2744">常见比特率 bps（对数刻度）</text><circle cx="176.9" cy="602.2" r="30" fill="#D97706" opacity="0.16" stroke="#D97706" stroke-width="2"/><text x="176.9" y="600.2" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="11.5" font-weight="700" fill="#D97706">1-Wire</text><text x="176.9" y="615.2" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="9.5" fill="#1E293B">16kbps</text><circle cx="201.6" cy="502.1" r="34" fill="#0D9488" opacity="0.16" stroke="#0D9488" stroke-width="2"/><text x="201.6" y="500.1" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="11.5" font-weight="700" fill="#0D9488">I2C</text><text x="201.6" y="515.1" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="9.5" fill="#1E293B">100k~1M</text><circle cx="170.7" cy="342.9" r="40" fill="#1E3A5F" opacity="0.16" stroke="#1E3A5F" stroke-width="2"/><text x="170.7" y="340.9" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="11.5" font-weight="700" fill="#1E3A5F">SPI/QSPI</text><text x="170.7" y="355.9" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="9.5" fill="#1E293B">10~100M</text><circle cx="183.1" cy="420.2" r="28" fill="#7C3AED" opacity="0.16" stroke="#7C3AED" stroke-width="2"/><text x="183.1" y="418.2" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="11.5" font-weight="700" fill="#7C3AED">I2S</text><text x="183.1" y="433.2" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="9.5" fill="#1E293B">1~12M</text><circle cx="232.6" cy="474.9" r="32" fill="#3B82F6" opacity="0.16" stroke="#3B82F6" stroke-width="2"/><text x="232.6" y="472.9" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="11.5" font-weight="700" fill="#3B82F6">UART TTL</text><text x="232.6" y="487.9" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="9.5" fill="#1E293B">9.6k~1M</text><circle cx="381.1" cy="543.1" r="28" fill="#64748B" opacity="0.16" stroke="#64748B" stroke-width="2"/><text x="381.1" y="541.1" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="11.5" font-weight="700" fill="#64748B">RS-232</text><text x="381.1" y="556.1" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="9.5" fill="#1E293B">≤115k</text><circle cx="579.1" cy="515.8" r="42" fill="#16A34A" opacity="0.16" stroke="#16A34A" stroke-width="2"/><text x="579.1" y="513.8" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="11.5" font-weight="700" fill="#16A34A">RS-485</text><text x="579.1" y="528.8" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="9.5" fill="#1E293B">≤10M/1.2km</text><circle cx="442.9" cy="438.5" r="38" fill="#DC2626" opacity="0.16" stroke="#DC2626" stroke-width="2"/><text x="442.9" y="436.5" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="11.5" font-weight="700" fill="#DC2626">CAN/FD</text><text x="442.9" y="451.5" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="9.5" fill="#1E293B">0.5~5M</text><circle cx="319.2" cy="220.1" r="36" fill="#0284C7" opacity="0.16" stroke="#0284C7" stroke-width="2"/><text x="319.2" y="218.1" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="11.5" font-weight="700" fill="#0284C7">USB 2.0</text><text x="319.2" y="233.1" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="9.5" fill="#1E293B">480Mbps</text>
+  <rect x="680" y="88" width="490" height="620" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="680" y="88" width="490" height="32" rx="8" fill="#F8FAFC"/>
+  <rect x="680" y="108" width="490" height="12" fill="#F8FAFC"/>
+  <line x1="680" y1="120" x2="1170" y2="120" stroke="#CBD5E1" stroke-width="1"/>
+  <rect x="692" y="97" width="6" height="14" rx="2" fill="#DC2626"/>
+  <text x="706" y="109" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="14" font-weight="700" fill="#0F2744">B. 现实世界的信号长什么样？（理想 vs 畸变）</text>
+
+    <text x="708" y="156" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="13" font-weight="700" fill="#16A34A">1. 理想数字方波（课本里的童话）</text>
+    <path d="M 708 242 L 770 242 L 770 176 L 970 176 L 970 242 L 1130 242" fill="none" stroke="#16A34A" stroke-width="3"/>
+    <text x="920" y="264" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="11.5" fill="#64748B">瞬间垂直跃变，零延迟、零过冲、零抖动</text>
+    <line x1="708" y1="286" x2="1140" y2="286" stroke="#CBD5E1"/>
+    
+    <text x="708" y="318" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="13" font-weight="700" fill="#D97706">2. RC 充电边沿变缓（上拉太大 / 寄生电容太大）</text>
+    <path d="M 708 408 L 770 408 Q 795 344 895 342 L 970 342 Q 995 406 1085 408 L 1130 408" fill="none" stroke="#D97706" stroke-width="3"/>
+    <path d="M 708 408 L 770 408 L 770 342 L 970 342 L 970 408 L 1130 408" fill="none" stroke="#64748B" stroke-width="1" stroke-dasharray="4,4"/>
+    <text x="920" y="432" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="11.5" fill="#D97706">像“鲨鱼鳍”爬坡慢 → 来不及到 VIH 就被采样，通信全错！</text>
+    <text x="920" y="452" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="11" fill="#64748B">对策：减小 I2C 上拉电阻 Rp、缩短走线、降低速率</text>
+    <line x1="708" y1="472" x2="1140" y2="472" stroke="#CBD5E1"/>
+    
+    <text x="708" y="504" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="13" font-weight="700" fill="#DC2626">3. 过冲与振铃（长线阻抗失配 / 缺匹配电阻）</text>
+    <path d="M 708 606 L 770 606 L 776 518 L 792 560 L 806 530 L 820 550 L 836 538 L 855 542 L 970 542 L 976 632 L 992 590 L 1006 618 L 1020 598 L 1036 608 L 1130 606" fill="none" stroke="#DC2626" stroke-width="2.8"/>
+    <line x1="708" y1="542" x2="1130" y2="542" stroke="#64748B" stroke-width="1" stroke-dasharray="4,4"/>
+    <text x="782" y="514" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="10.5" font-weight="700" fill="#DC2626">过冲尖峰</text>
+    <text x="920" y="658" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="11.5" fill="#DC2626">反弹电压可能击穿引脚，振铃导致误触发假时钟沿！</text>
+    <text x="920" y="678" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="11" fill="#64748B">对策：高速 SPI 源端串 22~33Ω 阻尼电阻；CAN/485 两端并 120Ω</text>
+    
+</svg>

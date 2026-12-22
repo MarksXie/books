@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="1200" height="760">
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E3A5F"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0D9488"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#D97706"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1200" height="760" fill="#FFFFFF"/>
+  
+  <rect x="0" y="0" width="1200" height="68" fill="#0F2744"/>
+  <rect x="0" y="64" width="1200" height="4" fill="#0D9488"/>
+  <text x="36" y="34" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF">图 6-1  CAN 总线双端 120Ω 匹配拓扑、差分电平与非破坏性逐位仲裁</text>
+  <text x="36" y="55" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="13" fill="#CBD5E1">两根双绞线抗住汽车/工业强干扰，凭“显性 0 覆盖隐性 1”实现 ID 越小优先级越高</text>
+
+  <rect x="30" y="88" width="1140" height="175" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="30" y="88" width="1140" height="32" rx="8" fill="#F8FAFC"/>
+  <rect x="30" y="108" width="1140" height="12" fill="#F8FAFC"/>
+  <line x1="30" y1="120" x2="1170" y2="120" stroke="#CBD5E1" stroke-width="1"/>
+  <rect x="42" y="97" width="6" height="14" rx="2" fill="#0D9488"/>
+  <text x="56" y="109" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="14" font-weight="700" fill="#0F2744">A. 高速 CAN 标准总线拓扑（双绞线两端各挂一颗 120Ω 终端电阻，形成 60Ω 并联等效负载）</text>
+
+    <line x1="115" y1="158" x2="1085" y2="158" stroke="#D97706" stroke-width="3.2"/>
+    <line x1="115" y1="186" x2="1085" y2="186" stroke="#1E3A5F" stroke-width="3.2"/>
+    <text x="108" y="162" text-anchor="end" font-family="Consolas, Courier New, monospace" font-size="12" font-weight="700" fill="#D97706">CAN_H</text>
+    <text x="108" y="190" text-anchor="end" font-family="Consolas, Courier New, monospace" font-size="12" font-weight="700" fill="#1E3A5F">CAN_L</text>
+
+    <!-- 左右 120Ω -->
+    <rect x="122" y="158" width="16" height="28" fill="#FEF2F2" stroke="#DC2626" stroke-width="2"/>
+    <text x="130" y="148" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="11" font-weight="700" fill="#DC2626">120Ω</text>
+    <rect x="1062" y="158" width="16" height="28" fill="#FEF2F2" stroke="#DC2626" stroke-width="2"/>
+    <text x="1070" y="148" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="11" font-weight="700" fill="#DC2626">120Ω</text>
+    
+        <line x1="260" y1="158" x2="260" y2="208" stroke="#D97706" stroke-width="2"/>
+        <line x1="290" y1="186" x2="290" y2="208" stroke="#1E3A5F" stroke-width="2"/>
+        <rect x="220" y="208" width="118" height="42" rx="6" fill="#EFF6FF" stroke="#1E3A5F" stroke-width="1.6"/>
+        <text x="279" y="226" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="12" font-weight="700" fill="#0F2744">节点 A</text>
+        <text x="279" y="242" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="10.5" fill="#64748B">电机驱动</text>
+        
+        <line x1="500" y1="158" x2="500" y2="208" stroke="#D97706" stroke-width="2"/>
+        <line x1="530" y1="186" x2="530" y2="208" stroke="#1E3A5F" stroke-width="2"/>
+        <rect x="460" y="208" width="118" height="42" rx="6" fill="#EFF6FF" stroke="#1E3A5F" stroke-width="1.6"/>
+        <text x="519" y="226" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="12" font-weight="700" fill="#0F2744">节点 B</text>
+        <text x="519" y="242" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="10.5" fill="#64748B">IMU 传感器</text>
+        
+        <line x1="740" y1="158" x2="740" y2="208" stroke="#D97706" stroke-width="2"/>
+        <line x1="770" y1="186" x2="770" y2="208" stroke="#1E3A5F" stroke-width="2"/>
+        <rect x="700" y="208" width="118" height="42" rx="6" fill="#EFF6FF" stroke="#1E3A5F" stroke-width="1.6"/>
+        <text x="759" y="226" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="12" font-weight="700" fill="#0F2744">节点 C</text>
+        <text x="759" y="242" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="10.5" fill="#64748B">主控板</text>
+        <text x="955" y="232" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="11.5" font-weight="700" fill="#DC2626">断电测 H/L 间阻值 ≈ 60Ω 才合格！</text>
+  <rect x="30" y="282" width="1140" height="210" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="30" y="282" width="1140" height="32" rx="8" fill="#F8FAFC"/>
+  <rect x="30" y="302" width="1140" height="12" fill="#F8FAFC"/>
+  <line x1="30" y1="314" x2="1170" y2="314" stroke="#CBD5E1" stroke-width="1"/>
+  <rect x="42" y="291" width="6" height="14" rx="2" fill="#1E3A5F"/>
+  <text x="56" y="303" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="14" font-weight="700" fill="#0F2744">B. CAN_H / CAN_L 差分电压与显性（逻辑 0）/ 隐性（逻辑 1）定义</text>
+
+    <line x1="120" y1="340" x2="800" y2="340" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+    <line x1="120" y1="395" x2="800" y2="395" stroke="#64748B" stroke-dasharray="5,4"/>
+    <line x1="120" y1="450" x2="800" y2="450" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+    <text x="110" y="344" text-anchor="end" font-family="Consolas, Courier New, monospace" font-size="11.5" fill="#D97706">3.5V</text>
+    <text x="110" y="399" text-anchor="end" font-family="Consolas, Courier New, monospace" font-size="11.5" fill="#64748B">2.5V</text>
+    <text x="110" y="454" text-anchor="end" font-family="Consolas, Courier New, monospace" font-size="11.5" fill="#1E3A5F">1.5V</text>
+
+    <!-- 显性背景 -->
+    <rect x="220" y="330" width="160" height="135" fill="#FFFBEB" opacity="0.6"/>
+    <rect x="520" y="330" width="160" height="135" fill="#FFFBEB" opacity="0.6"/>
+
+    <!-- CAN_H -->
+    <path d="M 120 393 L 220 393 L 232 340 L 368 340 L 380 393 L 520 393 L 532 340 L 668 340 L 680 393 L 800 393" fill="none" stroke="#D97706" stroke-width="3"/>
+    <!-- CAN_L -->
+    <path d="M 120 397 L 220 397 L 232 450 L 368 450 L 380 397 L 520 397 L 532 450 L 668 450 L 680 397 L 800 397" fill="none" stroke="#1E3A5F" stroke-width="3"/>
+
+    <text x="170" y="476" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="11.5" fill="#64748B">隐性 1 (0V差)</text>
+    <text x="300" y="476" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="11.5" font-weight="700" fill="#D97706">显性 0 (≈2V差)</text>
+    <text x="450" y="476" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="11.5" fill="#64748B">隐性 1 (0V差)</text>
+    <text x="600" y="476" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="11.5" font-weight="700" fill="#D97706">显性 0 (≈2V差)</text>
+
+    <rect x="830" y="330" width="310" height="145" rx="6" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.3"/>
+    <text x="846" y="356" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="13" font-weight="700" fill="#0D9488">为什么双绞差分不怕干扰？</text>
+    <text x="846" y="382" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="12" fill="#1E293B">电磁噪声同时把两根线都抬高 +10V：</text>
+    <text x="846" y="406" font-family="Consolas, Courier New, monospace" font-size="11.5" fill="#0F2744">(3.5+10) - (1.5+10) = 2.0V</text>
+    <text x="846" y="432" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="12" fill="#1E293B">收发器只看“差值”→ 干扰完美抵消！</text>
+    <text x="846" y="456" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="11.5" fill="#D97706">提示：压差 &gt;0.9V 判为显性 0</text>
+    
+  <rect x="30" y="512" width="1140" height="220" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="30" y="512" width="1140" height="32" rx="8" fill="#F8FAFC"/>
+  <rect x="30" y="532" width="1140" height="12" fill="#F8FAFC"/>
+  <line x1="30" y1="544" x2="1170" y2="544" stroke="#CBD5E1" stroke-width="1"/>
+  <rect x="42" y="521" width="6" height="14" rx="2" fill="#D97706"/>
+  <text x="56" y="533" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="14" font-weight="700" fill="#0F2744">C. 非破坏性逐位仲裁示例：节点 A（ID=0x105）vs 节点 B（ID=0x112）同时发送</text>
+
+    <text x="64" y="596" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="12" font-weight="700" fill="#1E3A5F">节点 A (0x105)</text>
+    <text x="64" y="634" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="12" font-weight="700" fill="#D97706">节点 B (0x112)</text>
+    <text x="64" y="672" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="12" font-weight="700" fill="#0D9488">实际总线电平</text>
+    <rect x="185" y="556" width="80" height="132" rx="4" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/><text x="225" y="574" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="10.5" font-weight="700" fill="#64748B">ID10</text><text x="225" y="598" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="14" font-weight="700" fill="#1E3A5F">0</text><text x="225" y="636" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="14" font-weight="700" fill="#D97706">0</text><text x="225" y="674" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="14" font-weight="700" fill="#0D9488">0</text><rect x="271" y="556" width="80" height="132" rx="4" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/><text x="311" y="574" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="10.5" font-weight="700" fill="#64748B">ID9</text><text x="311" y="598" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="14" font-weight="700" fill="#1E3A5F">0</text><text x="311" y="636" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="14" font-weight="700" fill="#D97706">0</text><text x="311" y="674" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="14" font-weight="700" fill="#0D9488">0</text><rect x="357" y="556" width="80" height="132" rx="4" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/><text x="397" y="574" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="10.5" font-weight="700" fill="#64748B">ID8</text><text x="397" y="598" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="14" font-weight="700" fill="#1E3A5F">1</text><text x="397" y="636" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="14" font-weight="700" fill="#D97706">1</text><text x="397" y="674" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="14" font-weight="700" fill="#0D9488">1</text><rect x="443" y="556" width="80" height="132" rx="4" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/><text x="483" y="574" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="10.5" font-weight="700" fill="#64748B">ID7</text><text x="483" y="598" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="14" font-weight="700" fill="#1E3A5F">0</text><text x="483" y="636" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="14" font-weight="700" fill="#D97706">0</text><text x="483" y="674" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="14" font-weight="700" fill="#0D9488">0</text><rect x="529" y="556" width="80" height="132" rx="4" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/><text x="569" y="574" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="10.5" font-weight="700" fill="#64748B">ID6</text><text x="569" y="598" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="14" font-weight="700" fill="#1E3A5F">0</text><text x="569" y="636" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="14" font-weight="700" fill="#D97706">0</text><text x="569" y="674" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="14" font-weight="700" fill="#0D9488">0</text><rect x="615" y="556" width="80" height="132" rx="4" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/><text x="655" y="574" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="10.5" font-weight="700" fill="#64748B">ID5</text><text x="655" y="598" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="14" font-weight="700" fill="#1E3A5F">0</text><text x="655" y="636" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="14" font-weight="700" fill="#D97706">0</text><text x="655" y="674" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="14" font-weight="700" fill="#0D9488">0</text><rect x="701" y="556" width="80" height="132" rx="4" fill="#FEF2F2" stroke="#DC2626" stroke-width="2"/><text x="741" y="574" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="10.5" font-weight="700" fill="#DC2626">ID4★</text><text x="741" y="598" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="14" font-weight="700" fill="#1E3A5F">0</text><text x="741" y="636" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="14" font-weight="700" fill="#DC2626">1</text><text x="741" y="674" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="14" font-weight="700" fill="#0D9488">0</text><rect x="787" y="556" width="80" height="132" rx="4" fill="#F0FDF4" stroke="#CBD5E1" stroke-width="1"/><text x="827" y="574" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="10.5" font-weight="700" fill="#64748B">ID3</text><text x="827" y="598" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="14" font-weight="700" fill="#1E3A5F">0</text><text x="827" y="636" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="11" font-weight="700" fill="#64748B">退出</text><text x="827" y="674" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="14" font-weight="700" fill="#0D9488">0</text><rect x="873" y="556" width="80" height="132" rx="4" fill="#F0FDF4" stroke="#CBD5E1" stroke-width="1"/><text x="913" y="574" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="10.5" font-weight="700" fill="#64748B">ID2</text><text x="913" y="598" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="14" font-weight="700" fill="#1E3A5F">1</text><text x="913" y="636" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="11" font-weight="700" fill="#64748B">退出</text><text x="913" y="674" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="14" font-weight="700" fill="#0D9488">1</text><rect x="959" y="556" width="80" height="132" rx="4" fill="#F0FDF4" stroke="#CBD5E1" stroke-width="1"/><text x="999" y="574" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="10.5" font-weight="700" fill="#64748B">ID1</text><text x="999" y="598" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="14" font-weight="700" fill="#1E3A5F">0</text><text x="999" y="636" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="11" font-weight="700" fill="#64748B">退出</text><text x="999" y="674" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="14" font-weight="700" fill="#0D9488">0</text><rect x="1045" y="556" width="80" height="132" rx="4" fill="#F0FDF4" stroke="#CBD5E1" stroke-width="1"/><text x="1085" y="574" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="10.5" font-weight="700" fill="#64748B">ID0</text><text x="1085" y="598" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="14" font-weight="700" fill="#1E3A5F">1</text><text x="1085" y="636" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="11" font-weight="700" fill="#64748B">退出</text><text x="1085" y="674" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="14" font-weight="700" fill="#0D9488">1</text><text x="600" y="713" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="12" fill="#0F2744">在 <tspan font-weight="700" fill="#DC2626">ID4</tspan> 位，节点 A 发显性 <tspan font-weight="700">0</tspan>、节点 B 发隐性 <tspan font-weight="700">1</tspan>；总线表现为 <tspan font-weight="700">0</tspan> → B 瞬间退出等待下一帧，A 帧毫发无损零重传！</text>
+</svg>

@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 740" width="1200" height="740">
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E3A5F"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0D9488"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#D97706"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1200" height="740" fill="#FFFFFF"/>
+  
+  <rect x="0" y="0" width="1200" height="68" fill="#0F2744"/>
+  <rect x="0" y="64" width="1200" height="4" fill="#0D9488"/>
+  <text x="36" y="34" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF">图 1-1  常见数字逻辑电平阈值窗口与推挽 / 开漏输出结构</text>
+  <text x="36" y="55" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="13" fill="#CBD5E1">搞懂“为什么 0 和 1 是一段电压区间”以及“为什么 I2C 非要外接上拉电阻”</text>
+
+  <rect x="30" y="92" width="550" height="616" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="30" y="92" width="550" height="32" rx="8" fill="#F8FAFC"/>
+  <rect x="30" y="112" width="550" height="12" fill="#F8FAFC"/>
+  <line x1="30" y1="124" x2="580" y2="124" stroke="#CBD5E1" stroke-width="1"/>
+  <rect x="42" y="101" width="6" height="14" rx="2" fill="#1E3A5F"/>
+  <text x="56" y="113" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="14" font-weight="700" fill="#0F2744">A. 1.8V / 3.3V / 5V 逻辑电平高低阈值对比（CMOS & TTL）</text>
+<line x1="78" y1="560.0" x2="555" y2="560.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,4"/><text x="72" y="564.0" text-anchor="end" font-family="Consolas, Courier New, monospace" font-size="11" fill="#64748B">0V</text><line x1="78" y1="492.7" x2="555" y2="492.7" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,4"/><text x="72" y="496.7" text-anchor="end" font-family="Consolas, Courier New, monospace" font-size="11" fill="#64748B">1V</text><line x1="78" y1="425.5" x2="555" y2="425.5" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,4"/><text x="72" y="429.5" text-anchor="end" font-family="Consolas, Courier New, monospace" font-size="11" fill="#64748B">2V</text><line x1="78" y1="358.2" x2="555" y2="358.2" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,4"/><text x="72" y="362.2" text-anchor="end" font-family="Consolas, Courier New, monospace" font-size="11" fill="#64748B">3V</text><line x1="78" y1="290.9" x2="555" y2="290.9" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,4"/><text x="72" y="294.9" text-anchor="end" font-family="Consolas, Courier New, monospace" font-size="11" fill="#64748B">4V</text><line x1="78" y1="223.6" x2="555" y2="223.6" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,4"/><text x="72" y="227.6" text-anchor="end" font-family="Consolas, Courier New, monospace" font-size="11" fill="#64748B">5V</text>
+        <text x="146.0" y="178" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="13" font-weight="700" fill="#0F2744">1.8V CMOS</text>
+        <!-- 电源顶线 -->
+        <rect x="96" y="438.90909090909093" width="100" height="36.32727272727273" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.5"/>
+        <rect x="96" y="475.23636363636365" width="100" height="48.43636363636363" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5"/>
+        <rect x="96" y="523.6727272727272" width="100" height="36.32727272727273" fill="#DBEAFE" stroke="#3B82F6" stroke-width="1.5"/>
+        <text x="146.0" y="461.07272727272726" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="12" font-weight="700" fill="#166534">逻辑 1</text>
+        <text x="146.0" y="503.45454545454544" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="11" font-weight="700" fill="#92400E">不定态</text>
+        <text x="146.0" y="545.8363636363637" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="12" font-weight="700" fill="#1E40AF">逻辑 0</text>
+        <text x="201" y="442.90909090909093" font-family="Consolas, Courier New, monospace" font-size="10" fill="#16A34A">1.8V</text>
+        <text x="201" y="479.23636363636365" font-family="Consolas, Courier New, monospace" font-size="10" fill="#D97706">1.26V</text>
+        <text x="201" y="527.6727272727272" font-family="Consolas, Courier New, monospace" font-size="10" fill="#3B82F6">0.54V</text>
+        <text x="146.0" y="582" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="11" fill="#64748B">SoC/传感器低功耗</text>
+        
+        <text x="296.0" y="178" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="13" font-weight="700" fill="#0F2744">3.3V CMOS</text>
+        <!-- 电源顶线 -->
+        <rect x="246" y="338.0" width="100" height="66.59999999999998" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.5"/>
+        <rect x="246" y="404.6" width="100" height="88.8" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5"/>
+        <rect x="246" y="493.4" width="100" height="66.6" fill="#DBEAFE" stroke="#3B82F6" stroke-width="1.5"/>
+        <text x="296.0" y="375.30000000000007" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="12" font-weight="700" fill="#166534">逻辑 1</text>
+        <text x="296.0" y="453.0" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="11" font-weight="700" fill="#92400E">不定态</text>
+        <text x="296.0" y="530.7" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="12" font-weight="700" fill="#1E40AF">逻辑 0</text>
+        <text x="351" y="342.0" font-family="Consolas, Courier New, monospace" font-size="10" fill="#16A34A">3.3V</text>
+        <text x="351" y="408.6" font-family="Consolas, Courier New, monospace" font-size="10" fill="#D97706">2.31V</text>
+        <text x="351" y="497.4" font-family="Consolas, Courier New, monospace" font-size="10" fill="#3B82F6">0.99V</text>
+        <text x="296.0" y="582" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="11" fill="#64748B">STM32/ESP32主流</text>
+        
+        <text x="446.0" y="178" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="13" font-weight="700" fill="#0F2744">5V TTL 经典</text>
+        <!-- 电源顶线 -->
+        <rect x="396" y="223.63636363636368" width="100" height="201.8181818181818" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.5"/>
+        <rect x="396" y="425.4545454545455" width="100" height="80.72727272727272" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5"/>
+        <rect x="396" y="506.1818181818182" width="100" height="53.81818181818181" fill="#DBEAFE" stroke="#3B82F6" stroke-width="1.5"/>
+        <text x="446.0" y="328.54545454545456" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="12" font-weight="700" fill="#166534">逻辑 1</text>
+        <text x="446.0" y="469.8181818181818" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="11" font-weight="700" fill="#92400E">不定态</text>
+        <text x="446.0" y="537.0909090909091" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="12" font-weight="700" fill="#1E40AF">逻辑 0</text>
+        <text x="501" y="227.63636363636368" font-family="Consolas, Courier New, monospace" font-size="10" fill="#16A34A">5.0V</text>
+        <text x="501" y="429.4545454545455" font-family="Consolas, Courier New, monospace" font-size="10" fill="#D97706">2.00V</text>
+        <text x="501" y="510.1818181818182" font-family="Consolas, Courier New, monospace" font-size="10" fill="#3B82F6">0.80V</text>
+        <text x="446.0" y="582" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="11" fill="#64748B">老式Arduino/74LS</text>
+        
+    <rect x="52" y="608" width="506" height="78" rx="6" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.3"/>
+    <text x="68" y="632" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="13" font-weight="700" fill="#DC2626">跨电压直连危险警示：</text>
+    <text x="68" y="653" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="12" fill="#1E293B">1. 5V 输出直连未标 FT(5V容忍)的 3.3V 引脚 → 击穿保护二极管烧毁 IO！</text>
+    <text x="68" y="673" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="12" fill="#1E293B">2. 1.8V 输出连 3.3V 输入 → 1.8V 低于 3.3V 的 VIH(2.31V)，永远读不到 1！</text>
+    
+  <rect x="600" y="92" width="570" height="296" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="600" y="92" width="570" height="32" rx="8" fill="#F8FAFC"/>
+  <rect x="600" y="112" width="570" height="12" fill="#F8FAFC"/>
+  <line x1="600" y1="124" x2="1170" y2="124" stroke="#CBD5E1" stroke-width="1"/>
+  <rect x="612" y="101" width="6" height="14" rx="2" fill="#0D9488"/>
+  <text x="626" y="113" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="14" font-weight="700" fill="#0F2744">B. 推挽输出（Push-Pull）：双管轮流“主动推高、主动拉低”</text>
+
+    <!-- VCC -->
+    <text x="720" y="150" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="13" font-weight="700" fill="#DC2626">VDD (3.3V)</text>
+    <line x1="720" y1="158" x2="720" y2="180" stroke="#1E293B" stroke-width="2"/>
+    <!-- P-MOS 上管 -->
+    <rect x="684" y="180" width="72" height="48" rx="6" fill="#F0FDF4" stroke="#16A34A" stroke-width="2"/>
+    <text x="720" y="201" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="12" font-weight="700" fill="#166534">P-MOS</text>
+    <text x="720" y="218" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="11" fill="#166534">上管(推)</text>
+    <!-- 中间节点 -->
+    <line x1="720" y1="228" x2="720" y2="274" stroke="#1E293B" stroke-width="2"/>
+    <circle cx="720" cy="251" r="4.5" fill="#1E3A5F"/>
+    <line x1="720" y1="251" x2="835" y2="251" stroke="#1E3A5F" stroke-width="2.5" marker-end="url(#arr-blue)"/>
+    <text x="845" y="246" font-family="Consolas, Courier New, monospace" font-size="13" font-weight="700" fill="#1E3A5F">IO 引脚</text>
+    <text x="845" y="264" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="11" fill="#64748B">主动强 0 / 强 1</text>
+    <!-- N-MOS 下管 -->
+    <rect x="684" y="274" width="72" height="48" rx="6" fill="#EFF6FF" stroke="#3B82F6" stroke-width="2"/>
+    <text x="720" y="295" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="12" font-weight="700" fill="#1E40AF">N-MOS</text>
+    <text x="720" y="312" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="11" fill="#1E40AF">下管(拉)</text>
+    <line x1="720" y1="322" x2="720" y2="338" stroke="#1E293B" stroke-width="2"/>
+    
+  <line x1="720" y1="338" x2="720" y2="348" stroke="#1E293B" stroke-width="2"/>
+  <line x1="708" y1="348" x2="732" y2="348" stroke="#1E293B" stroke-width="2.2"/>
+  <line x1="713" y1="354" x2="727" y2="354" stroke="#1E293B" stroke-width="2"/>
+  <line x1="717" y1="360" x2="723" y2="360" stroke="#1E293B" stroke-width="1.8"/>
+
+
+    <!-- 右侧说明 -->
+    <text x="955" y="168" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="13" font-weight="700" fill="#0F2744">工作规律（互斥导通）</text>
+    <text x="955" y="194" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="12" fill="#1E293B">● 输出 1：P-MOS 导通、N-MOS 关</text>
+    <text x="955" y="216" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="12" fill="#1E293B">   把引脚强力“推”到 VDD</text>
+    <text x="955" y="242" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="12" fill="#1E293B">● 输出 0：N-MOS 导通、P-MOS 关</text>
+    <text x="955" y="264" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="12" fill="#1E293B">   把引脚强力“拉”到 GND</text>
+    <rect x="955" y="282" width="195" height="82" rx="6" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.2"/>
+    <text x="968" y="304" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="12" font-weight="700" fill="#0D9488">优点：边沿陡、驱动强、高速</text>
+    <text x="968" y="326" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="12" font-weight="700" fill="#DC2626">禁忌：两推挽不可直接并联！</text>
+    <text x="968" y="347" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="11" fill="#64748B">（一高一低会瞬间短路烧管）</text>
+    
+  <rect x="600" y="412" width="570" height="296" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="600" y="412" width="570" height="32" rx="8" fill="#F8FAFC"/>
+  <rect x="600" y="432" width="570" height="12" fill="#F8FAFC"/>
+  <line x1="600" y1="444" x2="1170" y2="444" stroke="#CBD5E1" stroke-width="1"/>
+  <rect x="612" y="421" width="6" height="14" rx="2" fill="#D97706"/>
+  <text x="626" y="433" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="14" font-weight="700" fill="#0F2744">C. 开漏输出（Open-Drain）：只能“拉低”，靠外接上拉变高</text>
+
+    <!-- 外部上拉电源 -->
+    <text x="802" y="470" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="13" font-weight="700" fill="#D97706">V_pullup (可选1.8/3.3/5V)</text>
+    <line x1="802" y1="478" x2="802" y2="494" stroke="#1E293B" stroke-width="2"/>
+    
+  <line x1="802" y1="494" x2="802" y2="504.0" stroke="#1E293B" stroke-width="2"/>
+  <rect x="795" y="504.0" width="14" height="28" fill="#FFFBEB" stroke="#D97706" stroke-width="2"/>
+  <line x1="802" y1="532.0" x2="802" y2="542" stroke="#1E293B" stroke-width="2"/>
+  <text x="814" y="523.0" font-family="Consolas, Courier New, monospace" font-size="12" font-weight="700" fill="#D97706">Rp</text>
+
+    <line x1="802" y1="542" x2="802" y2="571" stroke="#1E293B" stroke-width="2"/>
+    <circle cx="802" cy="571" r="4.5" fill="#1E3A5F"/>
+
+    <!-- 内部虚线框 -->
+    <rect x="636" y="505" width="134" height="175" rx="6" fill="#F8FAFC" stroke="#64748B" stroke-width="1.3" stroke-dasharray="5,4"/>
+    <text x="703" y="525" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="11" fill="#64748B">芯片内部</text>
+    <text x="703" y="555" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="11" fill="#DC2626">(无 P-MOS 上管!)</text>
+    <rect x="668" y="594" width="72" height="48" rx="6" fill="#EFF6FF" stroke="#3B82F6" stroke-width="2"/>
+    <text x="704" y="615" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="12" font-weight="700" fill="#1E40AF">N-MOS</text>
+    <text x="704" y="632" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="11" fill="#1E40AF">下管(拉)</text>
+    <line x1="704" y1="594" x2="704" y2="571" stroke="#1E293B" stroke-width="2"/>
+    <line x1="704" y1="571" x2="855" y2="571" stroke="#1E3A5F" stroke-width="2.5" marker-end="url(#arr-blue)"/>
+    <text x="862" y="567" font-family="Consolas, Courier New, monospace" font-size="13" font-weight="700" fill="#1E3A5F">总线</text>
+    <text x="862" y="585" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="11" fill="#64748B">线与共享</text>
+    <line x1="704" y1="642" x2="704" y2="656" stroke="#1E293B" stroke-width="2"/>
+    
+  <line x1="704" y1="656" x2="704" y2="666" stroke="#1E293B" stroke-width="2"/>
+  <line x1="692" y1="666" x2="716" y2="666" stroke="#1E293B" stroke-width="2.2"/>
+  <line x1="697" y1="672" x2="711" y2="672" stroke="#1E293B" stroke-width="2"/>
+  <line x1="701" y1="678" x2="707" y2="678" stroke="#1E293B" stroke-width="1.8"/>
+
+
+    <!-- 右侧说明 -->
+    <text x="955" y="488" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="13" font-weight="700" fill="#0F2744">工作规律（“放手”才为高）</text>
+    <text x="955" y="514" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="12" fill="#1E293B">● 输出 0：N-MOS 导通，死死拉地</text>
+    <text x="955" y="540" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="12" fill="#1E293B">● 输出 1：N-MOS 断开(高阻态 Hi-Z)</text>
+    <text x="955" y="562" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="12" fill="#1E293B">   由外部上拉电阻 Rp 牵引至高电平</text>
+    <rect x="955" y="584" width="195" height="96" rx="6" fill="#FFFBEB" stroke="#D97706" stroke-width="1.2"/>
+    <text x="968" y="606" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="12" font-weight="700" fill="#D97706">三大绝技：</text>
+    <text x="968" y="627" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="11.5" fill="#1E293B">1. 天然支持“线与”多主仲裁</text>
+    <text x="968" y="647" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="11.5" fill="#1E293B">2. 轻松实现跨电压域电平转换</text>
+    <text x="968" y="667" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="11.5" fill="#1E293B">3. 多颗芯片并联绝不短路烧毁</text>
+    
+</svg>

@@ -1,0 +1,24 @@
+---
+title:
+  - type: main
+    text: 嵌入式接口协议全解
+  - type: subtitle
+    text: 从零基础入门到硬件时序与底层驱动贯通
+creator:
+  - role: author
+    text: 风起先生
+language: zh-CN
+date: 2026-12-22
+rights: Copyright © 2026 风起先生. All rights reserved.
+description: >-
+  一本面向新手小白、同时一路贯通到底层硬核工程的嵌入式常用接口协议全解专著。全书从数字电平、推挽开漏与共地安全出发，以生动生活类比和精绘矢量波形图系统拆解 UART（含 RS-232/RS-485）、I2C、SPI/QSPI、1-Wire、PWM、CAN/CAN-FD、I2S、USB 与 SWD/JTAG 九大核心接口，并配备极简 C 语言软件模拟时序、MCU 与嵌入式 Linux 双视角落地速览及逻辑分析仪/示波器实战排错宝典。
+subject:
+  - 嵌入式系统
+  - 接口协议
+  - UART
+  - I2C
+  - SPI
+  - CAN
+  - 硬件调试
+  - 物联网
+---

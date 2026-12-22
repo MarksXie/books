@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 780" width="1200" height="780">
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E3A5F"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0D9488"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#D97706"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1200" height="780" fill="#FFFFFF"/>
+  
+  <rect x="0" y="0" width="1200" height="68" fill="#0F2744"/>
+  <rect x="0" y="64" width="1200" height="4" fill="#0D9488"/>
+  <text x="36" y="34" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF">图 4-1  SPI 拓扑结构与四种 CPOL / CPHA 工作模式采样边沿全图鉴</text>
+  <text x="36" y="55" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="13" fill="#CBD5E1">记牢两句话：CPOL 决定“空闲时高还是低”；CPHA 决定“第 1 个边沿还是第 2 个边沿采样”</text>
+
+  <rect x="30" y="88" width="555" height="195" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="30" y="88" width="555" height="32" rx="8" fill="#F8FAFC"/>
+  <rect x="30" y="108" width="555" height="12" fill="#F8FAFC"/>
+  <line x1="30" y1="120" x2="585" y2="120" stroke="#CBD5E1" stroke-width="1"/>
+  <rect x="42" y="97" width="6" height="14" rx="2" fill="#1E3A5F"/>
+  <text x="56" y="109" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="14" font-weight="700" fill="#0F2744">A. 独立片选拓扑（最常用，按 /CS 选人）</text>
+
+    <rect x="55" y="138" width="120" height="122" rx="6" fill="#EFF6FF" stroke="#1E3A5F" stroke-width="1.8"/>
+    <text x="115" y="182" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="13" font-weight="700" fill="#0F2744">Master</text>
+    <text x="115" y="202" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="11" fill="#1E3A5F">SCLK/MOSI</text>
+    <text x="115" y="218" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="11" fill="#1E3A5F">MISO/CS1/2</text>
+
+    <rect x="370" y="132" width="160" height="58" rx="6" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.6"/>
+    <text x="450" y="156" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="12" font-weight="700" fill="#0F2744">Slave 1 (Flash)</text>
+    <text x="450" y="176" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="11" fill="#0D9488">/CS1 低有效</text>
+
+    <rect x="370" y="208" width="160" height="58" rx="6" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6"/>
+    <text x="450" y="232" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="12" font-weight="700" fill="#0F2744">Slave 2 (LCD屏)</text>
+    <text x="450" y="252" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="11" fill="#D97706">/CS2 低有效</text>
+
+    <line x1="175" y1="150" x2="370" y2="150" stroke="#0D9488" stroke-width="2" marker-end="url(#arr-teal)"/>
+    <line x1="250" y1="150" x2="250" y2="225" stroke="#0D9488" stroke-width="2"/>
+    <line x1="250" y1="225" x2="370" y2="225" stroke="#0D9488" stroke-width="2" marker-end="url(#arr-teal)"/>
+    <text x="268" y="141" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="10.2" fill="#0D9488">SCLK/MOSI/MISO 共享</text>
+    <line x1="175" y1="172" x2="370" y2="172" stroke="#DC2626" stroke-width="1.8" stroke-dasharray="5,3"/>
+    <text x="275" y="168" font-family="Consolas, Courier New, monospace" font-size="10" fill="#DC2626">/CS1</text>
+    <line x1="175" y1="248" x2="370" y2="248" stroke="#D97706" stroke-width="1.8" stroke-dasharray="5,3"/>
+    <text x="275" y="244" font-family="Consolas, Courier New, monospace" font-size="10" fill="#D97706">/CS2</text>
+    
+  <rect x="605" y="88" width="565" height="195" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="605" y="88" width="565" height="32" rx="8" fill="#F8FAFC"/>
+  <rect x="605" y="108" width="565" height="12" fill="#F8FAFC"/>
+  <line x1="605" y1="120" x2="1170" y2="120" stroke="#CBD5E1" stroke-width="1"/>
+  <rect x="617" y="97" width="6" height="14" rx="2" fill="#D97706"/>
+  <text x="631" y="109" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="14" font-weight="700" fill="#0F2744">B. 菊花链拓扑（节省片选线，数据串联接力）</text>
+
+    <rect x="630" y="144" width="110" height="106" rx="6" fill="#EFF6FF" stroke="#1E3A5F" stroke-width="1.8"/>
+    <text x="685" y="192" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="13" font-weight="700" fill="#0F2744">Master</text>
+    <text x="685" y="212" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#1E3A5F">只用 1 个 /CS</text>
+
+    <rect x="815" y="144" width="115" height="72" rx="6" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.6"/>
+    <text x="872" y="176" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="12" font-weight="700" fill="#0F2744">Slave 1</text>
+    <text x="872" y="196" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#0D9488">DI → 移位 → DO</text>
+
+    <rect x="1005" y="144" width="115" height="72" rx="6" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.6"/>
+    <text x="1062" y="176" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="12" font-weight="700" fill="#0F2744">Slave 2</text>
+    <text x="1062" y="196" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#7C3AED">DI → 移位 → DO</text>
+
+    <line x1="740" y1="168" x2="815" y2="168" stroke="#1E3A5F" stroke-width="2" marker-end="url(#arr-blue)"/>
+    <text x="777" y="162" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="10" fill="#1E3A5F">MOSI</text>
+    <line x1="930" y1="168" x2="1005" y2="168" stroke="#1E3A5F" stroke-width="2" marker-end="url(#arr-blue)"/>
+    <path d="M 1120 180 L 1142 180 L 1142 238 L 740 238" fill="none" stroke="#0D9488" stroke-width="2" marker-end="url(#arr-teal)"/>
+    <text x="945" y="256" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#0D9488">MISO 接力回传（典型：级联 LED 驱动芯片 / 多片移位寄存器）</text>
+    
+  <rect x="30" y="302" width="1140" height="448" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="30" y="302" width="1140" height="32" rx="8" fill="#F8FAFC"/>
+  <rect x="30" y="322" width="1140" height="12" fill="#F8FAFC"/>
+  <line x1="30" y1="334" x2="1170" y2="334" stroke="#CBD5E1" stroke-width="1"/>
+  <rect x="42" y="311" width="6" height="14" rx="2" fill="#0D9488"/>
+  <text x="56" y="323" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="14" font-weight="700" fill="#0F2744">C. 四种 SPI 模式精确时钟波形对照（红箭头 = 采样锁存边沿，蓝虚线 = 数据切换边沿）</text>
+<rect x="50" y="346" width="1100" height="82" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/><text x="68" y="374" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="13.5" font-weight="700" fill="#0F2744">Mode 0（最主流 90% 芯片）</text><text x="68" y="395" font-family="Consolas, Courier New, monospace" font-size="11.5" fill="#1E3A5F">CPOL=0, CPHA=0</text><text x="68" y="414" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="11" fill="#64748B">空闲低(0) · 第 1 沿(上升沿)采样</text><line x1="417" y1="356" x2="417" y2="416" stroke="#3B82F6" stroke-width="1" stroke-dasharray="3,3" opacity="0.5"/><line x1="541" y1="356" x2="541" y2="416" stroke="#3B82F6" stroke-width="1" stroke-dasharray="3,3" opacity="0.5"/><line x1="665" y1="356" x2="665" y2="416" stroke="#3B82F6" stroke-width="1" stroke-dasharray="3,3" opacity="0.5"/><line x1="789" y1="356" x2="789" y2="416" stroke="#3B82F6" stroke-width="1" stroke-dasharray="3,3" opacity="0.5"/><path d="M 320.0 402.0 L 355.0 402.0 L 355.0 402.0 L 355.0 366.0 L 417.0 366.0 L 417.0 402.0 L 479.0 402.0 L 479.0 366.0 L 541.0 366.0 L 541.0 402.0 L 603.0 402.0 L 603.0 366.0 L 665.0 366.0 L 665.0 402.0 L 727.0 402.0 L 727.0 366.0 L 789.0 366.0 L 789.0 402.0 L 879.0 402.0" fill="none" stroke="#0D9488" stroke-width="2.6"/><line x1="355" y1="417" x2="355" y2="360" stroke="#DC2626" stroke-width="2" marker-end="url(#arr-red)"/><circle cx="355" cy="384.0" r="4" fill="#DC2626"/><line x1="479" y1="417" x2="479" y2="360" stroke="#DC2626" stroke-width="2" marker-end="url(#arr-red)"/><circle cx="479" cy="384.0" r="4" fill="#DC2626"/><line x1="603" y1="417" x2="603" y2="360" stroke="#DC2626" stroke-width="2" marker-end="url(#arr-red)"/><circle cx="603" cy="384.0" r="4" fill="#DC2626"/><line x1="727" y1="417" x2="727" y2="360" stroke="#DC2626" stroke-width="2" marker-end="url(#arr-red)"/><circle cx="727" cy="384.0" r="4" fill="#DC2626"/><rect x="920" y="368" width="210" height="36" rx="4" fill="#FFFBEB" stroke="#D97706"/><text x="1025" y="391" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="12" font-weight="700" fill="#DC2626">采样边沿：上升沿 ↑</text><rect x="50" y="440" width="1100" height="82" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/><text x="68" y="468" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="13.5" font-weight="700" fill="#0F2744">Mode 1</text><text x="68" y="489" font-family="Consolas, Courier New, monospace" font-size="11.5" fill="#1E3A5F">CPOL=0, CPHA=1</text><text x="68" y="508" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="11" fill="#64748B">空闲低(0) · 第 2 沿(下降沿)采样</text><line x1="355" y1="450" x2="355" y2="510" stroke="#3B82F6" stroke-width="1" stroke-dasharray="3,3" opacity="0.5"/><line x1="479" y1="450" x2="479" y2="510" stroke="#3B82F6" stroke-width="1" stroke-dasharray="3,3" opacity="0.5"/><line x1="603" y1="450" x2="603" y2="510" stroke="#3B82F6" stroke-width="1" stroke-dasharray="3,3" opacity="0.5"/><line x1="727" y1="450" x2="727" y2="510" stroke="#3B82F6" stroke-width="1" stroke-dasharray="3,3" opacity="0.5"/><path d="M 320.0 496.0 L 355.0 496.0 L 355.0 496.0 L 355.0 460.0 L 417.0 460.0 L 417.0 496.0 L 479.0 496.0 L 479.0 460.0 L 541.0 460.0 L 541.0 496.0 L 603.0 496.0 L 603.0 460.0 L 665.0 460.0 L 665.0 496.0 L 727.0 496.0 L 727.0 460.0 L 789.0 460.0 L 789.0 496.0 L 879.0 496.0" fill="none" stroke="#0D9488" stroke-width="2.6"/><line x1="417" y1="511" x2="417" y2="454" stroke="#DC2626" stroke-width="2" marker-end="url(#arr-red)"/><circle cx="417" cy="478.0" r="4" fill="#DC2626"/><line x1="541" y1="511" x2="541" y2="454" stroke="#DC2626" stroke-width="2" marker-end="url(#arr-red)"/><circle cx="541" cy="478.0" r="4" fill="#DC2626"/><line x1="665" y1="511" x2="665" y2="454" stroke="#DC2626" stroke-width="2" marker-end="url(#arr-red)"/><circle cx="665" cy="478.0" r="4" fill="#DC2626"/><line x1="789" y1="511" x2="789" y2="454" stroke="#DC2626" stroke-width="2" marker-end="url(#arr-red)"/><circle cx="789" cy="478.0" r="4" fill="#DC2626"/><rect x="920" y="462" width="210" height="36" rx="4" fill="#FFFFFF" stroke="#CBD5E1"/><text x="1025" y="485" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="12" font-weight="700" fill="#DC2626">采样边沿：下降沿 ↓</text><rect x="50" y="534" width="1100" height="82" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/><text x="68" y="562" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="13.5" font-weight="700" fill="#0F2744">Mode 2</text><text x="68" y="583" font-family="Consolas, Courier New, monospace" font-size="11.5" fill="#1E3A5F">CPOL=1, CPHA=0</text><text x="68" y="602" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="11" fill="#64748B">空闲高(1) · 第 1 沿(下降沿)采样</text><line x1="417" y1="544" x2="417" y2="604" stroke="#3B82F6" stroke-width="1" stroke-dasharray="3,3" opacity="0.5"/><line x1="541" y1="544" x2="541" y2="604" stroke="#3B82F6" stroke-width="1" stroke-dasharray="3,3" opacity="0.5"/><line x1="665" y1="544" x2="665" y2="604" stroke="#3B82F6" stroke-width="1" stroke-dasharray="3,3" opacity="0.5"/><line x1="789" y1="544" x2="789" y2="604" stroke="#3B82F6" stroke-width="1" stroke-dasharray="3,3" opacity="0.5"/><path d="M 320.0 554.0 L 355.0 554.0 L 355.0 554.0 L 355.0 590.0 L 417.0 590.0 L 417.0 554.0 L 479.0 554.0 L 479.0 590.0 L 541.0 590.0 L 541.0 554.0 L 603.0 554.0 L 603.0 590.0 L 665.0 590.0 L 665.0 554.0 L 727.0 554.0 L 727.0 590.0 L 789.0 590.0 L 789.0 554.0 L 879.0 554.0" fill="none" stroke="#0D9488" stroke-width="2.6"/><line x1="355" y1="605" x2="355" y2="548" stroke="#DC2626" stroke-width="2" marker-end="url(#arr-red)"/><circle cx="355" cy="572.0" r="4" fill="#DC2626"/><line x1="479" y1="605" x2="479" y2="548" stroke="#DC2626" stroke-width="2" marker-end="url(#arr-red)"/><circle cx="479" cy="572.0" r="4" fill="#DC2626"/><line x1="603" y1="605" x2="603" y2="548" stroke="#DC2626" stroke-width="2" marker-end="url(#arr-red)"/><circle cx="603" cy="572.0" r="4" fill="#DC2626"/><line x1="727" y1="605" x2="727" y2="548" stroke="#DC2626" stroke-width="2" marker-end="url(#arr-red)"/><circle cx="727" cy="572.0" r="4" fill="#DC2626"/><rect x="920" y="556" width="210" height="36" rx="4" fill="#FFFFFF" stroke="#CBD5E1"/><text x="1025" y="579" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="12" font-weight="700" fill="#DC2626">采样边沿：下降沿 ↓</text><rect x="50" y="628" width="1100" height="82" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/><text x="68" y="656" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="13.5" font-weight="700" fill="#0F2744">Mode 3（Flash 常用）</text><text x="68" y="677" font-family="Consolas, Courier New, monospace" font-size="11.5" fill="#1E3A5F">CPOL=1, CPHA=1</text><text x="68" y="696" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="11" fill="#64748B">空闲高(1) · 第 2 沿(上升沿)采样</text><line x1="355" y1="638" x2="355" y2="698" stroke="#3B82F6" stroke-width="1" stroke-dasharray="3,3" opacity="0.5"/><line x1="479" y1="638" x2="479" y2="698" stroke="#3B82F6" stroke-width="1" stroke-dasharray="3,3" opacity="0.5"/><line x1="603" y1="638" x2="603" y2="698" stroke="#3B82F6" stroke-width="1" stroke-dasharray="3,3" opacity="0.5"/><line x1="727" y1="638" x2="727" y2="698" stroke="#3B82F6" stroke-width="1" stroke-dasharray="3,3" opacity="0.5"/><path d="M 320.0 648.0 L 355.0 648.0 L 355.0 648.0 L 355.0 684.0 L 417.0 684.0 L 417.0 648.0 L 479.0 648.0 L 479.0 684.0 L 541.0 684.0 L 541.0 648.0 L 603.0 648.0 L 603.0 684.0 L 665.0 684.0 L 665.0 648.0 L 727.0 648.0 L 727.0 684.0 L 789.0 684.0 L 789.0 648.0 L 879.0 648.0" fill="none" stroke="#0D9488" stroke-width="2.6"/><line x1="417" y1="699" x2="417" y2="642" stroke="#DC2626" stroke-width="2" marker-end="url(#arr-red)"/><circle cx="417" cy="666.0" r="4" fill="#DC2626"/><line x1="541" y1="699" x2="541" y2="642" stroke="#DC2626" stroke-width="2" marker-end="url(#arr-red)"/><circle cx="541" cy="666.0" r="4" fill="#DC2626"/><line x1="665" y1="699" x2="665" y2="642" stroke="#DC2626" stroke-width="2" marker-end="url(#arr-red)"/><circle cx="665" cy="666.0" r="4" fill="#DC2626"/><line x1="789" y1="699" x2="789" y2="642" stroke="#DC2626" stroke-width="2" marker-end="url(#arr-red)"/><circle cx="789" cy="666.0" r="4" fill="#DC2626"/><rect x="920" y="650" width="210" height="36" rx="4" fill="#FFFBEB" stroke="#D97706"/><text x="1025" y="673" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="12" font-weight="700" fill="#DC2626">采样边沿：上升沿 ↑</text>
+</svg>

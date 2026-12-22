@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 740" width="1200" height="740">
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E3A5F"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0D9488"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#D97706"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1200" height="740" fill="#FFFFFF"/>
+  
+  <rect x="0" y="0" width="1200" height="68" fill="#0F2744"/>
+  <rect x="0" y="64" width="1200" height="4" fill="#0D9488"/>
+  <text x="36" y="34" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF">图 11-1  逻辑分析仪与示波器 4 大经典协议故障波形图鉴</text>
+  <text x="36" y="55" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="13" fill="#CBD5E1">调不通的时候别瞎改代码！把探头夹上去，看一眼波形真相立刻立减 90% 排查时间</text>
+
+  <rect x="30" y="88" width="555" height="295" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="30" y="88" width="555" height="32" rx="8" fill="#F8FAFC"/>
+  <rect x="30" y="108" width="555" height="12" fill="#F8FAFC"/>
+  <line x1="30" y1="120" x2="585" y2="120" stroke="#CBD5E1" stroke-width="1"/>
+  <rect x="42" y="97" width="6" height="14" rx="2" fill="#DC2626"/>
+  <text x="56" y="109" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="14" font-weight="700" fill="#0F2744">故障 1：UART 波特率偏差 → 采样点逐步滑移乱码</text>
+
+    <text x="54" y="148" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="11.5" fill="#0D9488">正确 115200bps 采样点：</text>
+    <path d="M 54 195 L 94 195 L 94 160 L 146 160 L 146 195 L 250 195 L 250 160 L 302 160 L 302 195 L 406 195 L 406 160 L 550 160" fill="none" stroke="#0D9488" stroke-width="2.4"/>
+    <text x="54" y="232" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="11.5" fill="#DC2626">实际偏慢约 8%（红点逐渐撞上边沿采错！）：</text>
+    <path d="M 54 280 L 94 280 L 94 245 L 154 245 L 154 280 L 274 280 L 274 245 L 334 245 L 334 280 L 454 280 L 454 245 L 550 245" fill="none" stroke="#0F2744" stroke-width="2.4"/>
+    <line x1="120" y1="160" x2="120" y2="210" stroke="#16A34A" stroke-width="1.1" stroke-dasharray="2,3" opacity="0.65"/><line x1="120" y1="242" x2="120" y2="292" stroke="#16A34A" stroke-width="1.2" stroke-dasharray="2,3"/><circle cx="120" cy="262" r="4" fill="#16A34A"/><line x1="172" y1="160" x2="172" y2="210" stroke="#16A34A" stroke-width="1.1" stroke-dasharray="2,3" opacity="0.65"/><line x1="172" y1="242" x2="172" y2="292" stroke="#16A34A" stroke-width="1.2" stroke-dasharray="2,3"/><circle cx="172" cy="262" r="4" fill="#16A34A"/><line x1="224" y1="160" x2="224" y2="210" stroke="#16A34A" stroke-width="1.1" stroke-dasharray="2,3" opacity="0.65"/><line x1="224" y1="242" x2="224" y2="292" stroke="#16A34A" stroke-width="1.2" stroke-dasharray="2,3"/><circle cx="224" cy="262" r="4" fill="#16A34A"/><line x1="276" y1="160" x2="276" y2="210" stroke="#16A34A" stroke-width="1.1" stroke-dasharray="2,3" opacity="0.65"/><line x1="276" y1="242" x2="276" y2="292" stroke="#16A34A" stroke-width="1.2" stroke-dasharray="2,3"/><circle cx="276" cy="262" r="4" fill="#16A34A"/><line x1="328" y1="160" x2="328" y2="210" stroke="#DC2626" stroke-width="1.1" stroke-dasharray="2,3" opacity="0.65"/><line x1="328" y1="242" x2="328" y2="292" stroke="#DC2626" stroke-width="1.2" stroke-dasharray="2,3"/><circle cx="328" cy="262" r="4" fill="#DC2626"/><line x1="380" y1="160" x2="380" y2="210" stroke="#DC2626" stroke-width="1.1" stroke-dasharray="2,3" opacity="0.65"/><line x1="380" y1="242" x2="380" y2="292" stroke="#DC2626" stroke-width="1.2" stroke-dasharray="2,3"/><circle cx="380" cy="262" r="4" fill="#DC2626"/><line x1="432" y1="160" x2="432" y2="210" stroke="#DC2626" stroke-width="1.1" stroke-dasharray="2,3" opacity="0.65"/><line x1="432" y1="242" x2="432" y2="292" stroke="#DC2626" stroke-width="1.2" stroke-dasharray="2,3"/><circle cx="432" cy="262" r="4" fill="#DC2626"/><line x1="484" y1="160" x2="484" y2="210" stroke="#DC2626" stroke-width="1.1" stroke-dasharray="2,3" opacity="0.65"/><line x1="484" y1="242" x2="484" y2="292" stroke="#DC2626" stroke-width="1.2" stroke-dasharray="2,3"/><circle cx="484" cy="262" r="4" fill="#DC2626"/><rect x="54" y="308" width="506" height="54" rx="5" fill="#FEF2F2" stroke="#DC2626" stroke-width="1"/><text x="68" y="330" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="11.5" fill="#1E293B">诊断：前几个字节或低位偶尔对，后面全乱码或帧错误。</text><text x="68" y="350" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="11.5" font-weight="700" fill="#0D9488">对策：在逻辑分析仪里实测最窄脉宽 T，反算真实波特率 = 1 / T！</text>
+  <rect x="615" y="88" width="555" height="295" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="615" y="88" width="555" height="32" rx="8" fill="#F8FAFC"/>
+  <rect x="615" y="108" width="555" height="12" fill="#F8FAFC"/>
+  <line x1="615" y1="120" x2="1170" y2="120" stroke="#CBD5E1" stroke-width="1"/>
+  <rect x="627" y="97" width="6" height="14" rx="2" fill="#D97706"/>
+  <text x="641" y="109" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="14" font-weight="700" fill="#0F2744">故障 2：I2C 缺上拉或阻值过大 → 严重锯齿波</text>
+
+    <text x="639" y="148" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="11.5" fill="#D97706">示波器实测 SDA / SCL（阻值 47kΩ 过大，根本爬不到高电平阈值）：</text>
+    <line x1="639" y1="176" x2="1145" y2="176" stroke="#16A34A" stroke-width="1.3" stroke-dasharray="5,4"/>
+    <text x="1142" y="170" text-anchor="end" font-family="Consolas, Courier New, monospace" font-size="10.5" fill="#16A34A">VIH = 0.7×VDD (2.31V)</text>
+    <path d="M 639 278 L 690 278 Q 710 218 750 202 L 750 278 Q 775 215 820 198 L 820 278 Q 845 218 890 200 L 890 278 Q 915 215 960 198 L 960 278 Q 985 215 1030 198 L 1030 278 Q 1060 215 1130 192" fill="none" stroke="#D97706" stroke-width="2.8"/>
+    <text x="890" y="294" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="11" fill="#DC2626">始终没摸到绿虚线 VIH → 从机一个字节也收不到，全程 NACK！</text>
+    <rect x="639" y="308" width="506" height="54" rx="5" fill="#FFFBEB" stroke="#D97706" stroke-width="1"/>
+    <text x="653" y="330" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="11.5" fill="#1E293B">诊断：100kHz 下能通，一升到 400kHz 就彻底丢设备或死锁。</text>
+    <text x="653" y="350" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="11.5" font-weight="700" fill="#0D9488">对策：将外部上拉换成 2.2kΩ~4.7kΩ（禁用弱至 40kΩ 的内部上拉）。</text>
+    
+  <rect x="30" y="412" width="555" height="295" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="30" y="412" width="555" height="32" rx="8" fill="#F8FAFC"/>
+  <rect x="30" y="432" width="555" height="12" fill="#F8FAFC"/>
+  <line x1="30" y1="444" x2="585" y2="444" stroke="#CBD5E1" stroke-width="1"/>
+  <rect x="42" y="421" width="6" height="14" rx="2" fill="#1E3A5F"/>
+  <text x="56" y="433" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="14" font-weight="700" fill="#0F2744">故障 3：SPI CPHA 模式配反 → 字节稳定右移/左移 1 位</text>
+
+    <text x="54" y="472" font-family="Consolas, Courier New, monospace" font-size="11.5" fill="#0D9488">SCLK (CPOL=0):</text>
+    <path d="M 164 484 L 194 484 L 194 452 L 228 452 L 228 484 L 262 484 L 262 452 L 296 452 L 296 484 L 330 484 L 330 452 L 364 452 L 364 484 L 398 484 L 398 452 L 432 452 L 432 484 L 466 484" fill="none" stroke="#0D9488" stroke-width="2.2"/>
+    <text x="54" y="532" font-family="Consolas, Courier New, monospace" font-size="11.5" fill="#1E3A5F">MISO 实际数据:</text>
+    <rect x="194" y="510" width="68" height="32" fill="#EFF6FF" stroke="#1E3A5F"/><text x="228" y="531" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="12" font-weight="700">1</text>
+    <rect x="262" y="510" width="68" height="32" fill="#FFFFFF" stroke="#CBD5E1"/><text x="296" y="531" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="12">0</text>
+    <rect x="330" y="510" width="68" height="32" fill="#EFF6FF" stroke="#1E3A5F"/><text x="364" y="531" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="12" font-weight="700">1</text>
+    <rect x="398" y="510" width="68" height="32" fill="#FFFFFF" stroke="#CBD5E1"/><text x="432" y="531" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="12">0</text>
+
+    <text x="54" y="582" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="11.5" fill="#DC2626">● 正确 Mode 0 采到：0xAA（1010...）</text>
+    <text x="54" y="606" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="11.5" fill="#D97706">● 误配 Mode 1 采到：0x55（0101...，刚好全部错开半拍/1位！）</text>
+    <rect x="54" y="630" width="506" height="54" rx="5" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1"/>
+    <text x="68" y="652" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="11.5" fill="#1E293B">诊断：读出的 WHO_AM_I / Flash ID 数值永远恰好是正解的 2 倍或 1/2。</text>
+    <text x="68" y="672" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="11.5" font-weight="700" fill="#0D9488">对策：核对器件手册时序图，确认是 Mode 0 还是 Mode 3，立即修正 CPHA。</text>
+    
+  <rect x="615" y="412" width="555" height="295" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="615" y="412" width="555" height="32" rx="8" fill="#F8FAFC"/>
+  <rect x="615" y="432" width="555" height="12" fill="#F8FAFC"/>
+  <line x1="615" y1="444" x2="1170" y2="444" stroke="#CBD5E1" stroke-width="1"/>
+  <rect x="627" y="421" width="6" height="14" rx="2" fill="#7C3AED"/>
+  <text x="641" y="433" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="14" font-weight="700" fill="#0F2744">故障 4：未共地 / 485 方向切换过早 → 浮空鬼影与尾巴截断</text>
+
+    <text x="639" y="472" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="11.5" fill="#7C3AED">现象 A（忘接 GND）：叠加 50Hz 工频大波动，波形上下漂移乱跳：</text>
+    <path d="M 639 514 Q 680 470 725 514 T 810 514 T 895 514 T 980 514 T 1065 514 T 1140 514" fill="none" stroke="#7C3AED" stroke-width="2" opacity="0.55"/>
+    <path d="M 639 520 L 660 520 L 660 492 L 690 492 L 690 508 L 725 508 L 725 538 L 760 538 L 760 502 L 800 502 L 800 532 L 850 532 L 850 488 L 910 488 L 910 518 L 1010 518 L 1010 486 L 1090 486 L 1090 526 L 1140 526" fill="none" stroke="#DC2626" stroke-width="2"/>
+
+    <text x="639" y="572" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="11.5" fill="#0F2744">现象 B（RS-485 DE 拉低过早）：发送完缓冲但最后 1 字节还在移位就被掐断！</text>
+    <path d="M 639 606 L 710 606 L 710 584 L 940 584 L 940 606 L 1130 606" fill="none" stroke="#D97706" stroke-width="2.2"/>
+    <text x="825" y="599" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="10.5" fill="#D97706">DE 使能（提前关断!）</text>
+    <rect x="942" y="588" width="90" height="22" fill="#FEF2F2" stroke="#DC2626" stroke-dasharray="3,2"/>
+    <text x="987" y="603" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="10" fill="#DC2626">末字节被截断</text>
+
+    <rect x="639" y="630" width="506" height="54" rx="5" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1"/>
+    <text x="653" y="652" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="11.5" fill="#1E293B">诊断：每次发的最后 1~2 字节丢失或校验失败（CRC 错）。</text>
+    <text x="653" y="672" font-family="Microsoft YaHei, PingFang SC, SimHei, sans-serif" font-size="11.5" font-weight="700" fill="#0D9488">对策：必须等待串口 <tspan font-family="Consolas, Courier New, monospace">TC</tspan>（发送完成）而非 <tspan font-family="Consolas, Courier New, monospace">TXE</tspan> 标志后再拉低 DE！</text>
+    
+</svg>
